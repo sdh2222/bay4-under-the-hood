@@ -1,0 +1,1155 @@
+{
+  "meta": {
+    "compiledOn": "2026-12-01",
+    "snapshots": {
+      "2026-04-17": "Day before the KelpDAO exploit. Only sources published (or archived by the Wayback Machine) on or before 2026-04-17 count.",
+      "2026-12-01": "Today. Includes the LayerZero incident report (2026-05-18) and later posts. Any public source up to today counts."
+    },
+    "items": {
+      "rpcProviders": "Provider list, plus how many RPC responses must agree. CORE item: 'RPC consensus method'. status is 'disclosed' only when a consensus method is published; 'parts' shows the provider list and the agreement count separately.",
+      "failover": "Whether the DVN falls back to a backup RPC, and what it does when consensus fails. CORE item: 'behaviour on consensus failure'. status refers to the current behaviour on consensus failure.",
+      "client": "Client implementation(s) the DVN runs.",
+      "keyCustody": "Signing-key custody mechanism (HSM, KMS, MPC, TEE). CORE item. 'The operator holds the keys' alone is not a mechanism and stays undisclosed.",
+      "cloudRegion": "Cloud provider and region. status is 'disclosed' when the provider of the DVN's own infrastructure is stated; 'parts.region' says whether regions are named.",
+      "soloPolicy": "Whether the DVN attests when it is the only required DVN (1/1 pathway).",
+      "signerThreshold": "EXTRA item, not one of the six asked for, because the grade-0 rule needs it: on-chain DVN signer quorum from eth_call quorum()/signerSize() on the Ethereum DVN contract. An on-chain read, not a published statement. Present only in the 2026-12-01 snapshot: public RPCs refused archive state for 2026-04-17, so the April value was not read (absent, not 'undisclosed')."
+    },
+    "rules": [
+      "A value is recorded only when a public source states it. Otherwise status is 'undisclosed' and value is null (or a partial value with the gap named).",
+      "Operator guidance (what LayerZero tells DVN operators to do) is never copied into an operator's own record.",
+      "'date' is the publish date of the source, the page's own last-updated date, or the Wayback snapshot date for an archived page; 'note' says which when it matters.",
+      "Quotes are 15 words or fewer; longer statements are paraphrased in 'value' or 'note'.",
+      "Not assessed: 'no anomalous attestations in the last 90 days' (needs on-chain monitoring, not disclosure)."
+    ],
+    "valueFormat": "'value' is always a string or null. For rpcProviders, 'parts' gives the status of the provider list, consensus method and agreement count separately."
+  },
+  "operators": [
+    {
+      "name": "LayerZero Labs",
+      "dvnAddressEthereum": "0x589dEDbD617e0CBcB916A9223F4d1300c294236b",
+      "snapshots": {
+        "2026-04-17": {
+          "rpcProviders": {
+            "value": null,
+            "parts": {
+              "providers": "undisclosed",
+              "consensusMethod": "undisclosed",
+              "agreementCount": "undisclosed"
+            },
+            "status": "undisclosed",
+            "source": null,
+            "date": null,
+            "quote": null,
+            "note": "No pre-incident source describes this DVN's own RPC setup. Checked: docs DVN Overview and Gasolina Overview (Wayback 2026-03-05), Gasolina Implementation Guide (2026-03-05), Build DVNs (2026-03-05), Integration Checklist (2026-02-11), DVN Addresses (2024-04-24), and the blog post 'LayerZero V2: Explaining DVNs' (2024-02-09). The V2 whitepaper was not read. The Gasolina guide only gave operators generic advice ('2+ per chain recommended')."
+          },
+          "failover": {
+            "value": null,
+            "status": "undisclosed",
+            "source": null,
+            "date": null,
+            "quote": null,
+            "note": "This DVN's external-to-internal failover was first disclosed on 2026-04-19, after the exploit. Before it, only the reference Gasolina docs showed a primary/backup pattern for third-party operators ('first URI is primary'), which is operator guidance, not this DVN's disclosure. See checklist.preIncidentFailoverDisclosure."
+          },
+          "client": {
+            "value": null,
+            "status": "undisclosed",
+            "source": null,
+            "date": null,
+            "quote": null,
+            "note": "Pre-incident docs say LayerZero Labs 'offers a simplified DVN implementation using Gasolina' to operators, but no pre-incident source says the LayerZero Labs DVN itself runs it."
+          },
+          "keyCustody": {
+            "value": null,
+            "status": "undisclosed",
+            "source": null,
+            "date": null,
+            "quote": null
+          },
+          "cloudRegion": {
+            "value": null,
+            "parts": {
+              "region": "undisclosed"
+            },
+            "status": "undisclosed",
+            "source": null,
+            "date": null,
+            "quote": null
+          },
+          "soloPolicy": {
+            "value": null,
+            "status": "undisclosed",
+            "source": null,
+            "date": null,
+            "quote": null,
+            "note": "No published policy. The Integration Checklist (Wayback 2026-02-11) told OApps to use more than one DVN and said LayerZero 'maintains a neutral stance'; it did not say whether this DVN would sign 1/1 pathways. The 2026-05-18 report later says it signed for whatever configuration an app chose."
+          }
+        },
+        "2026-12-01": {
+          "rpcProviders": {
+            "value": "Providers: self-operated (internal) nodes plus external RPC providers, names not given; post-incident categories are internal, dedicated-external and shared-external. Consensus method: quorum of multiple independent RPC sources, with explicit diversity across providers (internal and external), hosting environments and geographies; quorum across two clients is planned once the Rust client ships. Agreement count: not stated.",
+            "parts": {
+              "providers": "disclosed (categories only; names undisclosed)",
+              "consensusMethod": "disclosed",
+              "agreementCount": "undisclosed"
+            },
+            "status": "disclosed",
+            "source": "https://layerzero.network/publications/kelpdao-incident-report.pdf",
+            "date": "2026-05-18",
+            "quote": "requires multiple independent RPC sources quorum when reading security related data",
+            "moreSources": [
+              {
+                "source": "https://layerzero.network/blog/an-overdue-apology",
+                "date": "2026-05-08",
+                "quote": "granular quorums of internal, dedicated-external, and shared-external RPCs"
+              },
+              {
+                "source": "https://layerzero.network/blog/ongoing-security-updates",
+                "date": "2026-06-04",
+                "quote": "require quorum across not just internal and external RPCs, but also across clients"
+              }
+            ],
+            "note": "No source gives how many RPC responses must agree, so the grade-1 test '3 or more RPCs from different providers' cannot be confirmed."
+          },
+          "failover": {
+            "value": "Pre-incident design: when external RPCs were unreachable, the signer failed over to internal RPC nodes only (exploited by DoS on 2026-04-18). Current behaviour when the RPC quorum cannot be reached or sources disagree: not stated.",
+            "parts": {
+              "pastFailoverDesign": "disclosed (after the exploit)",
+              "currentBehaviourOnConsensusFailure": "undisclosed"
+            },
+            "status": "undisclosed",
+            "source": "https://layerzero.network/publications/kelpdao-incident-report.pdf",
+            "date": "2026-05-18",
+            "quote": "forced LayerZero's failover logic to rely exclusively on the poisoned internal RPC nodes",
+            "moreSources": [
+              {
+                "source": "https://layerzero.network/blog/kelpdao-incident-statement",
+                "date": "2026-04-19",
+                "quote": "The DDoS triggered the failover to the poisoned RPCs."
+              }
+            ],
+            "note": "'undisclosed' because no LayerZero Labs source says this DVN now halts (fails closed) on quorum failure. 'Fail closed' appears only in the operator checklist, which is guidance, not a statement about this DVN."
+          },
+          "client": {
+            "value": "One implementation confirmed in production: the TypeScript verifier client Gasolina (a rename to Aegis was announced on 2026-06-04; docs still say Gasolina on 2026-12-01). A Rust client (Veritas) is announced and in development; no source confirms it is live.",
+            "parts": {
+              "confirmedRunning": 1,
+              "announced": "Rust client Veritas, to run alongside Aegis"
+            },
+            "status": "disclosed",
+            "source": "https://layerzero.network/blog/ongoing-security-updates",
+            "date": "2026-06-04",
+            "quote": "The LayerZero Labs DVN will run both simultaneously and require quorum",
+            "moreSources": [
+              {
+                "source": "https://layerzero.network/publications/kelpdao-incident-report.pdf",
+                "date": "2026-05-18",
+                "quote": "Gasolina is the signer infrastructure"
+              },
+              {
+                "source": "https://layerzero.network/publications/kelpdao-incident-report.pdf",
+                "date": "2026-05-18",
+                "quote": "LayerZero Labs is developing a new Rust client"
+              },
+              {
+                "source": "https://layerzero.network/blog/explaining-decentralized-verifier-networks",
+                "date": "2026-05-27",
+                "quote": "LayerZero Labs is designing a DVN client in Rust."
+              }
+            ]
+          },
+          "keyCustody": {
+            "value": "Signer keys are held by LayerZero Labs in its Gasolina signer service; the mechanism (HSM, KMS, MPC) is not stated. The report says the keys were not compromised.",
+            "status": "undisclosed",
+            "source": "https://layerzero.network/publications/kelpdao-incident-report.pdf",
+            "date": "2026-05-18",
+            "quote": "For the LayerZero Labs DVN, those keys are held by LayerZero Labs.",
+            "note": "The report's table row 'Signer key custody (HSM, IAM, etc.)' is a row label, not a statement of what this DVN uses."
+          },
+          "cloudRegion": {
+            "value": "Pre-incident RPC environment: Google Cloud (GKE clusters in two separate regions, unnamed); that environment was replaced. Current hosting: diversity across hosting environments and geographies is required, but providers and regions are not named. Signer hosting not stated.",
+            "parts": {
+              "region": "undisclosed"
+            },
+            "status": "undisclosed",
+            "source": "https://layerzero.network/publications/kelpdao-incident-report.pdf",
+            "date": "2026-05-18",
+            "quote": "poisoned the op-geth running process on two separate GKE clusters in two separate regions"
+          },
+          "soloPolicy": {
+            "value": "Refuses to sign when it is the only required DVN. The signing service inspects the destination channel's UlnConfig and refuses until the channel is updated.",
+            "status": "disclosed",
+            "source": "https://layerzero.network/blog/kelpdao-incident-statement",
+            "date": "2026-04-19",
+            "quote": "will not sign or attest messages from any applications that utilize a 1/1 configuration",
+            "moreSources": [
+              {
+                "source": "https://layerzero.network/blog/an-overdue-apology",
+                "date": "2026-05-08",
+                "quote": "the LayerZero Labs DVN no longer services 1/1 DVN configurations"
+              },
+              {
+                "source": "https://layerzero.network/publications/kelpdao-incident-report.pdf",
+                "date": "2026-05-18",
+                "quote": "will refuse to sign as the sole required attestor on any channel"
+              }
+            ]
+          },
+          "signerThreshold": {
+            "value": "2 of 3 signers (Ethereum DVN contract)",
+            "status": "disclosed",
+            "source": "eth_call quorum() and signerSize() on 0x589dEDbD617e0CBcB916A9223F4d1300c294236b, Ethereum block ~26534986",
+            "date": "2026-12-01",
+            "quote": null,
+            "note": "On-chain read. Other chains not checked."
+          }
+        }
+      }
+    },
+    {
+      "name": "Google Cloud",
+      "dvnAddressEthereum": "0xd56e4eab23cb81f43168f9f45211eb027b9ac7cc",
+      "snapshots": {
+        "2026-04-17": {
+          "rpcProviders": {
+            "value": null,
+            "parts": {
+              "providers": "undisclosed",
+              "consensusMethod": "undisclosed",
+              "agreementCount": "undisclosed"
+            },
+            "status": "undisclosed",
+            "source": null,
+            "date": null,
+            "quote": null,
+            "note": "Checked: LayerZero launch post (2023-09-12), LayerZero DVN Addresses docs (Wayback 2024-04-24), Fortune launch article (2023-09-12). None describe how the verifier reads chain data."
+          },
+          "failover": {
+            "value": null,
+            "status": "undisclosed",
+            "source": null,
+            "date": null,
+            "quote": null
+          },
+          "client": {
+            "value": null,
+            "status": "undisclosed",
+            "source": null,
+            "date": null,
+            "quote": null
+          },
+          "keyCustody": {
+            "value": null,
+            "status": "undisclosed",
+            "source": null,
+            "date": null,
+            "quote": null
+          },
+          "cloudRegion": {
+            "value": null,
+            "parts": {
+              "region": "undisclosed"
+            },
+            "status": "undisclosed",
+            "source": null,
+            "date": null,
+            "quote": null,
+            "note": "Operated by Google Cloud, but no source states where the DVN is hosted or in which regions."
+          },
+          "soloPolicy": {
+            "value": null,
+            "status": "undisclosed",
+            "source": null,
+            "date": null,
+            "quote": null,
+            "note": "Docs (Wayback 2024-04-24) only say it joined the default Security Stack on 2023-09-19; nothing on 1/1 pathways."
+          }
+        },
+        "2026-12-01": {
+          "rpcProviders": {
+            "value": null,
+            "parts": {
+              "providers": "undisclosed",
+              "consensusMethod": "undisclosed",
+              "agreementCount": "undisclosed"
+            },
+            "status": "undisclosed",
+            "source": null,
+            "date": null,
+            "quote": null,
+            "note": "No post-incident statement found from Google Cloud. LayerZero's 'enterprise-dvns' post (2026-07-21) only repeats the 2023 launch framing."
+          },
+          "failover": {
+            "value": null,
+            "status": "undisclosed",
+            "source": null,
+            "date": null,
+            "quote": null
+          },
+          "client": {
+            "value": null,
+            "status": "undisclosed",
+            "source": null,
+            "date": null,
+            "quote": null
+          },
+          "keyCustody": {
+            "value": null,
+            "status": "undisclosed",
+            "source": null,
+            "date": null,
+            "quote": null
+          },
+          "cloudRegion": {
+            "value": null,
+            "parts": {
+              "region": "undisclosed"
+            },
+            "status": "undisclosed",
+            "source": null,
+            "date": null,
+            "quote": null
+          },
+          "soloPolicy": {
+            "value": null,
+            "status": "undisclosed",
+            "source": null,
+            "date": null,
+            "quote": null
+          },
+          "signerThreshold": {
+            "value": "2 of 3 signers (Ethereum DVN contract)",
+            "status": "disclosed",
+            "source": "eth_call quorum() and signerSize() on 0xd56e4eab23cb81f43168f9f45211eb027b9ac7cc, Ethereum block ~26534986",
+            "date": "2026-12-01",
+            "quote": null,
+            "note": "On-chain read."
+          }
+        }
+      }
+    },
+    {
+      "name": "Nethermind",
+      "dvnAddressEthereum": "0xa59ba433ac34d2927232918ef5b2eaafcf130ba5",
+      "operatorStatus": {
+        "value": "Nethermind announced on 2026-08-19 that it is migrating its DVN operations away from LayerZero. LayerZero's metadata API (fetched 2026-12-01) lists these contracts under id 'nethermind' with the display name 'Twinstake'. When that label was applied, and who runs the contracts now, was not found.",
+        "source": "https://www.nethermind.io/blog/nethermind-joins-chainlink-node-operator-network",
+        "date": "2026-08-19",
+        "quote": "Following an extensive review, Nethermind has joined the Chainlink Network as a node operator",
+        "moreSources": [
+          {
+            "source": "https://metadata.layerzero-api.com/v1/metadata/dvns",
+            "date": "2026-12-01",
+            "quote": null
+          }
+        ]
+      },
+      "snapshots": {
+        "2026-04-17": {
+          "rpcProviders": {
+            "value": null,
+            "parts": {
+              "providers": "undisclosed",
+              "consensusMethod": "undisclosed",
+              "agreementCount": "undisclosed"
+            },
+            "status": "undisclosed",
+            "source": null,
+            "date": null,
+            "quote": null
+          },
+          "failover": {
+            "value": null,
+            "status": "undisclosed",
+            "source": null,
+            "date": null,
+            "quote": null,
+            "note": "The 2024 docs mention a load balancer that spreads traffic across availability zones; that is about the DVN's own service, not RPC failover."
+          },
+          "client": {
+            "value": null,
+            "status": "undisclosed",
+            "source": null,
+            "date": null,
+            "quote": null
+          },
+          "keyCustody": {
+            "value": null,
+            "status": "undisclosed",
+            "source": null,
+            "date": null,
+            "quote": null
+          },
+          "cloudRegion": {
+            "value": "Google Cloud (GCP), spread across multiple availability zones behind a load balancer; zones and regions not named.",
+            "parts": {
+              "region": "undisclosed (multiple AZs, unnamed)"
+            },
+            "status": "disclosed",
+            "source": "https://web.archive.org/web/20240424165823/https://docs.layerzero.network/v2/developers/evm/technical-reference/dvn-addresses",
+            "date": "2024-04-24",
+            "quote": "A resilient DVN across multiple GCP Availability Zones, hosted by Nethermind.",
+            "note": "LayerZero's description of the DVN, not Nethermind's own. The text was gone from the page by the 2024-09-14 snapshot, so it may have been stale by 2026-04-17."
+          },
+          "soloPolicy": {
+            "value": null,
+            "status": "undisclosed",
+            "source": null,
+            "date": null,
+            "quote": null
+          }
+        },
+        "2026-12-01": {
+          "rpcProviders": {
+            "value": null,
+            "parts": {
+              "providers": "undisclosed",
+              "consensusMethod": "undisclosed",
+              "agreementCount": "undisclosed"
+            },
+            "status": "undisclosed",
+            "source": null,
+            "date": null,
+            "quote": null
+          },
+          "failover": {
+            "value": null,
+            "status": "undisclosed",
+            "source": null,
+            "date": null,
+            "quote": null
+          },
+          "client": {
+            "value": null,
+            "status": "undisclosed",
+            "source": null,
+            "date": null,
+            "quote": null
+          },
+          "keyCustody": {
+            "value": null,
+            "status": "undisclosed",
+            "source": null,
+            "date": null,
+            "quote": null
+          },
+          "cloudRegion": {
+            "value": null,
+            "parts": {
+              "region": "undisclosed"
+            },
+            "status": "undisclosed",
+            "source": null,
+            "date": null,
+            "quote": null,
+            "note": "The 2024 GCP description belonged to Nethermind-era operations and is no longer on the live docs. Who runs these contracts now, and where, is not stated."
+          },
+          "soloPolicy": {
+            "value": null,
+            "status": "undisclosed",
+            "source": null,
+            "date": null,
+            "quote": null
+          },
+          "signerThreshold": {
+            "value": "1 of 2 signers (Ethereum DVN contract)",
+            "status": "disclosed",
+            "source": "eth_call quorum() and signerSize() on 0xa59ba433ac34d2927232918ef5b2eaafcf130ba5, Ethereum block ~26534986",
+            "date": "2026-12-01",
+            "quote": null,
+            "note": "On-chain read. A quorum of 1 meets the grade-0 rule (1 or fewer signatures)."
+          }
+        }
+      }
+    },
+    {
+      "name": "Horizen Labs",
+      "dvnAddressEthereum": "0x380275805876ff19055ea900cdb2b46a94ecf20d",
+      "snapshots": {
+        "2026-04-17": {
+          "rpcProviders": {
+            "value": null,
+            "parts": {
+              "providers": "undisclosed",
+              "consensusMethod": "undisclosed",
+              "agreementCount": "undisclosed"
+            },
+            "status": "undisclosed",
+            "source": null,
+            "date": null,
+            "quote": null,
+            "note": "Only description found is LayerZero's one-line docs blurb (Wayback 2024-04-24), with no infrastructure detail."
+          },
+          "failover": {
+            "value": null,
+            "status": "undisclosed",
+            "source": null,
+            "date": null,
+            "quote": null
+          },
+          "client": {
+            "value": null,
+            "status": "undisclosed",
+            "source": null,
+            "date": null,
+            "quote": null
+          },
+          "keyCustody": {
+            "value": null,
+            "status": "undisclosed",
+            "source": null,
+            "date": null,
+            "quote": null
+          },
+          "cloudRegion": {
+            "value": null,
+            "parts": {
+              "region": "undisclosed"
+            },
+            "status": "undisclosed",
+            "source": null,
+            "date": null,
+            "quote": null
+          },
+          "soloPolicy": {
+            "value": null,
+            "status": "undisclosed",
+            "source": null,
+            "date": null,
+            "quote": null
+          }
+        },
+        "2026-12-01": {
+          "rpcProviders": {
+            "value": null,
+            "parts": {
+              "providers": "undisclosed",
+              "consensusMethod": "undisclosed",
+              "agreementCount": "undisclosed"
+            },
+            "status": "undisclosed",
+            "source": null,
+            "date": null,
+            "quote": null,
+            "note": "No post-incident statement found. LayerZero's explainer (2026-05-27) only lists Horizen Labs among 'enterprise signers'."
+          },
+          "failover": {
+            "value": null,
+            "status": "undisclosed",
+            "source": null,
+            "date": null,
+            "quote": null
+          },
+          "client": {
+            "value": null,
+            "status": "undisclosed",
+            "source": null,
+            "date": null,
+            "quote": null
+          },
+          "keyCustody": {
+            "value": null,
+            "status": "undisclosed",
+            "source": null,
+            "date": null,
+            "quote": null
+          },
+          "cloudRegion": {
+            "value": null,
+            "parts": {
+              "region": "undisclosed"
+            },
+            "status": "undisclosed",
+            "source": null,
+            "date": null,
+            "quote": null
+          },
+          "soloPolicy": {
+            "value": null,
+            "status": "undisclosed",
+            "source": null,
+            "date": null,
+            "quote": null
+          },
+          "signerThreshold": {
+            "value": "2 of 2 signers (Ethereum DVN contract 0x3802...)",
+            "status": "disclosed",
+            "source": "eth_call quorum() and signerSize() on 0x380275805876ff19055ea900cdb2b46a94ecf20d, Ethereum block ~26534986",
+            "date": "2026-12-01",
+            "quote": null,
+            "note": "On-chain read. A second Horizen Ethereum DVN (0x2f0b..., lzRead) was not checked."
+          }
+        }
+      }
+    },
+    {
+      "name": "Polyhedra (zkBridge / zkLightClient)",
+      "dvnAddressEthereum": "0x8ddf05f9a5c488b4973897e278b58895bf87cb24",
+      "operatorStatus": {
+        "value": "LayerZero's metadata API (fetched 2026-12-01) marks all 45 Polyhedra DVN entries on mainnet chains as deprecated. When and why was not found.",
+        "source": "https://metadata.layerzero-api.com/v1/metadata/dvns",
+        "date": "2026-12-01",
+        "quote": null
+      },
+      "snapshots": {
+        "2026-04-17": {
+          "rpcProviders": {
+            "value": "Described as proof-based rather than RPC-quorum based: zk proofs of source-chain consensus checked on-chain as a light client. Provider list and how block data is sourced: not stated. Agreement count: not applicable.",
+            "parts": {
+              "providers": "undisclosed",
+              "consensusMethod": "undisclosed (only a capability description: proofs 'can serve as' a light client)",
+              "agreementCount": "not applicable"
+            },
+            "status": "undisclosed",
+            "source": "https://web.archive.org/web/20240424165823/https://docs.layerzero.network/v2/developers/evm/technical-reference/dvn-addresses",
+            "date": "2024-04-24",
+            "quote": "Such proofs can serve as an on-chain light client without any additional trust assumptions.",
+            "note": "Held to the same standard as Canary's 'can be configured' line: a description of what the technology can do is not a statement of the method in force. Source is LayerZero's description (docs, Wayback 2024-04-24), not Polyhedra's own. The rubric's '3 or more RPCs' test does not fit a proof-based DVN."
+          },
+          "failover": {
+            "value": null,
+            "status": "undisclosed",
+            "source": null,
+            "date": null,
+            "quote": null
+          },
+          "client": {
+            "value": "Polyhedra's own zkBridge (zkLightClient) prover; no second implementation mentioned.",
+            "status": "disclosed",
+            "source": "https://web.archive.org/web/20240424165823/https://docs.layerzero.network/v2/developers/evm/technical-reference/dvn-addresses",
+            "date": "2024-04-24",
+            "quote": "A trustless and efficient DVN powered by Polyhedra's zkBridge."
+          },
+          "keyCustody": {
+            "value": null,
+            "status": "undisclosed",
+            "source": null,
+            "date": null,
+            "quote": null,
+            "note": "Whether any signing key is involved in submitting proofs is not described."
+          },
+          "cloudRegion": {
+            "value": null,
+            "parts": {
+              "region": "undisclosed"
+            },
+            "status": "undisclosed",
+            "source": null,
+            "date": null,
+            "quote": null
+          },
+          "soloPolicy": {
+            "value": null,
+            "status": "undisclosed",
+            "source": null,
+            "date": null,
+            "quote": null
+          }
+        },
+        "2026-12-01": {
+          "rpcProviders": {
+            "value": "Described as proof-based rather than RPC-quorum based: zk proofs of source-chain consensus checked on-chain as a light client. Provider list and how block data is sourced: not stated. Agreement count: not applicable.",
+            "parts": {
+              "providers": "undisclosed",
+              "consensusMethod": "undisclosed (only a capability description: proofs 'can serve as' a light client)",
+              "agreementCount": "not applicable"
+            },
+            "status": "undisclosed",
+            "source": "https://web.archive.org/web/20240424165823/https://docs.layerzero.network/v2/developers/evm/technical-reference/dvn-addresses",
+            "date": "2024-04-24",
+            "quote": "Such proofs can serve as an on-chain light client without any additional trust assumptions.",
+            "note": "Held to the same standard as Canary's 'can be configured' line: a description of what the technology can do is not a statement of the method in force. Source is LayerZero's description (docs, Wayback 2024-04-24), not Polyhedra's own. The rubric's '3 or more RPCs' test does not fit a proof-based DVN."
+          },
+          "failover": {
+            "value": null,
+            "status": "undisclosed",
+            "source": null,
+            "date": null,
+            "quote": null
+          },
+          "client": {
+            "value": "Polyhedra zkBridge prover (2024 description).",
+            "status": "disclosed",
+            "source": "https://web.archive.org/web/20240424165823/https://docs.layerzero.network/v2/developers/evm/technical-reference/dvn-addresses",
+            "date": "2024-04-24",
+            "quote": "A trustless and efficient DVN powered by Polyhedra's zkBridge.",
+            "note": "Same 2024 LayerZero description; the DVN is now marked deprecated in LayerZero's metadata."
+          },
+          "keyCustody": {
+            "value": null,
+            "status": "undisclosed",
+            "source": null,
+            "date": null,
+            "quote": null
+          },
+          "cloudRegion": {
+            "value": null,
+            "parts": {
+              "region": "undisclosed"
+            },
+            "status": "undisclosed",
+            "source": null,
+            "date": null,
+            "quote": null
+          },
+          "soloPolicy": {
+            "value": null,
+            "status": "undisclosed",
+            "source": null,
+            "date": null,
+            "quote": null
+          },
+          "signerThreshold": {
+            "value": null,
+            "status": "undisclosed",
+            "source": "eth_call quorum() on 0x8ddf05f9a5c488b4973897e278b58895bf87cb24 reverted",
+            "date": "2026-12-01",
+            "quote": null,
+            "note": "Not a standard multisig DVN contract."
+          }
+        }
+      }
+    },
+    {
+      "name": "Deutsche Telekom MMS",
+      "dvnAddressEthereum": "0x373a6e5c0c4e89e24819f00aa37ea370917aaff4",
+      "snapshots": {
+        "2026-04-17": {
+          "rpcProviders": {
+            "value": null,
+            "parts": {
+              "providers": "undisclosed",
+              "consensusMethod": "undisclosed",
+              "agreementCount": "undisclosed"
+            },
+            "status": "undisclosed",
+            "source": null,
+            "date": null,
+            "quote": null,
+            "note": "Checked: LayerZero announcement (2025-05-21), Telekom business staking page (fetched 2026-12-01). Neither covers RPC setup."
+          },
+          "failover": {
+            "value": null,
+            "status": "undisclosed",
+            "source": null,
+            "date": null,
+            "quote": null
+          },
+          "client": {
+            "value": null,
+            "status": "undisclosed",
+            "source": null,
+            "date": null,
+            "quote": null
+          },
+          "keyCustody": {
+            "value": null,
+            "status": "undisclosed",
+            "source": null,
+            "date": null,
+            "quote": null
+          },
+          "cloudRegion": {
+            "value": "Open Telekom Cloud, twin-core data centers in Germany and the Netherlands.",
+            "parts": {
+              "region": "disclosed (Germany and Netherlands)"
+            },
+            "status": "disclosed",
+            "source": "https://layerzero.network/blog/deutsche-telekom-mms-joins-layerzero-as-dvn",
+            "date": "2025-05-21",
+            "quote": "With twin-core data centers across Germany and the Netherlands",
+            "moreSources": [
+              {
+                "source": "https://layerzero.network/blog/deutsche-telekom-mms-joins-layerzero-as-dvn",
+                "date": "2025-05-21",
+                "quote": "Leveraging its trusted Open Telekom Cloud (OTC) infrastructure, Deutsche Telekom MMS operates the DVN"
+              }
+            ],
+            "note": "Published on LayerZero's blog with a quote from Deutsche Telekom MMS; not on a Telekom-owned page."
+          },
+          "soloPolicy": {
+            "value": null,
+            "status": "undisclosed",
+            "source": null,
+            "date": null,
+            "quote": null
+          }
+        },
+        "2026-12-01": {
+          "rpcProviders": {
+            "value": null,
+            "parts": {
+              "providers": "undisclosed",
+              "consensusMethod": "undisclosed",
+              "agreementCount": "undisclosed"
+            },
+            "status": "undisclosed",
+            "source": null,
+            "date": null,
+            "quote": null,
+            "note": "No post-incident statement found."
+          },
+          "failover": {
+            "value": null,
+            "status": "undisclosed",
+            "source": null,
+            "date": null,
+            "quote": null
+          },
+          "client": {
+            "value": null,
+            "status": "undisclosed",
+            "source": null,
+            "date": null,
+            "quote": null
+          },
+          "keyCustody": {
+            "value": null,
+            "status": "undisclosed",
+            "source": null,
+            "date": null,
+            "quote": null
+          },
+          "cloudRegion": {
+            "value": "Open Telekom Cloud, twin-core data centers in Germany and the Netherlands.",
+            "parts": {
+              "region": "disclosed (Germany and Netherlands)"
+            },
+            "status": "disclosed",
+            "source": "https://layerzero.network/blog/enterprise-dvns",
+            "date": "2026-07-21",
+            "quote": "built on Open Telekom Cloud, with twin-core data centers in Germany and the Netherlands"
+          },
+          "soloPolicy": {
+            "value": null,
+            "status": "undisclosed",
+            "source": null,
+            "date": null,
+            "quote": null
+          },
+          "signerThreshold": {
+            "value": "1 of 1 signer (Ethereum DVN contract)",
+            "status": "disclosed",
+            "source": "eth_call quorum() and signerSize() on 0x373a6e5c0c4e89e24819f00aa37ea370917aaff4, Ethereum block ~26534986",
+            "date": "2026-12-01",
+            "quote": null,
+            "note": "On-chain read. One registered signer; whether that key is itself threshold/MPC is not stated. Meets the grade-0 rule as written."
+          }
+        }
+      }
+    },
+    {
+      "name": "Canary",
+      "dvnAddressEthereum": "0xa4fe5a5b9a846458a70cd0748228aed3bf65c2cd",
+      "snapshots": {
+        "2026-04-17": {
+          "rpcProviders": {
+            "value": "Providers: Infura, Alchemy, QuickNode and independently run nodes (HackMD note, authorship not confirmed). Consensus method: not stated. Agreement count: not stated.",
+            "parts": {
+              "providers": "disclosed (unconfirmed author)",
+              "consensusMethod": "undisclosed",
+              "agreementCount": "undisclosed"
+            },
+            "status": "undisclosed",
+            "source": "https://hackmd.io/@ali2251/B1oLZ8gE1x",
+            "date": "2024-12-11",
+            "quote": "Redundancy across top node providers (Infura, Alchemy, QuickNode) and independently run nodes",
+            "moreSources": [
+              {
+                "source": "https://canary-protocol.ghost.io/building-a-trustless-dvn-with-tee/",
+                "date": "2024-12-18",
+                "quote": "the verifier code can be configured to verify the transaction on multiple sources"
+              }
+            ],
+            "note": "Pre-incident sources describe redundancy and an option for multiple sources, not a quorum rule in force. HackMD dates come from the note's own timestamps (created 2024-12-06, last changed 2024-12-11); the author is shown as 'Ali Azam', not confirmed as Canary."
+          },
+          "failover": {
+            "value": null,
+            "status": "undisclosed",
+            "source": null,
+            "date": null,
+            "quote": null
+          },
+          "client": {
+            "value": "In-house DVN implementation built for TEEs (not Gasolina); the engineering post shows Go code.",
+            "status": "disclosed",
+            "source": "https://canary-protocol.ghost.io/building-a-trustless-dvn-with-tee/",
+            "date": "2024-12-18",
+            "quote": "we've created a DVN that can provide mathematical guarantees about its behavior",
+            "note": "The language (Go) is shown in code samples, not stated outright; LayerZero states it on 2026-05-27."
+          },
+          "keyCustody": {
+            "value": "HSM-held keys inside the SecureWing stack, with execution in TEEs (AWS Nitro).",
+            "status": "disclosed",
+            "source": "https://canary-protocol.gitbook.io/canary/overview/canary-products/what-is-securewing",
+            "date": "2025-11-04",
+            "quote": "Securely store and manage cryptographic keys, safeguarding against key compromise and unauthorised access.",
+            "note": "Quote is the 'Hardware Security Modules (HSM)' bullet. The Canary DVN page says it is 'Powered by SecureWing'. Date is the page's own last-updated stamp; no Wayback copy of this page was found."
+          },
+          "cloudRegion": {
+            "value": "AWS (Nitro Enclaves); region not named.",
+            "parts": {
+              "region": "undisclosed"
+            },
+            "status": "disclosed",
+            "source": "https://web.archive.org/web/20260118133108/https://canary-protocol.gitbook.io/canary/overview/canary-dvn-and-eigenlayer-redistribution-how-it-works",
+            "date": "2026-01-18",
+            "quote": "It operates within trusted execution environments, specifically AWS Nitro.",
+            "note": "Quote checked against the Wayback snapshot of 2026-01-18."
+          },
+          "soloPolicy": {
+            "value": null,
+            "status": "undisclosed",
+            "source": null,
+            "date": null,
+            "quote": null
+          }
+        },
+        "2026-12-01": {
+          "rpcProviders": {
+            "value": "Providers: independent RPC providers, names not given in current official sources. Consensus method: K-of-N quorum across independent RPC providers, checked inside TEEs before signing. Agreement count: K and N not stated.",
+            "parts": {
+              "providers": "disclosed (categories only)",
+              "consensusMethod": "disclosed",
+              "agreementCount": "undisclosed (K and N not given)"
+            },
+            "status": "disclosed",
+            "source": "https://canary-protocol.ghost.io/from-keys-to-proofs-introducing-cipher/",
+            "date": "2026-08-13",
+            "quote": "K-of-N quorum logic across independent RPC providers, confirmation thresholds, and chain state"
+          },
+          "failover": {
+            "value": null,
+            "status": "undisclosed",
+            "source": null,
+            "date": null,
+            "quote": null,
+            "note": "No statement on what happens when the K-of-N quorum is not met."
+          },
+          "client": {
+            "value": "One custom, independent client (Go) running in AWS Nitro enclaves; not a shared reference implementation.",
+            "parts": {
+              "confirmedRunning": 1
+            },
+            "status": "disclosed",
+            "source": "https://canary-protocol.ghost.io/from-keys-to-proofs-introducing-cipher/",
+            "date": "2026-08-13",
+            "quote": "Canary is a fully independent verification client.",
+            "moreSources": [
+              {
+                "source": "https://layerzero.network/blog/explaining-decentralized-verifier-networks",
+                "date": "2026-05-27",
+                "quote": "operates an in-house Go client within AWS Nitro enclaves"
+              }
+            ]
+          },
+          "keyCustody": {
+            "value": "HSM-held keys inside the SecureWing stack, with execution in TEEs (AWS Nitro).",
+            "status": "disclosed",
+            "source": "https://canary-protocol.gitbook.io/canary/overview/canary-products/what-is-securewing",
+            "date": "2025-11-04",
+            "quote": "Securely store and manage cryptographic keys, safeguarding against key compromise and unauthorised access."
+          },
+          "cloudRegion": {
+            "value": "AWS Nitro today; says it is expanding to multi-cloud and multi-region. Regions not named.",
+            "parts": {
+              "region": "undisclosed"
+            },
+            "status": "disclosed",
+            "source": "https://canary-protocol.ghost.io/from-keys-to-proofs-introducing-cipher/",
+            "date": "2026-08-13",
+            "quote": "Canary is expanding toward multi-cloud, multi-region, multi-hardware infrastructure",
+            "moreSources": [
+              {
+                "source": "https://layerzero.network/blog/enterprise-dvns",
+                "date": "2026-07-21",
+                "quote": "Canary runs inside AWS Nitro enclaves."
+              }
+            ]
+          },
+          "soloPolicy": {
+            "value": null,
+            "status": "undisclosed",
+            "source": null,
+            "date": null,
+            "quote": null,
+            "note": "The Cipher post says every application configures its own DVN setup; no refusal policy for 1/1 pathways."
+          },
+          "signerThreshold": {
+            "value": "1 of 1 signer (Ethereum DVN contract)",
+            "status": "disclosed",
+            "source": "eth_call quorum() and signerSize() on 0xa4fe5a5b9a846458a70cd0748228aed3bf65c2cd, Ethereum block ~26534986",
+            "date": "2026-12-01",
+            "quote": null,
+            "note": "On-chain read. Canary's docs describe a K-of-N quorum of TEE nodes, but the contract registers a single signer; how the two fit is not explained publicly. Meets the grade-0 rule as written."
+          }
+        }
+      }
+    }
+  ],
+  "checklist": {
+    "operatorChecklist": {
+      "title": "Gasolina Implementation Guide: Production hardening checklist",
+      "url": "https://docs.layerzero.network/v2/workers/off-chain/gasolina-implementation#production-hardening-checklist",
+      "fetched": "2026-12-01",
+      "scope": "Says it is the required posture for any Gasolina-derived DVN attesting production messages; the reference templates may not enable all items by default.",
+      "versions": [
+        {
+          "label": "v0: no checklist (pre-incident)",
+          "snapshot": "2026-03-05",
+          "url": "https://web.archive.org/web/20260305201826/https://docs.layerzero.network/v2/workers/off-chain/gasolina-implementation",
+          "items": [
+            "RPC providers: '2+ per chain recommended'",
+            "Use at least 2 RPC providers per chain for redundancy",
+            "Order URIs by preference (first URI is primary)",
+            "Use HSM-backed keys (KMS) for production",
+            "Troubleshooting: 'add backup providers' on RPC connection failures"
+          ]
+        },
+        {
+          "label": "v1",
+          "firstArchived": "2026-05-18",
+          "lastSeen": "2026-06-06",
+          "url": "https://web.archive.org/web/20260518023156/https://docs.layerzero.network/v2/workers/off-chain/gasolina-implementation",
+          "items": [
+            "RPC quorum >= 2 for every chain; quorum: 1 means one compromised RPC can forge data",
+            "All configured RPCs treated as primary, not as failover",
+            "At least 3 RPC providers per chain for production",
+            "Provider diversity: no two RPCs sharing infrastructure",
+            "Documented RPC selection rationale; drift monitoring on RPC disagreement",
+            "Reorg-aware confirmation depth",
+            "Config (providers.json, signer set, quorum) hash-pinned, versioned, Object Lock, multi-party changes",
+            "Binary integrity: SHA256 attestation, reproducible builds, signed releases, supply-chain pinning",
+            "HSM or cloud-KMS keys; rotation policy; multi-party signing where supported; signing audit log",
+            "API gateway: WAF, IAM auth, IP allowlist, no public binding, TLS 1.2+",
+            "Monitoring: attestation latency, source/destination reconciliation, config drift, on-call",
+            "Incident response: kill-switch tested quarterly, isolation playbook, integrator comms"
+          ]
+        },
+        {
+          "label": "v2 (current)",
+          "firstArchived": "2026-10-13",
+          "matchesLiveOn": "2026-12-01",
+          "url": "https://docs.layerzero.network/v2/workers/off-chain/gasolina-implementation#production-hardening-checklist",
+          "items": [
+            {
+              "item": "Matching responses from 3 to 4 or more independent provider entities per chain",
+              "quote": "Require matching responses from at least 3 or 4 independent provider entities"
+            },
+            {
+              "item": "Multiple URLs from one vendor count as one fault domain; quorum: 1 never acceptable"
+            },
+            {
+              "item": "No failover-only RPCs",
+              "quote": "Treat all configured RPCs as primary, not as failover."
+            },
+            {
+              "item": "Halt on disagreement or missing quorum",
+              "quote": "Fail closed when quorum (at least 3 independent providers) cannot be reached"
+            },
+            {
+              "item": "Prefer an operator-run node in the quorum"
+            },
+            {
+              "item": "Export RPC health, lag, disagreement-rate and quorum-failure metrics"
+            },
+            {
+              "item": "Provider lists and quorum files changed only through a reviewed, multi-party path; versioned / Object Lock"
+            },
+            {
+              "item": "Signer threshold of 2 or more",
+              "quote": "Require at least 2 signatures for production."
+            },
+            {
+              "item": "Multiple distinct signer identities; signers isolated in separate compute or trust domains"
+            },
+            {
+              "item": "No mnemonics in production",
+              "quote": "Use cloud KMS or HSM-backed keys for production signers."
+            },
+            {
+              "item": "Client diversity",
+              "quote": "Add independent implementations when available, such as Rust or partner-written clients."
+            },
+            {
+              "item": "Independent deployments (pipelines, credentials, hosts, image digests); pin images by digest"
+            },
+            {
+              "item": "Authenticated gateway, no public exposure, rate limits, TLS 1.2+, audit logs"
+            },
+            {
+              "item": "Required checks before every signature (source tx, packet event, hash, confirmations, expiry, destination config via RPC quorum)"
+            },
+            {
+              "item": "Alerts on signer/key-policy changes, RPC quorum failures, abnormal volume; kill-switch tested quarterly"
+            }
+          ]
+        }
+      ]
+    },
+    "productionDvnConfiguration": {
+      "title": "Production DVN Configuration (for OApps choosing DVNs)",
+      "url": "https://docs.layerzero.network/v2/concepts/modular-security/production-dvn-configuration",
+      "firstArchived": "2026-06-06",
+      "fetched": "2026-12-01",
+      "items": [
+        "Diversity rules in priority order: operator, infrastructure (cloud, RPC providers, key custody), verification method, geography",
+        "Threat model names RPC compromise: an attacker who controls every RPC a DVN reads can make it sign forged events",
+        "Tiers: 2-of-2, 2-of-3, 2-of-3 redundant, 3-of-3 plus 1-of-2 optional",
+        "Config Checker warning 'less-than-2-dvns'",
+        "Confirmation floors (e.g. Ethereum 15 minimum, 32 preferred)",
+        "Pre-launch checks: resolved config, sorted DVN arrays, symmetric send/receive, no Dead DVN, explicit executor, rollback plan"
+      ]
+    },
+    "otherGuidance": [
+      {
+        "title": "Migrating from a Single-DVN Configuration",
+        "url": "https://docs.layerzero.network/v2/get-started/migrating-from-single-dvn",
+        "firstArchived": "2026-06-06",
+        "note": "Asks for a second DVN with different node infrastructure and RPC providers."
+      },
+      {
+        "title": "Integration Checklist (pre-incident)",
+        "url": "https://web.archive.org/web/20260211213219/https://docs.layerzero.network/v2/tools/integration-checklist",
+        "snapshot": "2026-02-11",
+        "note": "Told OApps to use more than one DVN per production pathway; said nothing about RPC quorum."
+      },
+      {
+        "title": "LayerZero recommendation to apps",
+        "url": "https://layerzero.network/blog/an-overdue-apology",
+        "date": "2026-05-08",
+        "quote": "Configure your DVNs to include at least two parties, though three to five is better"
+      },
+      {
+        "title": "Default pathway change",
+        "url": "https://layerzero.network/blog/ongoing-security-updates-july-10",
+        "date": "2026-07-10",
+        "note": "Endpoint v2 defaults moved to a minimum 3-of-3 DVN setup on 2026-07-09; about 0.5% of pathways still pending then."
+      }
+    ],
+    "inconsistencies": [
+      "The Gasolina Overview page still says '2+ per chain recommended' for RPC providers (fetched 2026-12-01), while the Implementation Guide checklist requires 3 to 4 independent entities."
+    ],
+    "preIncidentFailoverDisclosure": {
+      "answer": "LayerZero Labs' own failover from external to internal RPC nodes was not found in any source dated on or before 2026-04-17. It was first disclosed in the 2026-04-19 incident statement, then in detail in the 2026-05-18 report. What was public before the exploit was the reference Gasolina guidance for third-party operators, which set out a primary/backup RPC pattern.",
+      "evidence": [
+        {
+          "source": "https://layerzero.network/blog/kelpdao-incident-statement",
+          "date": "2026-04-19",
+          "quote": "uses both internal and external RPCs for redundancy"
+        },
+        {
+          "source": "https://web.archive.org/web/20260305201826/https://docs.layerzero.network/v2/workers/off-chain/gasolina-implementation",
+          "date": "2026-03-05",
+          "quote": "Order URIs by preference (first URI is primary)",
+          "note": "Operator guidance, not this DVN."
+        },
+        {
+          "source": "https://web.archive.org/web/20260420071224/https://github.com/LayerZero-Labs/gasolina-aws/blob/main/cdk/gasolina/config/providers/mainnet/providers.json",
+          "date": "2026-04-20",
+          "quote": null,
+          "note": "Reference template providers.json listed two Ethereum URIs with quorum 1. Snapshot is 3 days after the cut-off, so it is not used for the 2026-04-17 column; the commit date is not visible. The gasolina-aws and gasolina-gcp repos return 404 today."
+        }
+      ]
+    }
+  }
+}

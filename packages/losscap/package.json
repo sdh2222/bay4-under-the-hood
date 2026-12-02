@@ -1,0 +1,9 @@
+{
+  "name": "@bay4/losscap",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "src/index.ts",
+  "scripts": { "test": "vitest run" },
+  "dependencies": { "viem": "^2" },
+  "devDependencies": { "vitest": "^3", "typescript": "^5" }
+}

@@ -1,0 +1,29 @@
+{
+  "version": "0.1.0",
+  "description": "Shows the maximum sandwich loss of a Uniswap swap before you sign. Universal Router (V2, V3, V4) and V2 Router02 on Ethereum, Base, Arbitrum, Optimism and Polygon.",
+  "proposedName": "Loss Cap",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sdh2222/bay4-under-the-hood.git",
+    "directory": "snap"
+  },
+  "source": {
+    "shasum": "yyyASN1I2/eCVnrvG5JRrFoVp1PNsRcGocZ72wIFUgY=",
+    "location": {
+      "npm": {
+        "filePath": "dist/bundle.js",
+        "iconPath": "images/icon.svg",
+        "packageName": "@bay4/losscap-snap",
+        "registry": "https://registry.npmjs.org/"
+      }
+    }
+  },
+  "initialPermissions": {
+    "endowment:transaction-insight": {
+      "allowTransactionOrigin": false
+    },
+    "endowment:ethereum-provider": {}
+  },
+  "platformVersion": "13.0.0",
+  "manifestVersion": "0.1"
+}

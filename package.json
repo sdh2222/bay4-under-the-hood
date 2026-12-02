@@ -1,0 +1,7 @@
+{
+  "name": "bay4-under-the-hood",
+  "private": true,
+  "scripts": {
+    "test": "pnpm -r test"
+  }
+}

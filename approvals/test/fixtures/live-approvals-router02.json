@@ -1,0 +1,155 @@
+{
+ "source": "audit of Router02 on ethereum, state block 26538458",
+ "generatedAt": "2026-12-01T23:12:42.000Z",
+ "approvals": [
+  {
+   "token": {
+    "address": "0x45C7D5E458328768D6aB1816B10E62FA7CFbFF61",
+    "symbol": "MAGAGA",
+    "decimals": 9,
+    "verified": true
+   },
+   "spender": {
+    "address": "0x03b30387E2c96174E764aA6fb5Be3F98c554Fa96",
+    "kind": "eoa",
+    "delegatedTo": null,
+    "verified": null,
+    "name": null,
+    "proxy": false,
+    "implementation": null,
+    "isToken": false,
+    "deployedAt": null,
+    "deployedAtIso": null,
+    "deployBlock": null,
+    "deployTx": null,
+    "ageDays": null
+   },
+   "allowance": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+   "allowanceDisplay": "unlimited",
+   "lastApproval": {
+    "txHash": "0x0684e957f85dd75197f6de034de99165f4f8288e3f301bafaa24a1a17d698ae2",
+    "blockNumber": 24291411,
+    "timestamp": 1769098007,
+    "time": "2026-01-22T16:06:47Z",
+    "value": "115792089237316195423570985008687907853269984665640564039457584007913129639935"
+   },
+   "approvalEvents": 1,
+   "flags": [
+    "unlimited"
+   ],
+   "riskScore": 35
+  },
+  {
+   "token": {
+    "address": "0xd312ff83CCB352Ae000ecca6ef1976FEbaC59f9E",
+    "symbol": "FINER",
+    "decimals": 18,
+    "verified": false
+   },
+   "spender": {
+    "address": "0xd312ff83CCB352Ae000ecca6ef1976FEbaC59f9E",
+    "kind": "contract",
+    "delegatedTo": null,
+    "verified": false,
+    "name": null,
+    "proxy": false,
+    "implementation": null,
+    "isToken": true,
+    "deployedAt": 1694781083,
+    "deployedAtIso": "2023-09-15T12:31:23Z",
+    "deployBlock": 18141635,
+    "deployTx": "0x6c0d32d2fe39dd4f887b6631557bf70c315daec6dc64ce0d72b20ff4c6623a1d",
+    "ageDays": 1173
+   },
+   "allowance": "3384323943598698811031232",
+   "allowanceDisplay": "3384323.943598698811031232",
+   "lastApproval": {
+    "txHash": "0x192267b60ed74647efcbd87dda80cc20344a4c350c91ee361b970f9e787c41e5",
+    "blockNumber": 18141874,
+    "timestamp": 1694783999,
+    "time": "2023-09-15T13:19:59Z",
+    "value": "3384323943598698811031232"
+   },
+   "approvalEvents": 3,
+   "flags": [
+    "spender_is_token_contract",
+    "spender_unverified",
+    "token_unverified"
+   ],
+   "riskScore": 75
+  },
+  {
+   "token": {
+    "address": "0x61436Cab1918291a0e4c63ebf6a300ad266ee19D",
+    "symbol": "JUNNI",
+    "decimals": 9,
+    "verified": true
+   },
+   "spender": {
+    "address": "0xe4f780F3889a5ba025813Eb47025199bBE2Ba9Bb",
+    "kind": "contract",
+    "delegatedTo": null,
+    "verified": false,
+    "name": null,
+    "proxy": false,
+    "implementation": null,
+    "isToken": false,
+    "deployedAt": 1728691499,
+    "deployedAtIso": "2024-10-12T00:04:59Z",
+    "deployBlock": 20945836,
+    "deployTx": "0x607606e9c5cecb24a96fed1d39b2ced3f9cead268d5bcc808d849fbe3bb4b1b6",
+    "ageDays": 780
+   },
+   "allowance": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+   "allowanceDisplay": "unlimited",
+   "lastApproval": {
+    "txHash": "0xf481524ea6306ae5081186472ce9539a74576c6f5add9dcee60bad7504236111",
+    "blockNumber": 20945946,
+    "timestamp": 1728692819,
+    "time": "2024-10-12T00:26:59Z",
+    "value": "115792089237316195423570985008687907853269984665640564039457584007913129639935"
+   },
+   "approvalEvents": 1,
+   "flags": [
+    "spender_unverified",
+    "unlimited"
+   ],
+   "riskScore": 40
+  },
+  {
+   "token": {
+    "address": "0xf07Ebf00Aa847bBB0057b92cB469747e2c7C8a4F",
+    "symbol": "echoes",
+    "decimals": 18,
+    "verified": true
+   },
+   "spender": {
+    "address": "0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D",
+    "kind": "contract",
+    "delegatedTo": null,
+    "verified": true,
+    "name": "UniswapV2Router02",
+    "proxy": false,
+    "implementation": null,
+    "isToken": false,
+    "deployedAt": 1591388241,
+    "deployedAtIso": "2020-06-05T20:17:21Z",
+    "deployBlock": 10207858,
+    "deployTx": "0x4fc1580e7f66c58b7c26881cce0aab9c3509afe6e507527f30566fbf8039bcd0",
+    "ageDays": 2370
+   },
+   "allowance": "54880000000000000000000000",
+   "allowanceDisplay": "54880000",
+   "lastApproval": {
+    "txHash": "0xdb1faab66a91c81009d01f0c5c89fbc3b532aed35e5441322623f334852eeeb3",
+    "blockNumber": 26328258,
+    "timestamp": 1793636507,
+    "time": "2026-11-02T16:21:47Z",
+    "value": "54880000000000000000000000"
+   },
+   "approvalEvents": 214,
+   "flags": [],
+   "riskScore": 0
+  }
+ ]
+}

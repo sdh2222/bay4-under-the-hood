@@ -1,0 +1,1956 @@
+{
+  "asOf": "2026-12-01",
+  "generatedAt": "2026-12-01T23:29:21Z",
+  "latest": {
+    "src": {
+      "chain": "arbitrum",
+      "block": 529290127,
+      "time": "2026-12-01T23:27:47Z",
+      "outboundNonce": 3537
+    },
+    "dst": {
+      "chain": "ethereum",
+      "block": 26538545,
+      "time": "2026-12-01T23:27:35Z"
+    }
+  },
+  "pathway": {
+    "srcEid": 30110,
+    "dstEid": 30101,
+    "srcChain": "arbitrum",
+    "dstChain": "ethereum",
+    "srcOApp": "0x4186bfc76e2e237523cbc30fd220fe055156b41f",
+    "dstOApp": "0x85d456b2dff1fd8245387c0bfb64dfb700e98ef3",
+    "senderFrom": "peers",
+    "srcEndpoint": "0x1a44076050125825900e736c501f859c50fe728c",
+    "dstEndpoint": "0x1a44076050125825900e736c501f859c50fe728c",
+    "receiveLib": "0xc02ab410f0734efa3f14628780e6e695156024c2",
+    "receiveLibrary": [
+      {
+        "block": 26454142,
+        "lib": "0xc02ab410f0734efa3f14628780e6e695156024c2",
+        "isDefault": false
+      },
+      {
+        "block": 26538545,
+        "lib": "0xc02ab410f0734efa3f14628780e6e695156024c2",
+        "isDefault": false
+      }
+    ],
+    "registryReceiveUln302": "0xc02ab410f0734efa3f14628780e6e695156024c2"
+  },
+  "params": {
+    "nonces": "3528..3537",
+    "windowSec": 7200,
+    "lookbackSec": 0,
+    "lateSec": 1800,
+    "fullWindow": false,
+    "extraWindows": [],
+    "crossCheck": null
+  },
+  "configHistory": [
+    {
+      "label": "nonce 3528",
+      "block": 26454142,
+      "time": "2026-11-20T05:13:47Z",
+      "confirmations": 64,
+      "requiredDVNCount": 4,
+      "optionalDVNCount": 0,
+      "optionalThreshold": 0,
+      "requiredDVNs": [
+        "0x380275805876ff19055ea900cdb2b46a94ecf20d",
+        "0x589dedbd617e0cbcb916a9223f4d1300c294236b",
+        "0xa4fe5a5b9a846458a70cd0748228aed3bf65c2cd",
+        "0xd56e4eab23cb81f43168f9f45211eb027b9ac7cc"
+      ],
+      "optionalDVNs": [],
+      "receiveLibrary": "0xc02ab410f0734efa3f14628780e6e695156024c2",
+      "isDefaultLibrary": false
+    },
+    {
+      "label": "latest",
+      "block": 26538545,
+      "time": "2026-12-01T23:27:35Z",
+      "confirmations": 64,
+      "requiredDVNCount": 4,
+      "optionalDVNCount": 0,
+      "optionalThreshold": 0,
+      "requiredDVNs": [
+        "0x380275805876ff19055ea900cdb2b46a94ecf20d",
+        "0x589dedbd617e0cbcb916a9223f4d1300c294236b",
+        "0xa4fe5a5b9a846458a70cd0748228aed3bf65c2cd",
+        "0xd56e4eab23cb81f43168f9f45211eb027b9ac7cc"
+      ],
+      "optionalDVNs": [],
+      "receiveLibrary": "0xc02ab410f0734efa3f14628780e6e695156024c2",
+      "isDefaultLibrary": false
+    }
+  ],
+  "messages": [
+    {
+      "nonce": 3528,
+      "guid": "0xcf38bba454cefe9d7367d25428a680bf548588f30dbbbff5385c577987653a5a",
+      "src": {
+        "chain": "arbitrum",
+        "block": 525830519,
+        "time": "2026-11-20T05:13:43Z",
+        "tx": "0x22ed9d6628e9d64ccd3ed435d519426d33c9eb24bbb3bd80d88ae7f2bedd8408",
+        "logIndex": 3,
+        "payloadHash": "0xf191e95dc3cb6a77f953977d8b98885526b136e0ac6a018f45cb5aebb7734ee2",
+        "sendLibrary": "0x975bcd720be66659e3eb3c0e4f1866a3020e493a"
+      },
+      "config": {
+        "dstBlock": 26454142,
+        "dstTime": "2026-11-20T05:13:47Z",
+        "receiveLibrary": "0xc02ab410f0734efa3f14628780e6e695156024c2",
+        "isDefaultLibrary": false,
+        "confirmations": 64,
+        "requiredDVNCount": 4,
+        "optionalDVNCount": 0,
+        "optionalThreshold": 0,
+        "requiredDVNs": [
+          "0x380275805876ff19055ea900cdb2b46a94ecf20d",
+          "0x589dedbd617e0cbcb916a9223f4d1300c294236b",
+          "0xa4fe5a5b9a846458a70cd0748228aed3bf65c2cd",
+          "0xd56e4eab23cb81f43168f9f45211eb027b9ac7cc"
+        ],
+        "optionalDVNs": []
+      },
+      "searchWindows": [
+        {
+          "label": "nonce 3528 send +2h",
+          "fromBlock": 26454142,
+          "toBlock": 26454739,
+          "scannedToBlock": 26454199,
+          "cutAtHead": false
+        }
+      ],
+      "verifications": [
+        {
+          "dvn": "0xd56e4eab23cb81f43168f9f45211eb027b9ac7cc",
+          "name": "Google",
+          "block": 26454144,
+          "time": "2026-11-20T05:14:11Z",
+          "tx": "0xaea474506ef6a42c889515716a6bd931f8fc9316b04f0de02f0bc6eae9b42b12",
+          "logIndex": 1149,
+          "payloadHash": "0xf191e95dc3cb6a77f953977d8b98885526b136e0ac6a018f45cb5aebb7734ee2",
+          "confirmations": 64,
+          "classification": "normal",
+          "latencySec": 28,
+          "latencySrcBlocks": 114,
+          "sourceCheck": {
+            "srcBlock": 525830633,
+            "srcTime": "2026-11-20T05:14:11Z",
+            "outboundNonce": 3528
+          },
+          "foundIn": [
+            "nonce 3528 send +2h"
+          ]
+        },
+        {
+          "dvn": "0x380275805876ff19055ea900cdb2b46a94ecf20d",
+          "name": "Horizen",
+          "block": 26454144,
+          "time": "2026-11-20T05:14:11Z",
+          "tx": "0xf43179b9b8fc75653ed53a79ccc40b18d023241e0ccbeb2038151dc9a6e40c82",
+          "logIndex": 1150,
+          "payloadHash": "0xf191e95dc3cb6a77f953977d8b98885526b136e0ac6a018f45cb5aebb7734ee2",
+          "confirmations": 64,
+          "classification": "normal",
+          "latencySec": 28,
+          "latencySrcBlocks": 114,
+          "sourceCheck": {
+            "srcBlock": 525830633,
+            "srcTime": "2026-11-20T05:14:11Z",
+            "outboundNonce": 3528
+          },
+          "foundIn": [
+            "nonce 3528 send +2h"
+          ]
+        },
+        {
+          "dvn": "0x589dedbd617e0cbcb916a9223f4d1300c294236b",
+          "name": "LayerZero Labs",
+          "block": 26454144,
+          "time": "2026-11-20T05:14:11Z",
+          "tx": "0xbd57902b270051a7b19c9ad74f07e1a966e0042897549059f7ad2a4b5a5d8a13",
+          "logIndex": 1151,
+          "payloadHash": "0xf191e95dc3cb6a77f953977d8b98885526b136e0ac6a018f45cb5aebb7734ee2",
+          "confirmations": 64,
+          "classification": "normal",
+          "latencySec": 28,
+          "latencySrcBlocks": 114,
+          "sourceCheck": {
+            "srcBlock": 525830633,
+            "srcTime": "2026-11-20T05:14:11Z",
+            "outboundNonce": 3528
+          },
+          "foundIn": [
+            "nonce 3528 send +2h"
+          ]
+        },
+        {
+          "dvn": "0xa4fe5a5b9a846458a70cd0748228aed3bf65c2cd",
+          "name": "Canary",
+          "block": 26454144,
+          "time": "2026-11-20T05:14:11Z",
+          "tx": "0x9511ceeedeac5a50316ec517d7f6b3f531190b4b5e12504d556b35a1c0f282c1",
+          "logIndex": 1152,
+          "payloadHash": "0xf191e95dc3cb6a77f953977d8b98885526b136e0ac6a018f45cb5aebb7734ee2",
+          "confirmations": 64,
+          "classification": "normal",
+          "latencySec": 28,
+          "latencySrcBlocks": 114,
+          "sourceCheck": {
+            "srcBlock": 525830633,
+            "srcTime": "2026-11-20T05:14:11Z",
+            "outboundNonce": 3528
+          },
+          "foundIn": [
+            "nonce 3528 send +2h"
+          ]
+        }
+      ],
+      "classification": "normal",
+      "pending": false,
+      "dvns": [
+        {
+          "dvn": "0x380275805876ff19055ea900cdb2b46a94ecf20d",
+          "name": "Horizen",
+          "role": "required",
+          "status": "verified",
+          "classification": "normal",
+          "tx": "0xf43179b9b8fc75653ed53a79ccc40b18d023241e0ccbeb2038151dc9a6e40c82",
+          "time": "2026-11-20T05:14:11Z",
+          "latencySec": 28,
+          "latencySrcBlocks": 114
+        },
+        {
+          "dvn": "0x589dedbd617e0cbcb916a9223f4d1300c294236b",
+          "name": "LayerZero Labs",
+          "role": "required",
+          "status": "verified",
+          "classification": "normal",
+          "tx": "0xbd57902b270051a7b19c9ad74f07e1a966e0042897549059f7ad2a4b5a5d8a13",
+          "time": "2026-11-20T05:14:11Z",
+          "latencySec": 28,
+          "latencySrcBlocks": 114
+        },
+        {
+          "dvn": "0xa4fe5a5b9a846458a70cd0748228aed3bf65c2cd",
+          "name": "Canary",
+          "role": "required",
+          "status": "verified",
+          "classification": "normal",
+          "tx": "0x9511ceeedeac5a50316ec517d7f6b3f531190b4b5e12504d556b35a1c0f282c1",
+          "time": "2026-11-20T05:14:11Z",
+          "latencySec": 28,
+          "latencySrcBlocks": 114
+        },
+        {
+          "dvn": "0xd56e4eab23cb81f43168f9f45211eb027b9ac7cc",
+          "name": "Google",
+          "role": "required",
+          "status": "verified",
+          "classification": "normal",
+          "tx": "0xaea474506ef6a42c889515716a6bd931f8fc9316b04f0de02f0bc6eae9b42b12",
+          "time": "2026-11-20T05:14:11Z",
+          "latencySec": 28,
+          "latencySrcBlocks": 114
+        }
+      ]
+    },
+    {
+      "nonce": 3529,
+      "guid": "0x564d183c9132d0b1b01d6a49f709a16b355b0715263635b06c99fc1d82a6f549",
+      "src": {
+        "chain": "arbitrum",
+        "block": 526320798,
+        "time": "2026-11-21T19:25:35Z",
+        "tx": "0x09e64deea86e7b8229fedb1f256a04312147d907140e9a10025ccdb7b2ed28d3",
+        "logIndex": 3,
+        "payloadHash": "0x14c40bc0294bf24210a470a02448b0e96c724456c9baa2224347fdfc2afcc286",
+        "sendLibrary": "0x975bcd720be66659e3eb3c0e4f1866a3020e493a"
+      },
+      "config": {
+        "dstBlock": 26465555,
+        "dstTime": "2026-11-21T19:25:35Z",
+        "receiveLibrary": "0xc02ab410f0734efa3f14628780e6e695156024c2",
+        "isDefaultLibrary": false,
+        "confirmations": 64,
+        "requiredDVNCount": 4,
+        "optionalDVNCount": 0,
+        "optionalThreshold": 0,
+        "requiredDVNs": [
+          "0x380275805876ff19055ea900cdb2b46a94ecf20d",
+          "0x589dedbd617e0cbcb916a9223f4d1300c294236b",
+          "0xa4fe5a5b9a846458a70cd0748228aed3bf65c2cd",
+          "0xd56e4eab23cb81f43168f9f45211eb027b9ac7cc"
+        ],
+        "optionalDVNs": []
+      },
+      "searchWindows": [
+        {
+          "label": "nonce 3529 send +2h",
+          "fromBlock": 26465555,
+          "toBlock": 26466154,
+          "scannedToBlock": 26465599,
+          "cutAtHead": false
+        }
+      ],
+      "verifications": [
+        {
+          "dvn": "0x380275805876ff19055ea900cdb2b46a94ecf20d",
+          "name": "Horizen",
+          "block": 26465557,
+          "time": "2026-11-21T19:25:59Z",
+          "tx": "0xb3ab387546676f4f4538e178353f1d23fcebb397a437bd3435d176a1ad2b0498",
+          "logIndex": 17,
+          "payloadHash": "0x14c40bc0294bf24210a470a02448b0e96c724456c9baa2224347fdfc2afcc286",
+          "confirmations": 64,
+          "classification": "normal",
+          "latencySec": 24,
+          "latencySrcBlocks": 77,
+          "sourceCheck": {
+            "srcBlock": 526320875,
+            "srcTime": "2026-11-21T19:25:59Z",
+            "outboundNonce": 3529
+          },
+          "foundIn": [
+            "nonce 3529 send +2h"
+          ]
+        },
+        {
+          "dvn": "0x589dedbd617e0cbcb916a9223f4d1300c294236b",
+          "name": "LayerZero Labs",
+          "block": 26465557,
+          "time": "2026-11-21T19:25:59Z",
+          "tx": "0x199862a8cfdb157f28f891681f799f3c5ac1cfea85e560b1becca855304e433a",
+          "logIndex": 18,
+          "payloadHash": "0x14c40bc0294bf24210a470a02448b0e96c724456c9baa2224347fdfc2afcc286",
+          "confirmations": 64,
+          "classification": "normal",
+          "latencySec": 24,
+          "latencySrcBlocks": 77,
+          "sourceCheck": {
+            "srcBlock": 526320875,
+            "srcTime": "2026-11-21T19:25:59Z",
+            "outboundNonce": 3529
+          },
+          "foundIn": [
+            "nonce 3529 send +2h"
+          ]
+        },
+        {
+          "dvn": "0xd56e4eab23cb81f43168f9f45211eb027b9ac7cc",
+          "name": "Google",
+          "block": 26465557,
+          "time": "2026-11-21T19:25:59Z",
+          "tx": "0x2060122cbffea3bbaec5586dd4be3c194ea8b023bbe194c3397eabf5a660c529",
+          "logIndex": 19,
+          "payloadHash": "0x14c40bc0294bf24210a470a02448b0e96c724456c9baa2224347fdfc2afcc286",
+          "confirmations": 64,
+          "classification": "normal",
+          "latencySec": 24,
+          "latencySrcBlocks": 77,
+          "sourceCheck": {
+            "srcBlock": 526320875,
+            "srcTime": "2026-11-21T19:25:59Z",
+            "outboundNonce": 3529
+          },
+          "foundIn": [
+            "nonce 3529 send +2h"
+          ]
+        },
+        {
+          "dvn": "0xa4fe5a5b9a846458a70cd0748228aed3bf65c2cd",
+          "name": "Canary",
+          "block": 26465557,
+          "time": "2026-11-21T19:25:59Z",
+          "tx": "0xf54512275f6ef0711a78098c175c16716696c318abc69498f6ff458754aa4d1f",
+          "logIndex": 20,
+          "payloadHash": "0x14c40bc0294bf24210a470a02448b0e96c724456c9baa2224347fdfc2afcc286",
+          "confirmations": 64,
+          "classification": "normal",
+          "latencySec": 24,
+          "latencySrcBlocks": 77,
+          "sourceCheck": {
+            "srcBlock": 526320875,
+            "srcTime": "2026-11-21T19:25:59Z",
+            "outboundNonce": 3529
+          },
+          "foundIn": [
+            "nonce 3529 send +2h"
+          ]
+        }
+      ],
+      "classification": "normal",
+      "pending": false,
+      "dvns": [
+        {
+          "dvn": "0x380275805876ff19055ea900cdb2b46a94ecf20d",
+          "name": "Horizen",
+          "role": "required",
+          "status": "verified",
+          "classification": "normal",
+          "tx": "0xb3ab387546676f4f4538e178353f1d23fcebb397a437bd3435d176a1ad2b0498",
+          "time": "2026-11-21T19:25:59Z",
+          "latencySec": 24,
+          "latencySrcBlocks": 77
+        },
+        {
+          "dvn": "0x589dedbd617e0cbcb916a9223f4d1300c294236b",
+          "name": "LayerZero Labs",
+          "role": "required",
+          "status": "verified",
+          "classification": "normal",
+          "tx": "0x199862a8cfdb157f28f891681f799f3c5ac1cfea85e560b1becca855304e433a",
+          "time": "2026-11-21T19:25:59Z",
+          "latencySec": 24,
+          "latencySrcBlocks": 77
+        },
+        {
+          "dvn": "0xa4fe5a5b9a846458a70cd0748228aed3bf65c2cd",
+          "name": "Canary",
+          "role": "required",
+          "status": "verified",
+          "classification": "normal",
+          "tx": "0xf54512275f6ef0711a78098c175c16716696c318abc69498f6ff458754aa4d1f",
+          "time": "2026-11-21T19:25:59Z",
+          "latencySec": 24,
+          "latencySrcBlocks": 77
+        },
+        {
+          "dvn": "0xd56e4eab23cb81f43168f9f45211eb027b9ac7cc",
+          "name": "Google",
+          "role": "required",
+          "status": "verified",
+          "classification": "normal",
+          "tx": "0x2060122cbffea3bbaec5586dd4be3c194ea8b023bbe194c3397eabf5a660c529",
+          "time": "2026-11-21T19:25:59Z",
+          "latencySec": 24,
+          "latencySrcBlocks": 77
+        }
+      ]
+    },
+    {
+      "nonce": 3530,
+      "guid": "0xd70e6a3180cc8cc7156fedf6706775371c44eff62176689f568ace430139b1b3",
+      "src": {
+        "chain": "arbitrum",
+        "block": 527307672,
+        "time": "2026-11-25T03:31:32Z",
+        "tx": "0x59b2cf31686d3a9eb74fa79cab5e1e4ae47f2c72aaf2f04e56f1114146f87dca",
+        "logIndex": 22,
+        "payloadHash": "0x8b55010f4a55d07577f360f7315ff1686236aa352802743ccb18f8f95d56dc7b",
+        "sendLibrary": "0x975bcd720be66659e3eb3c0e4f1866a3020e493a"
+      },
+      "config": {
+        "dstBlock": 26489523,
+        "dstTime": "2026-11-25T03:31:35Z",
+        "receiveLibrary": "0xc02ab410f0734efa3f14628780e6e695156024c2",
+        "isDefaultLibrary": false,
+        "confirmations": 64,
+        "requiredDVNCount": 4,
+        "optionalDVNCount": 0,
+        "optionalThreshold": 0,
+        "requiredDVNs": [
+          "0x380275805876ff19055ea900cdb2b46a94ecf20d",
+          "0x589dedbd617e0cbcb916a9223f4d1300c294236b",
+          "0xa4fe5a5b9a846458a70cd0748228aed3bf65c2cd",
+          "0xd56e4eab23cb81f43168f9f45211eb027b9ac7cc"
+        ],
+        "optionalDVNs": []
+      },
+      "searchWindows": [
+        {
+          "label": "nonce 3530 send +2h",
+          "fromBlock": 26489523,
+          "toBlock": 26490120,
+          "scannedToBlock": 26489599,
+          "cutAtHead": false
+        }
+      ],
+      "verifications": [
+        {
+          "dvn": "0xd56e4eab23cb81f43168f9f45211eb027b9ac7cc",
+          "name": "Google",
+          "block": 26489525,
+          "time": "2026-11-25T03:31:59Z",
+          "tx": "0x404bd08f9d40a162f10017f6a4ab12fe1d6d4230228d3c295723597055fcc664",
+          "logIndex": 67,
+          "payloadHash": "0x8b55010f4a55d07577f360f7315ff1686236aa352802743ccb18f8f95d56dc7b",
+          "confirmations": 64,
+          "classification": "normal",
+          "latencySec": 27,
+          "latencySrcBlocks": 103,
+          "sourceCheck": {
+            "srcBlock": 527307775,
+            "srcTime": "2026-11-25T03:31:59Z",
+            "outboundNonce": 3530
+          },
+          "foundIn": [
+            "nonce 3530 send +2h"
+          ]
+        },
+        {
+          "dvn": "0xa4fe5a5b9a846458a70cd0748228aed3bf65c2cd",
+          "name": "Canary",
+          "block": 26489525,
+          "time": "2026-11-25T03:31:59Z",
+          "tx": "0x1b9190c265ab2ec9e6c7da9fc3c5a447d706cf101ee62fda987cabddee016fe5",
+          "logIndex": 68,
+          "payloadHash": "0x8b55010f4a55d07577f360f7315ff1686236aa352802743ccb18f8f95d56dc7b",
+          "confirmations": 64,
+          "classification": "normal",
+          "latencySec": 27,
+          "latencySrcBlocks": 103,
+          "sourceCheck": {
+            "srcBlock": 527307775,
+            "srcTime": "2026-11-25T03:31:59Z",
+            "outboundNonce": 3530
+          },
+          "foundIn": [
+            "nonce 3530 send +2h"
+          ]
+        },
+        {
+          "dvn": "0x380275805876ff19055ea900cdb2b46a94ecf20d",
+          "name": "Horizen",
+          "block": 26489525,
+          "time": "2026-11-25T03:31:59Z",
+          "tx": "0x1f35698e54d0eecec8835ff29dd2db9514c68908475071a4e8e3dc99dad49b8b",
+          "logIndex": 69,
+          "payloadHash": "0x8b55010f4a55d07577f360f7315ff1686236aa352802743ccb18f8f95d56dc7b",
+          "confirmations": 64,
+          "classification": "normal",
+          "latencySec": 27,
+          "latencySrcBlocks": 103,
+          "sourceCheck": {
+            "srcBlock": 527307775,
+            "srcTime": "2026-11-25T03:31:59Z",
+            "outboundNonce": 3530
+          },
+          "foundIn": [
+            "nonce 3530 send +2h"
+          ]
+        },
+        {
+          "dvn": "0x589dedbd617e0cbcb916a9223f4d1300c294236b",
+          "name": "LayerZero Labs",
+          "block": 26489525,
+          "time": "2026-11-25T03:31:59Z",
+          "tx": "0xfc25a821d5535b032a434aff98787731214ee17fdd36103b82b6984d5def7d52",
+          "logIndex": 70,
+          "payloadHash": "0x8b55010f4a55d07577f360f7315ff1686236aa352802743ccb18f8f95d56dc7b",
+          "confirmations": 64,
+          "classification": "normal",
+          "latencySec": 27,
+          "latencySrcBlocks": 103,
+          "sourceCheck": {
+            "srcBlock": 527307775,
+            "srcTime": "2026-11-25T03:31:59Z",
+            "outboundNonce": 3530
+          },
+          "foundIn": [
+            "nonce 3530 send +2h"
+          ]
+        }
+      ],
+      "classification": "normal",
+      "pending": false,
+      "dvns": [
+        {
+          "dvn": "0x380275805876ff19055ea900cdb2b46a94ecf20d",
+          "name": "Horizen",
+          "role": "required",
+          "status": "verified",
+          "classification": "normal",
+          "tx": "0x1f35698e54d0eecec8835ff29dd2db9514c68908475071a4e8e3dc99dad49b8b",
+          "time": "2026-11-25T03:31:59Z",
+          "latencySec": 27,
+          "latencySrcBlocks": 103
+        },
+        {
+          "dvn": "0x589dedbd617e0cbcb916a9223f4d1300c294236b",
+          "name": "LayerZero Labs",
+          "role": "required",
+          "status": "verified",
+          "classification": "normal",
+          "tx": "0xfc25a821d5535b032a434aff98787731214ee17fdd36103b82b6984d5def7d52",
+          "time": "2026-11-25T03:31:59Z",
+          "latencySec": 27,
+          "latencySrcBlocks": 103
+        },
+        {
+          "dvn": "0xa4fe5a5b9a846458a70cd0748228aed3bf65c2cd",
+          "name": "Canary",
+          "role": "required",
+          "status": "verified",
+          "classification": "normal",
+          "tx": "0x1b9190c265ab2ec9e6c7da9fc3c5a447d706cf101ee62fda987cabddee016fe5",
+          "time": "2026-11-25T03:31:59Z",
+          "latencySec": 27,
+          "latencySrcBlocks": 103
+        },
+        {
+          "dvn": "0xd56e4eab23cb81f43168f9f45211eb027b9ac7cc",
+          "name": "Google",
+          "role": "required",
+          "status": "verified",
+          "classification": "normal",
+          "tx": "0x404bd08f9d40a162f10017f6a4ab12fe1d6d4230228d3c295723597055fcc664",
+          "time": "2026-11-25T03:31:59Z",
+          "latencySec": 27,
+          "latencySrcBlocks": 103
+        }
+      ]
+    },
+    {
+      "nonce": 3531,
+      "guid": "0x7e0e7b3ca45f8bd837dde62536035645458037e0c2f50856ab453259dedf1cb4",
+      "src": {
+        "chain": "arbitrum",
+        "block": 527318043,
+        "time": "2026-11-25T04:22:25Z",
+        "tx": "0x763c43d05ed524cca5cddd69c8e190662f11c632e7d5a5337917479ffb0a4230",
+        "logIndex": 3,
+        "payloadHash": "0x54084abb25222d28f39af5f04dace4be6d6501d26769907aa0655e2cf4f74566",
+        "sendLibrary": "0x975bcd720be66659e3eb3c0e4f1866a3020e493a"
+      },
+      "config": {
+        "dstBlock": 26489777,
+        "dstTime": "2026-11-25T04:22:35Z",
+        "receiveLibrary": "0xc02ab410f0734efa3f14628780e6e695156024c2",
+        "isDefaultLibrary": false,
+        "confirmations": 64,
+        "requiredDVNCount": 4,
+        "optionalDVNCount": 0,
+        "optionalThreshold": 0,
+        "requiredDVNs": [
+          "0x380275805876ff19055ea900cdb2b46a94ecf20d",
+          "0x589dedbd617e0cbcb916a9223f4d1300c294236b",
+          "0xa4fe5a5b9a846458a70cd0748228aed3bf65c2cd",
+          "0xd56e4eab23cb81f43168f9f45211eb027b9ac7cc"
+        ],
+        "optionalDVNs": []
+      },
+      "searchWindows": [
+        {
+          "label": "nonce 3531 send +2h",
+          "fromBlock": 26489777,
+          "toBlock": 26490375,
+          "scannedToBlock": 26489799,
+          "cutAtHead": false
+        }
+      ],
+      "verifications": [
+        {
+          "dvn": "0xd56e4eab23cb81f43168f9f45211eb027b9ac7cc",
+          "name": "Google",
+          "block": 26489778,
+          "time": "2026-11-25T04:22:47Z",
+          "tx": "0xbca27d283ac82705ea83e5912318ebbf2144608ee366090d9bbc3d47f62aa01e",
+          "logIndex": 774,
+          "payloadHash": "0x54084abb25222d28f39af5f04dace4be6d6501d26769907aa0655e2cf4f74566",
+          "confirmations": 64,
+          "classification": "normal",
+          "latencySec": 22,
+          "latencySrcBlocks": 83,
+          "sourceCheck": {
+            "srcBlock": 527318126,
+            "srcTime": "2026-11-25T04:22:47Z",
+            "outboundNonce": 3531
+          },
+          "foundIn": [
+            "nonce 3531 send +2h"
+          ]
+        },
+        {
+          "dvn": "0x589dedbd617e0cbcb916a9223f4d1300c294236b",
+          "name": "LayerZero Labs",
+          "block": 26489778,
+          "time": "2026-11-25T04:22:47Z",
+          "tx": "0x6288e6340b454f42de4f62e6afe8d6bdf3530bb8f1bb483560a5ee31dab8b6cf",
+          "logIndex": 775,
+          "payloadHash": "0x54084abb25222d28f39af5f04dace4be6d6501d26769907aa0655e2cf4f74566",
+          "confirmations": 64,
+          "classification": "normal",
+          "latencySec": 22,
+          "latencySrcBlocks": 83,
+          "sourceCheck": {
+            "srcBlock": 527318126,
+            "srcTime": "2026-11-25T04:22:47Z",
+            "outboundNonce": 3531
+          },
+          "foundIn": [
+            "nonce 3531 send +2h"
+          ]
+        },
+        {
+          "dvn": "0x380275805876ff19055ea900cdb2b46a94ecf20d",
+          "name": "Horizen",
+          "block": 26489778,
+          "time": "2026-11-25T04:22:47Z",
+          "tx": "0x0b679f3599910c90f5a153e009ef57896b617fc0a6004770dfb824bb8513690c",
+          "logIndex": 776,
+          "payloadHash": "0x54084abb25222d28f39af5f04dace4be6d6501d26769907aa0655e2cf4f74566",
+          "confirmations": 64,
+          "classification": "normal",
+          "latencySec": 22,
+          "latencySrcBlocks": 83,
+          "sourceCheck": {
+            "srcBlock": 527318126,
+            "srcTime": "2026-11-25T04:22:47Z",
+            "outboundNonce": 3531
+          },
+          "foundIn": [
+            "nonce 3531 send +2h"
+          ]
+        },
+        {
+          "dvn": "0xa4fe5a5b9a846458a70cd0748228aed3bf65c2cd",
+          "name": "Canary",
+          "block": 26489778,
+          "time": "2026-11-25T04:22:47Z",
+          "tx": "0x4541bd16d6de0b01432ab7ae1f13bb9def3a750d6b268a96b74fb55719056025",
+          "logIndex": 778,
+          "payloadHash": "0x54084abb25222d28f39af5f04dace4be6d6501d26769907aa0655e2cf4f74566",
+          "confirmations": 64,
+          "classification": "normal",
+          "latencySec": 22,
+          "latencySrcBlocks": 83,
+          "sourceCheck": {
+            "srcBlock": 527318126,
+            "srcTime": "2026-11-25T04:22:47Z",
+            "outboundNonce": 3531
+          },
+          "foundIn": [
+            "nonce 3531 send +2h"
+          ]
+        }
+      ],
+      "classification": "normal",
+      "pending": false,
+      "dvns": [
+        {
+          "dvn": "0x380275805876ff19055ea900cdb2b46a94ecf20d",
+          "name": "Horizen",
+          "role": "required",
+          "status": "verified",
+          "classification": "normal",
+          "tx": "0x0b679f3599910c90f5a153e009ef57896b617fc0a6004770dfb824bb8513690c",
+          "time": "2026-11-25T04:22:47Z",
+          "latencySec": 22,
+          "latencySrcBlocks": 83
+        },
+        {
+          "dvn": "0x589dedbd617e0cbcb916a9223f4d1300c294236b",
+          "name": "LayerZero Labs",
+          "role": "required",
+          "status": "verified",
+          "classification": "normal",
+          "tx": "0x6288e6340b454f42de4f62e6afe8d6bdf3530bb8f1bb483560a5ee31dab8b6cf",
+          "time": "2026-11-25T04:22:47Z",
+          "latencySec": 22,
+          "latencySrcBlocks": 83
+        },
+        {
+          "dvn": "0xa4fe5a5b9a846458a70cd0748228aed3bf65c2cd",
+          "name": "Canary",
+          "role": "required",
+          "status": "verified",
+          "classification": "normal",
+          "tx": "0x4541bd16d6de0b01432ab7ae1f13bb9def3a750d6b268a96b74fb55719056025",
+          "time": "2026-11-25T04:22:47Z",
+          "latencySec": 22,
+          "latencySrcBlocks": 83
+        },
+        {
+          "dvn": "0xd56e4eab23cb81f43168f9f45211eb027b9ac7cc",
+          "name": "Google",
+          "role": "required",
+          "status": "verified",
+          "classification": "normal",
+          "tx": "0xbca27d283ac82705ea83e5912318ebbf2144608ee366090d9bbc3d47f62aa01e",
+          "time": "2026-11-25T04:22:47Z",
+          "latencySec": 22,
+          "latencySrcBlocks": 83
+        }
+      ]
+    },
+    {
+      "nonce": 3532,
+      "guid": "0xec3265e0606ff9d9c5f0e892e4de97ce2d9cecdf602757126cc814704024e5f5",
+      "src": {
+        "chain": "arbitrum",
+        "block": 527647064,
+        "time": "2026-11-26T05:56:39Z",
+        "tx": "0x3b2c3279f573678548ccf6d040f541310359fe65ba628cbc0d8e90ff61af172f",
+        "logIndex": 3,
+        "payloadHash": "0xd16e343c492b1b76c86a6e71be49f2effc51b1b999de19d3dd90d308ce59abb7",
+        "sendLibrary": "0x975bcd720be66659e3eb3c0e4f1866a3020e493a"
+      },
+      "config": {
+        "dstBlock": 26497420,
+        "dstTime": "2026-11-26T05:56:47Z",
+        "receiveLibrary": "0xc02ab410f0734efa3f14628780e6e695156024c2",
+        "isDefaultLibrary": false,
+        "confirmations": 64,
+        "requiredDVNCount": 4,
+        "optionalDVNCount": 0,
+        "optionalThreshold": 0,
+        "requiredDVNs": [
+          "0x380275805876ff19055ea900cdb2b46a94ecf20d",
+          "0x589dedbd617e0cbcb916a9223f4d1300c294236b",
+          "0xa4fe5a5b9a846458a70cd0748228aed3bf65c2cd",
+          "0xd56e4eab23cb81f43168f9f45211eb027b9ac7cc"
+        ],
+        "optionalDVNs": []
+      },
+      "searchWindows": [
+        {
+          "label": "nonce 3532 send +2h",
+          "fromBlock": 26497420,
+          "toBlock": 26498017,
+          "scannedToBlock": 26497499,
+          "cutAtHead": false
+        }
+      ],
+      "verifications": [
+        {
+          "dvn": "0xd56e4eab23cb81f43168f9f45211eb027b9ac7cc",
+          "name": "Google",
+          "block": 26497422,
+          "time": "2026-11-26T05:57:11Z",
+          "tx": "0x4189716315a6b7d75c407c0e31ba753924b479f15c29f53971ade72b858d14b2",
+          "logIndex": 552,
+          "payloadHash": "0xd16e343c492b1b76c86a6e71be49f2effc51b1b999de19d3dd90d308ce59abb7",
+          "confirmations": 64,
+          "classification": "normal",
+          "latencySec": 32,
+          "latencySrcBlocks": 93,
+          "sourceCheck": {
+            "srcBlock": 527647157,
+            "srcTime": "2026-11-26T05:57:11Z",
+            "outboundNonce": 3532
+          },
+          "foundIn": [
+            "nonce 3532 send +2h"
+          ]
+        },
+        {
+          "dvn": "0x589dedbd617e0cbcb916a9223f4d1300c294236b",
+          "name": "LayerZero Labs",
+          "block": 26497422,
+          "time": "2026-11-26T05:57:11Z",
+          "tx": "0x52cc55dab21c5411615a7f4c6401f040be762ca694cb0d5de0ec67e39987c4ab",
+          "logIndex": 553,
+          "payloadHash": "0xd16e343c492b1b76c86a6e71be49f2effc51b1b999de19d3dd90d308ce59abb7",
+          "confirmations": 64,
+          "classification": "normal",
+          "latencySec": 32,
+          "latencySrcBlocks": 93,
+          "sourceCheck": {
+            "srcBlock": 527647157,
+            "srcTime": "2026-11-26T05:57:11Z",
+            "outboundNonce": 3532
+          },
+          "foundIn": [
+            "nonce 3532 send +2h"
+          ]
+        },
+        {
+          "dvn": "0x380275805876ff19055ea900cdb2b46a94ecf20d",
+          "name": "Horizen",
+          "block": 26497422,
+          "time": "2026-11-26T05:57:11Z",
+          "tx": "0x0b4adb3eeb4002f2a23472854c6bdf731c6356a8b8004fe02df8cc2146adafc7",
+          "logIndex": 554,
+          "payloadHash": "0xd16e343c492b1b76c86a6e71be49f2effc51b1b999de19d3dd90d308ce59abb7",
+          "confirmations": 64,
+          "classification": "normal",
+          "latencySec": 32,
+          "latencySrcBlocks": 93,
+          "sourceCheck": {
+            "srcBlock": 527647157,
+            "srcTime": "2026-11-26T05:57:11Z",
+            "outboundNonce": 3532
+          },
+          "foundIn": [
+            "nonce 3532 send +2h"
+          ]
+        },
+        {
+          "dvn": "0xa4fe5a5b9a846458a70cd0748228aed3bf65c2cd",
+          "name": "Canary",
+          "block": 26497422,
+          "time": "2026-11-26T05:57:11Z",
+          "tx": "0xccb66688c3fac65d14bfc20d3122da26e5ea24cc683c8a114a9425728518b693",
+          "logIndex": 557,
+          "payloadHash": "0xd16e343c492b1b76c86a6e71be49f2effc51b1b999de19d3dd90d308ce59abb7",
+          "confirmations": 64,
+          "classification": "normal",
+          "latencySec": 32,
+          "latencySrcBlocks": 93,
+          "sourceCheck": {
+            "srcBlock": 527647157,
+            "srcTime": "2026-11-26T05:57:11Z",
+            "outboundNonce": 3532
+          },
+          "foundIn": [
+            "nonce 3532 send +2h"
+          ]
+        }
+      ],
+      "classification": "normal",
+      "pending": false,
+      "dvns": [
+        {
+          "dvn": "0x380275805876ff19055ea900cdb2b46a94ecf20d",
+          "name": "Horizen",
+          "role": "required",
+          "status": "verified",
+          "classification": "normal",
+          "tx": "0x0b4adb3eeb4002f2a23472854c6bdf731c6356a8b8004fe02df8cc2146adafc7",
+          "time": "2026-11-26T05:57:11Z",
+          "latencySec": 32,
+          "latencySrcBlocks": 93
+        },
+        {
+          "dvn": "0x589dedbd617e0cbcb916a9223f4d1300c294236b",
+          "name": "LayerZero Labs",
+          "role": "required",
+          "status": "verified",
+          "classification": "normal",
+          "tx": "0x52cc55dab21c5411615a7f4c6401f040be762ca694cb0d5de0ec67e39987c4ab",
+          "time": "2026-11-26T05:57:11Z",
+          "latencySec": 32,
+          "latencySrcBlocks": 93
+        },
+        {
+          "dvn": "0xa4fe5a5b9a846458a70cd0748228aed3bf65c2cd",
+          "name": "Canary",
+          "role": "required",
+          "status": "verified",
+          "classification": "normal",
+          "tx": "0xccb66688c3fac65d14bfc20d3122da26e5ea24cc683c8a114a9425728518b693",
+          "time": "2026-11-26T05:57:11Z",
+          "latencySec": 32,
+          "latencySrcBlocks": 93
+        },
+        {
+          "dvn": "0xd56e4eab23cb81f43168f9f45211eb027b9ac7cc",
+          "name": "Google",
+          "role": "required",
+          "status": "verified",
+          "classification": "normal",
+          "tx": "0x4189716315a6b7d75c407c0e31ba753924b479f15c29f53971ade72b858d14b2",
+          "time": "2026-11-26T05:57:11Z",
+          "latencySec": 32,
+          "latencySrcBlocks": 93
+        }
+      ]
+    },
+    {
+      "nonce": 3533,
+      "guid": "0x17c78e5d7cf7a2038664a274f6acbfc336e184bedcd81c44b6ce71cd995d96f0",
+      "src": {
+        "chain": "arbitrum",
+        "block": 528365446,
+        "time": "2026-11-28T19:59:41Z",
+        "tx": "0xe298436e4d2680daaa1dc234e8fb14c2ed1f1b40311f156133807340fa36b514",
+        "logIndex": 23,
+        "payloadHash": "0x7158b3a0593a3a71fabfc8bd6da084578f1a003b0272b3f544eb9935cf8bc00c",
+        "sendLibrary": "0x975bcd720be66659e3eb3c0e4f1866a3020e493a"
+      },
+      "config": {
+        "dstBlock": 26515985,
+        "dstTime": "2026-11-28T19:59:47Z",
+        "receiveLibrary": "0xc02ab410f0734efa3f14628780e6e695156024c2",
+        "isDefaultLibrary": false,
+        "confirmations": 64,
+        "requiredDVNCount": 4,
+        "optionalDVNCount": 0,
+        "optionalThreshold": 0,
+        "requiredDVNs": [
+          "0x380275805876ff19055ea900cdb2b46a94ecf20d",
+          "0x589dedbd617e0cbcb916a9223f4d1300c294236b",
+          "0xa4fe5a5b9a846458a70cd0748228aed3bf65c2cd",
+          "0xd56e4eab23cb81f43168f9f45211eb027b9ac7cc"
+        ],
+        "optionalDVNs": []
+      },
+      "searchWindows": [
+        {
+          "label": "nonce 3533 send +2h",
+          "fromBlock": 26515985,
+          "toBlock": 26516580,
+          "scannedToBlock": 26515999,
+          "cutAtHead": false
+        }
+      ],
+      "verifications": [
+        {
+          "dvn": "0xd56e4eab23cb81f43168f9f45211eb027b9ac7cc",
+          "name": "Google",
+          "block": 26515987,
+          "time": "2026-11-28T20:00:11Z",
+          "tx": "0xbbfb3d21523ad4d1d413ee99a45f1e18fad5892bfde11204a5db0a8f0e1d7e6d",
+          "logIndex": 56,
+          "payloadHash": "0x7158b3a0593a3a71fabfc8bd6da084578f1a003b0272b3f544eb9935cf8bc00c",
+          "confirmations": 64,
+          "classification": "normal",
+          "latencySec": 30,
+          "latencySrcBlocks": 95,
+          "sourceCheck": {
+            "srcBlock": 528365541,
+            "srcTime": "2026-11-28T20:00:11Z",
+            "outboundNonce": 3533
+          },
+          "foundIn": [
+            "nonce 3533 send +2h"
+          ]
+        },
+        {
+          "dvn": "0x589dedbd617e0cbcb916a9223f4d1300c294236b",
+          "name": "LayerZero Labs",
+          "block": 26515987,
+          "time": "2026-11-28T20:00:11Z",
+          "tx": "0x10e6a371ab3f1fe9ebe67fb532b616549656b60246e534fa3c1d8e0618fa7f8c",
+          "logIndex": 57,
+          "payloadHash": "0x7158b3a0593a3a71fabfc8bd6da084578f1a003b0272b3f544eb9935cf8bc00c",
+          "confirmations": 64,
+          "classification": "normal",
+          "latencySec": 30,
+          "latencySrcBlocks": 95,
+          "sourceCheck": {
+            "srcBlock": 528365541,
+            "srcTime": "2026-11-28T20:00:11Z",
+            "outboundNonce": 3533
+          },
+          "foundIn": [
+            "nonce 3533 send +2h"
+          ]
+        },
+        {
+          "dvn": "0xa4fe5a5b9a846458a70cd0748228aed3bf65c2cd",
+          "name": "Canary",
+          "block": 26515987,
+          "time": "2026-11-28T20:00:11Z",
+          "tx": "0x625f7b2e81b25d19c01b5c7788961f1c7704d1d46ff127d10d1d137d0488a6c3",
+          "logIndex": 58,
+          "payloadHash": "0x7158b3a0593a3a71fabfc8bd6da084578f1a003b0272b3f544eb9935cf8bc00c",
+          "confirmations": 64,
+          "classification": "normal",
+          "latencySec": 30,
+          "latencySrcBlocks": 95,
+          "sourceCheck": {
+            "srcBlock": 528365541,
+            "srcTime": "2026-11-28T20:00:11Z",
+            "outboundNonce": 3533
+          },
+          "foundIn": [
+            "nonce 3533 send +2h"
+          ]
+        },
+        {
+          "dvn": "0x380275805876ff19055ea900cdb2b46a94ecf20d",
+          "name": "Horizen",
+          "block": 26515987,
+          "time": "2026-11-28T20:00:11Z",
+          "tx": "0x37e301378c3222bfcc37e58e535a7c4eb42e15b6a662386ebd8b359830092d51",
+          "logIndex": 59,
+          "payloadHash": "0x7158b3a0593a3a71fabfc8bd6da084578f1a003b0272b3f544eb9935cf8bc00c",
+          "confirmations": 64,
+          "classification": "normal",
+          "latencySec": 30,
+          "latencySrcBlocks": 95,
+          "sourceCheck": {
+            "srcBlock": 528365541,
+            "srcTime": "2026-11-28T20:00:11Z",
+            "outboundNonce": 3533
+          },
+          "foundIn": [
+            "nonce 3533 send +2h"
+          ]
+        }
+      ],
+      "classification": "normal",
+      "pending": false,
+      "dvns": [
+        {
+          "dvn": "0x380275805876ff19055ea900cdb2b46a94ecf20d",
+          "name": "Horizen",
+          "role": "required",
+          "status": "verified",
+          "classification": "normal",
+          "tx": "0x37e301378c3222bfcc37e58e535a7c4eb42e15b6a662386ebd8b359830092d51",
+          "time": "2026-11-28T20:00:11Z",
+          "latencySec": 30,
+          "latencySrcBlocks": 95
+        },
+        {
+          "dvn": "0x589dedbd617e0cbcb916a9223f4d1300c294236b",
+          "name": "LayerZero Labs",
+          "role": "required",
+          "status": "verified",
+          "classification": "normal",
+          "tx": "0x10e6a371ab3f1fe9ebe67fb532b616549656b60246e534fa3c1d8e0618fa7f8c",
+          "time": "2026-11-28T20:00:11Z",
+          "latencySec": 30,
+          "latencySrcBlocks": 95
+        },
+        {
+          "dvn": "0xa4fe5a5b9a846458a70cd0748228aed3bf65c2cd",
+          "name": "Canary",
+          "role": "required",
+          "status": "verified",
+          "classification": "normal",
+          "tx": "0x625f7b2e81b25d19c01b5c7788961f1c7704d1d46ff127d10d1d137d0488a6c3",
+          "time": "2026-11-28T20:00:11Z",
+          "latencySec": 30,
+          "latencySrcBlocks": 95
+        },
+        {
+          "dvn": "0xd56e4eab23cb81f43168f9f45211eb027b9ac7cc",
+          "name": "Google",
+          "role": "required",
+          "status": "verified",
+          "classification": "normal",
+          "tx": "0xbbfb3d21523ad4d1d413ee99a45f1e18fad5892bfde11204a5db0a8f0e1d7e6d",
+          "time": "2026-11-28T20:00:11Z",
+          "latencySec": 30,
+          "latencySrcBlocks": 95
+        }
+      ]
+    },
+    {
+      "nonce": 3534,
+      "guid": "0x14cfd1fcb2eb3b825b9584a9be23f479d192833efd71842cb7cc28165ec02df9",
+      "src": {
+        "chain": "arbitrum",
+        "block": 528433202,
+        "time": "2026-11-29T02:29:49Z",
+        "tx": "0x0dcf1529718635ad792d25e308bfac8286cf28b01119eeca2d913a37c904ca2d",
+        "logIndex": 32,
+        "payloadHash": "0x1befe4e4131808fcfd9b7d7bd3c8233dff8dd2f9055c8de9c6fc60e18015139b",
+        "sendLibrary": "0x975bcd720be66659e3eb3c0e4f1866a3020e493a"
+      },
+      "config": {
+        "dstBlock": 26517932,
+        "dstTime": "2026-11-29T02:29:59Z",
+        "receiveLibrary": "0xc02ab410f0734efa3f14628780e6e695156024c2",
+        "isDefaultLibrary": false,
+        "confirmations": 64,
+        "requiredDVNCount": 4,
+        "optionalDVNCount": 0,
+        "optionalThreshold": 0,
+        "requiredDVNs": [
+          "0x380275805876ff19055ea900cdb2b46a94ecf20d",
+          "0x589dedbd617e0cbcb916a9223f4d1300c294236b",
+          "0xa4fe5a5b9a846458a70cd0748228aed3bf65c2cd",
+          "0xd56e4eab23cb81f43168f9f45211eb027b9ac7cc"
+        ],
+        "optionalDVNs": []
+      },
+      "searchWindows": [
+        {
+          "label": "nonce 3534 send +2h",
+          "fromBlock": 26517932,
+          "toBlock": 26518526,
+          "scannedToBlock": 26517999,
+          "cutAtHead": false
+        }
+      ],
+      "verifications": [
+        {
+          "dvn": "0xd56e4eab23cb81f43168f9f45211eb027b9ac7cc",
+          "name": "Google",
+          "block": 26517933,
+          "time": "2026-11-29T02:30:11Z",
+          "tx": "0x4f410188b558aea2b3af45fc9a787b0fb8316b602ccb557bc112d38e448eaf55",
+          "logIndex": 479,
+          "payloadHash": "0x1befe4e4131808fcfd9b7d7bd3c8233dff8dd2f9055c8de9c6fc60e18015139b",
+          "confirmations": 64,
+          "classification": "normal",
+          "latencySec": 22,
+          "latencySrcBlocks": 78,
+          "sourceCheck": {
+            "srcBlock": 528433280,
+            "srcTime": "2026-11-29T02:30:11Z",
+            "outboundNonce": 3534
+          },
+          "foundIn": [
+            "nonce 3534 send +2h"
+          ]
+        },
+        {
+          "dvn": "0x589dedbd617e0cbcb916a9223f4d1300c294236b",
+          "name": "LayerZero Labs",
+          "block": 26517933,
+          "time": "2026-11-29T02:30:11Z",
+          "tx": "0xa55d5b399e6dc68b81278fdffc7c174973e08adfb49a8df25afb13b81aa929da",
+          "logIndex": 481,
+          "payloadHash": "0x1befe4e4131808fcfd9b7d7bd3c8233dff8dd2f9055c8de9c6fc60e18015139b",
+          "confirmations": 64,
+          "classification": "normal",
+          "latencySec": 22,
+          "latencySrcBlocks": 78,
+          "sourceCheck": {
+            "srcBlock": 528433280,
+            "srcTime": "2026-11-29T02:30:11Z",
+            "outboundNonce": 3534
+          },
+          "foundIn": [
+            "nonce 3534 send +2h"
+          ]
+        },
+        {
+          "dvn": "0x380275805876ff19055ea900cdb2b46a94ecf20d",
+          "name": "Horizen",
+          "block": 26517933,
+          "time": "2026-11-29T02:30:11Z",
+          "tx": "0x7c92b17a54c4c761c37e483b91e0f51c24316e6fe076854daa582b8b63584f87",
+          "logIndex": 483,
+          "payloadHash": "0x1befe4e4131808fcfd9b7d7bd3c8233dff8dd2f9055c8de9c6fc60e18015139b",
+          "confirmations": 64,
+          "classification": "normal",
+          "latencySec": 22,
+          "latencySrcBlocks": 78,
+          "sourceCheck": {
+            "srcBlock": 528433280,
+            "srcTime": "2026-11-29T02:30:11Z",
+            "outboundNonce": 3534
+          },
+          "foundIn": [
+            "nonce 3534 send +2h"
+          ]
+        },
+        {
+          "dvn": "0xa4fe5a5b9a846458a70cd0748228aed3bf65c2cd",
+          "name": "Canary",
+          "block": 26517933,
+          "time": "2026-11-29T02:30:11Z",
+          "tx": "0x0c5daba8fc1352c924e8c83729d57f9e97fd2a6a17e9db1419aa06df189bff6e",
+          "logIndex": 497,
+          "payloadHash": "0x1befe4e4131808fcfd9b7d7bd3c8233dff8dd2f9055c8de9c6fc60e18015139b",
+          "confirmations": 64,
+          "classification": "normal",
+          "latencySec": 22,
+          "latencySrcBlocks": 78,
+          "sourceCheck": {
+            "srcBlock": 528433280,
+            "srcTime": "2026-11-29T02:30:11Z",
+            "outboundNonce": 3534
+          },
+          "foundIn": [
+            "nonce 3534 send +2h"
+          ]
+        }
+      ],
+      "classification": "normal",
+      "pending": false,
+      "dvns": [
+        {
+          "dvn": "0x380275805876ff19055ea900cdb2b46a94ecf20d",
+          "name": "Horizen",
+          "role": "required",
+          "status": "verified",
+          "classification": "normal",
+          "tx": "0x7c92b17a54c4c761c37e483b91e0f51c24316e6fe076854daa582b8b63584f87",
+          "time": "2026-11-29T02:30:11Z",
+          "latencySec": 22,
+          "latencySrcBlocks": 78
+        },
+        {
+          "dvn": "0x589dedbd617e0cbcb916a9223f4d1300c294236b",
+          "name": "LayerZero Labs",
+          "role": "required",
+          "status": "verified",
+          "classification": "normal",
+          "tx": "0xa55d5b399e6dc68b81278fdffc7c174973e08adfb49a8df25afb13b81aa929da",
+          "time": "2026-11-29T02:30:11Z",
+          "latencySec": 22,
+          "latencySrcBlocks": 78
+        },
+        {
+          "dvn": "0xa4fe5a5b9a846458a70cd0748228aed3bf65c2cd",
+          "name": "Canary",
+          "role": "required",
+          "status": "verified",
+          "classification": "normal",
+          "tx": "0x0c5daba8fc1352c924e8c83729d57f9e97fd2a6a17e9db1419aa06df189bff6e",
+          "time": "2026-11-29T02:30:11Z",
+          "latencySec": 22,
+          "latencySrcBlocks": 78
+        },
+        {
+          "dvn": "0xd56e4eab23cb81f43168f9f45211eb027b9ac7cc",
+          "name": "Google",
+          "role": "required",
+          "status": "verified",
+          "classification": "normal",
+          "tx": "0x4f410188b558aea2b3af45fc9a787b0fb8316b602ccb557bc112d38e448eaf55",
+          "time": "2026-11-29T02:30:11Z",
+          "latencySec": 22,
+          "latencySrcBlocks": 78
+        }
+      ]
+    },
+    {
+      "nonce": 3535,
+      "guid": "0x84490dabb43671cfca9e320188892c57821fd39fbe85180da94e870f29b1c637",
+      "src": {
+        "chain": "arbitrum",
+        "block": 528433588,
+        "time": "2026-11-29T02:31:44Z",
+        "tx": "0x73be97094f0fac9632f5b0cc01878a6d6be5a1e3bc000ad169f87e174f8c5085",
+        "logIndex": 6,
+        "payloadHash": "0xf75ae66e1df8fba08f1d4a3b3a7a35682d88056cf16beb27c20c80cf8ff2a4f1",
+        "sendLibrary": "0x975bcd720be66659e3eb3c0e4f1866a3020e493a"
+      },
+      "config": {
+        "dstBlock": 26517941,
+        "dstTime": "2026-11-29T02:31:47Z",
+        "receiveLibrary": "0xc02ab410f0734efa3f14628780e6e695156024c2",
+        "isDefaultLibrary": false,
+        "confirmations": 64,
+        "requiredDVNCount": 4,
+        "optionalDVNCount": 0,
+        "optionalThreshold": 0,
+        "requiredDVNs": [
+          "0x380275805876ff19055ea900cdb2b46a94ecf20d",
+          "0x589dedbd617e0cbcb916a9223f4d1300c294236b",
+          "0xa4fe5a5b9a846458a70cd0748228aed3bf65c2cd",
+          "0xd56e4eab23cb81f43168f9f45211eb027b9ac7cc"
+        ],
+        "optionalDVNs": []
+      },
+      "searchWindows": [
+        {
+          "label": "nonce 3535 send +2h",
+          "fromBlock": 26517941,
+          "toBlock": 26518535,
+          "scannedToBlock": 26517999,
+          "cutAtHead": false
+        }
+      ],
+      "verifications": [
+        {
+          "dvn": "0x589dedbd617e0cbcb916a9223f4d1300c294236b",
+          "name": "LayerZero Labs",
+          "block": 26517943,
+          "time": "2026-11-29T02:32:11Z",
+          "tx": "0xd0c375f420be38f7abe7c66905317cf5177d4ee764d55c38b431b69f2aa9e5a6",
+          "logIndex": 564,
+          "payloadHash": "0xf75ae66e1df8fba08f1d4a3b3a7a35682d88056cf16beb27c20c80cf8ff2a4f1",
+          "confirmations": 64,
+          "classification": "normal",
+          "latencySec": 27,
+          "latencySrcBlocks": 90,
+          "sourceCheck": {
+            "srcBlock": 528433678,
+            "srcTime": "2026-11-29T02:32:11Z",
+            "outboundNonce": 3535
+          },
+          "foundIn": [
+            "nonce 3534 send +2h",
+            "nonce 3535 send +2h"
+          ]
+        },
+        {
+          "dvn": "0xa4fe5a5b9a846458a70cd0748228aed3bf65c2cd",
+          "name": "Canary",
+          "block": 26517943,
+          "time": "2026-11-29T02:32:11Z",
+          "tx": "0x667941b100ebc3a4d326239708ee15f6395bf6567bfed124894a911fe031f3e4",
+          "logIndex": 565,
+          "payloadHash": "0xf75ae66e1df8fba08f1d4a3b3a7a35682d88056cf16beb27c20c80cf8ff2a4f1",
+          "confirmations": 64,
+          "classification": "normal",
+          "latencySec": 27,
+          "latencySrcBlocks": 90,
+          "sourceCheck": {
+            "srcBlock": 528433678,
+            "srcTime": "2026-11-29T02:32:11Z",
+            "outboundNonce": 3535
+          },
+          "foundIn": [
+            "nonce 3534 send +2h",
+            "nonce 3535 send +2h"
+          ]
+        },
+        {
+          "dvn": "0xd56e4eab23cb81f43168f9f45211eb027b9ac7cc",
+          "name": "Google",
+          "block": 26517943,
+          "time": "2026-11-29T02:32:11Z",
+          "tx": "0x42b582dc612432a4e126ddf8d0663c9d4a25b8819e5ae0eb707ad7dc976a40d0",
+          "logIndex": 567,
+          "payloadHash": "0xf75ae66e1df8fba08f1d4a3b3a7a35682d88056cf16beb27c20c80cf8ff2a4f1",
+          "confirmations": 64,
+          "classification": "normal",
+          "latencySec": 27,
+          "latencySrcBlocks": 90,
+          "sourceCheck": {
+            "srcBlock": 528433678,
+            "srcTime": "2026-11-29T02:32:11Z",
+            "outboundNonce": 3535
+          },
+          "foundIn": [
+            "nonce 3534 send +2h",
+            "nonce 3535 send +2h"
+          ]
+        },
+        {
+          "dvn": "0x380275805876ff19055ea900cdb2b46a94ecf20d",
+          "name": "Horizen",
+          "block": 26517943,
+          "time": "2026-11-29T02:32:11Z",
+          "tx": "0x0982bea65dddf36096dce35b2c1f4662fca32442686c807b912303435a070795",
+          "logIndex": 568,
+          "payloadHash": "0xf75ae66e1df8fba08f1d4a3b3a7a35682d88056cf16beb27c20c80cf8ff2a4f1",
+          "confirmations": 64,
+          "classification": "normal",
+          "latencySec": 27,
+          "latencySrcBlocks": 90,
+          "sourceCheck": {
+            "srcBlock": 528433678,
+            "srcTime": "2026-11-29T02:32:11Z",
+            "outboundNonce": 3535
+          },
+          "foundIn": [
+            "nonce 3534 send +2h",
+            "nonce 3535 send +2h"
+          ]
+        }
+      ],
+      "classification": "normal",
+      "pending": false,
+      "dvns": [
+        {
+          "dvn": "0x380275805876ff19055ea900cdb2b46a94ecf20d",
+          "name": "Horizen",
+          "role": "required",
+          "status": "verified",
+          "classification": "normal",
+          "tx": "0x0982bea65dddf36096dce35b2c1f4662fca32442686c807b912303435a070795",
+          "time": "2026-11-29T02:32:11Z",
+          "latencySec": 27,
+          "latencySrcBlocks": 90
+        },
+        {
+          "dvn": "0x589dedbd617e0cbcb916a9223f4d1300c294236b",
+          "name": "LayerZero Labs",
+          "role": "required",
+          "status": "verified",
+          "classification": "normal",
+          "tx": "0xd0c375f420be38f7abe7c66905317cf5177d4ee764d55c38b431b69f2aa9e5a6",
+          "time": "2026-11-29T02:32:11Z",
+          "latencySec": 27,
+          "latencySrcBlocks": 90
+        },
+        {
+          "dvn": "0xa4fe5a5b9a846458a70cd0748228aed3bf65c2cd",
+          "name": "Canary",
+          "role": "required",
+          "status": "verified",
+          "classification": "normal",
+          "tx": "0x667941b100ebc3a4d326239708ee15f6395bf6567bfed124894a911fe031f3e4",
+          "time": "2026-11-29T02:32:11Z",
+          "latencySec": 27,
+          "latencySrcBlocks": 90
+        },
+        {
+          "dvn": "0xd56e4eab23cb81f43168f9f45211eb027b9ac7cc",
+          "name": "Google",
+          "role": "required",
+          "status": "verified",
+          "classification": "normal",
+          "tx": "0x42b582dc612432a4e126ddf8d0663c9d4a25b8819e5ae0eb707ad7dc976a40d0",
+          "time": "2026-11-29T02:32:11Z",
+          "latencySec": 27,
+          "latencySrcBlocks": 90
+        }
+      ]
+    },
+    {
+      "nonce": 3536,
+      "guid": "0xb4a7d2341bbb3dabf8db721b8abbe25091525f2369a4c177e99f2b939379e545",
+      "src": {
+        "chain": "arbitrum",
+        "block": 528449979,
+        "time": "2026-11-29T03:53:51Z",
+        "tx": "0xedf1001914ef11e126a9de729127fee69cf8df034dcc9630ee01daab0ce16479",
+        "logIndex": 4,
+        "payloadHash": "0x1548ee62c5b193a09ef282e0881b5775343d2c09f34521cdaaaacfc4ae54a9bb",
+        "sendLibrary": "0x975bcd720be66659e3eb3c0e4f1866a3020e493a"
+      },
+      "config": {
+        "dstBlock": 26518347,
+        "dstTime": "2026-11-29T03:53:59Z",
+        "receiveLibrary": "0xc02ab410f0734efa3f14628780e6e695156024c2",
+        "isDefaultLibrary": false,
+        "confirmations": 64,
+        "requiredDVNCount": 4,
+        "optionalDVNCount": 0,
+        "optionalThreshold": 0,
+        "requiredDVNs": [
+          "0x380275805876ff19055ea900cdb2b46a94ecf20d",
+          "0x589dedbd617e0cbcb916a9223f4d1300c294236b",
+          "0xa4fe5a5b9a846458a70cd0748228aed3bf65c2cd",
+          "0xd56e4eab23cb81f43168f9f45211eb027b9ac7cc"
+        ],
+        "optionalDVNs": []
+      },
+      "searchWindows": [
+        {
+          "label": "nonce 3536 send +2h",
+          "fromBlock": 26518347,
+          "toBlock": 26518945,
+          "scannedToBlock": 26518399,
+          "cutAtHead": false
+        }
+      ],
+      "verifications": [
+        {
+          "dvn": "0xd56e4eab23cb81f43168f9f45211eb027b9ac7cc",
+          "name": "Google",
+          "block": 26518349,
+          "time": "2026-11-29T03:54:23Z",
+          "tx": "0x1ff2346fc75c59dd7645945834a5220ba6e5ee7ea01f361224efa279e00866f2",
+          "logIndex": 2627,
+          "payloadHash": "0x1548ee62c5b193a09ef282e0881b5775343d2c09f34521cdaaaacfc4ae54a9bb",
+          "confirmations": 64,
+          "classification": "normal",
+          "latencySec": 32,
+          "latencySrcBlocks": 107,
+          "sourceCheck": {
+            "srcBlock": 528450086,
+            "srcTime": "2026-11-29T03:54:23Z",
+            "outboundNonce": 3536
+          },
+          "foundIn": [
+            "nonce 3536 send +2h"
+          ]
+        },
+        {
+          "dvn": "0x589dedbd617e0cbcb916a9223f4d1300c294236b",
+          "name": "LayerZero Labs",
+          "block": 26518349,
+          "time": "2026-11-29T03:54:23Z",
+          "tx": "0x99dea3c5e6a92ee6b9a7d94744dbf1e9978a61ca45e3a299ac9b79a95c9bd7c4",
+          "logIndex": 2628,
+          "payloadHash": "0x1548ee62c5b193a09ef282e0881b5775343d2c09f34521cdaaaacfc4ae54a9bb",
+          "confirmations": 64,
+          "classification": "normal",
+          "latencySec": 32,
+          "latencySrcBlocks": 107,
+          "sourceCheck": {
+            "srcBlock": 528450086,
+            "srcTime": "2026-11-29T03:54:23Z",
+            "outboundNonce": 3536
+          },
+          "foundIn": [
+            "nonce 3536 send +2h"
+          ]
+        },
+        {
+          "dvn": "0x380275805876ff19055ea900cdb2b46a94ecf20d",
+          "name": "Horizen",
+          "block": 26518349,
+          "time": "2026-11-29T03:54:23Z",
+          "tx": "0x6551c844e1c06626d46a7991148bc024e883f061784a7102812b2269bf02d830",
+          "logIndex": 2629,
+          "payloadHash": "0x1548ee62c5b193a09ef282e0881b5775343d2c09f34521cdaaaacfc4ae54a9bb",
+          "confirmations": 64,
+          "classification": "normal",
+          "latencySec": 32,
+          "latencySrcBlocks": 107,
+          "sourceCheck": {
+            "srcBlock": 528450086,
+            "srcTime": "2026-11-29T03:54:23Z",
+            "outboundNonce": 3536
+          },
+          "foundIn": [
+            "nonce 3536 send +2h"
+          ]
+        },
+        {
+          "dvn": "0xa4fe5a5b9a846458a70cd0748228aed3bf65c2cd",
+          "name": "Canary",
+          "block": 26518349,
+          "time": "2026-11-29T03:54:23Z",
+          "tx": "0x6daf0e0689267f9d7d9d3b97b2fa5bec28f6de422d7b625d9342be69a7d26d20",
+          "logIndex": 2631,
+          "payloadHash": "0x1548ee62c5b193a09ef282e0881b5775343d2c09f34521cdaaaacfc4ae54a9bb",
+          "confirmations": 64,
+          "classification": "normal",
+          "latencySec": 32,
+          "latencySrcBlocks": 107,
+          "sourceCheck": {
+            "srcBlock": 528450086,
+            "srcTime": "2026-11-29T03:54:23Z",
+            "outboundNonce": 3536
+          },
+          "foundIn": [
+            "nonce 3536 send +2h"
+          ]
+        }
+      ],
+      "classification": "normal",
+      "pending": false,
+      "dvns": [
+        {
+          "dvn": "0x380275805876ff19055ea900cdb2b46a94ecf20d",
+          "name": "Horizen",
+          "role": "required",
+          "status": "verified",
+          "classification": "normal",
+          "tx": "0x6551c844e1c06626d46a7991148bc024e883f061784a7102812b2269bf02d830",
+          "time": "2026-11-29T03:54:23Z",
+          "latencySec": 32,
+          "latencySrcBlocks": 107
+        },
+        {
+          "dvn": "0x589dedbd617e0cbcb916a9223f4d1300c294236b",
+          "name": "LayerZero Labs",
+          "role": "required",
+          "status": "verified",
+          "classification": "normal",
+          "tx": "0x99dea3c5e6a92ee6b9a7d94744dbf1e9978a61ca45e3a299ac9b79a95c9bd7c4",
+          "time": "2026-11-29T03:54:23Z",
+          "latencySec": 32,
+          "latencySrcBlocks": 107
+        },
+        {
+          "dvn": "0xa4fe5a5b9a846458a70cd0748228aed3bf65c2cd",
+          "name": "Canary",
+          "role": "required",
+          "status": "verified",
+          "classification": "normal",
+          "tx": "0x6daf0e0689267f9d7d9d3b97b2fa5bec28f6de422d7b625d9342be69a7d26d20",
+          "time": "2026-11-29T03:54:23Z",
+          "latencySec": 32,
+          "latencySrcBlocks": 107
+        },
+        {
+          "dvn": "0xd56e4eab23cb81f43168f9f45211eb027b9ac7cc",
+          "name": "Google",
+          "role": "required",
+          "status": "verified",
+          "classification": "normal",
+          "tx": "0x1ff2346fc75c59dd7645945834a5220ba6e5ee7ea01f361224efa279e00866f2",
+          "time": "2026-11-29T03:54:23Z",
+          "latencySec": 32,
+          "latencySrcBlocks": 107
+        }
+      ]
+    },
+    {
+      "nonce": 3537,
+      "guid": "0x0d518f224c479ba776dbd77982d92ff2d4e80784d828974297d0bdf86e27e786",
+      "src": {
+        "chain": "arbitrum",
+        "block": 529043713,
+        "time": "2026-12-01T04:14:46Z",
+        "tx": "0x6f62a300ddd250be5a7d3366324be8aa3fb957b87862e3a8ae0978baee667cc4",
+        "logIndex": 3,
+        "payloadHash": "0xd4a5a34f4d27996e9713adf628a9a23cd0428c6d2066095b1bb28e577b7c01d0",
+        "sendLibrary": "0x975bcd720be66659e3eb3c0e4f1866a3020e493a"
+      },
+      "config": {
+        "dstBlock": 26532809,
+        "dstTime": "2026-12-01T04:14:47Z",
+        "receiveLibrary": "0xc02ab410f0734efa3f14628780e6e695156024c2",
+        "isDefaultLibrary": false,
+        "confirmations": 64,
+        "requiredDVNCount": 4,
+        "optionalDVNCount": 0,
+        "optionalThreshold": 0,
+        "requiredDVNs": [
+          "0x380275805876ff19055ea900cdb2b46a94ecf20d",
+          "0x589dedbd617e0cbcb916a9223f4d1300c294236b",
+          "0xa4fe5a5b9a846458a70cd0748228aed3bf65c2cd",
+          "0xd56e4eab23cb81f43168f9f45211eb027b9ac7cc"
+        ],
+        "optionalDVNs": []
+      },
+      "searchWindows": [
+        {
+          "label": "nonce 3537 send +2h",
+          "fromBlock": 26532809,
+          "toBlock": 26533406,
+          "scannedToBlock": 26532899,
+          "cutAtHead": false
+        }
+      ],
+      "verifications": [
+        {
+          "dvn": "0xa4fe5a5b9a846458a70cd0748228aed3bf65c2cd",
+          "name": "Canary",
+          "block": 26532811,
+          "time": "2026-12-01T04:15:11Z",
+          "tx": "0xea5dd4604c2f34720fd2810010aa551849d59d7d24908dae7dce46ec0faa246a",
+          "logIndex": 491,
+          "payloadHash": "0xd4a5a34f4d27996e9713adf628a9a23cd0428c6d2066095b1bb28e577b7c01d0",
+          "confirmations": 64,
+          "classification": "normal",
+          "latencySec": 25,
+          "latencySrcBlocks": 83,
+          "sourceCheck": {
+            "srcBlock": 529043796,
+            "srcTime": "2026-12-01T04:15:11Z",
+            "outboundNonce": 3537
+          },
+          "foundIn": [
+            "nonce 3537 send +2h"
+          ]
+        },
+        {
+          "dvn": "0x380275805876ff19055ea900cdb2b46a94ecf20d",
+          "name": "Horizen",
+          "block": 26532811,
+          "time": "2026-12-01T04:15:11Z",
+          "tx": "0xa227ad1570020a97e30b8a50fd6fb50da5266393e8cb553c8359ddc0582d12b3",
+          "logIndex": 492,
+          "payloadHash": "0xd4a5a34f4d27996e9713adf628a9a23cd0428c6d2066095b1bb28e577b7c01d0",
+          "confirmations": 64,
+          "classification": "normal",
+          "latencySec": 25,
+          "latencySrcBlocks": 83,
+          "sourceCheck": {
+            "srcBlock": 529043796,
+            "srcTime": "2026-12-01T04:15:11Z",
+            "outboundNonce": 3537
+          },
+          "foundIn": [
+            "nonce 3537 send +2h"
+          ]
+        },
+        {
+          "dvn": "0xd56e4eab23cb81f43168f9f45211eb027b9ac7cc",
+          "name": "Google",
+          "block": 26532811,
+          "time": "2026-12-01T04:15:11Z",
+          "tx": "0x057dbc3ed30601c4848089f41d3b6050dad29f6c0d6b878010403f88a10d58d7",
+          "logIndex": 496,
+          "payloadHash": "0xd4a5a34f4d27996e9713adf628a9a23cd0428c6d2066095b1bb28e577b7c01d0",
+          "confirmations": 64,
+          "classification": "normal",
+          "latencySec": 25,
+          "latencySrcBlocks": 83,
+          "sourceCheck": {
+            "srcBlock": 529043796,
+            "srcTime": "2026-12-01T04:15:11Z",
+            "outboundNonce": 3537
+          },
+          "foundIn": [
+            "nonce 3537 send +2h"
+          ]
+        },
+        {
+          "dvn": "0x589dedbd617e0cbcb916a9223f4d1300c294236b",
+          "name": "LayerZero Labs",
+          "block": 26532814,
+          "time": "2026-12-01T04:15:47Z",
+          "tx": "0x48c7d22b5ab64d4a45114eff3449e0fbea4d4e0f4643e1946e910a2cdcf8fa95",
+          "logIndex": 411,
+          "payloadHash": "0xd4a5a34f4d27996e9713adf628a9a23cd0428c6d2066095b1bb28e577b7c01d0",
+          "confirmations": 64,
+          "classification": "normal",
+          "latencySec": 61,
+          "latencySrcBlocks": 213,
+          "sourceCheck": {
+            "srcBlock": 529043926,
+            "srcTime": "2026-12-01T04:15:47Z",
+            "outboundNonce": 3537
+          },
+          "foundIn": [
+            "nonce 3537 send +2h"
+          ]
+        }
+      ],
+      "classification": "normal",
+      "pending": false,
+      "dvns": [
+        {
+          "dvn": "0x380275805876ff19055ea900cdb2b46a94ecf20d",
+          "name": "Horizen",
+          "role": "required",
+          "status": "verified",
+          "classification": "normal",
+          "tx": "0xa227ad1570020a97e30b8a50fd6fb50da5266393e8cb553c8359ddc0582d12b3",
+          "time": "2026-12-01T04:15:11Z",
+          "latencySec": 25,
+          "latencySrcBlocks": 83
+        },
+        {
+          "dvn": "0x589dedbd617e0cbcb916a9223f4d1300c294236b",
+          "name": "LayerZero Labs",
+          "role": "required",
+          "status": "verified",
+          "classification": "normal",
+          "tx": "0x48c7d22b5ab64d4a45114eff3449e0fbea4d4e0f4643e1946e910a2cdcf8fa95",
+          "time": "2026-12-01T04:15:47Z",
+          "latencySec": 61,
+          "latencySrcBlocks": 213
+        },
+        {
+          "dvn": "0xa4fe5a5b9a846458a70cd0748228aed3bf65c2cd",
+          "name": "Canary",
+          "role": "required",
+          "status": "verified",
+          "classification": "normal",
+          "tx": "0xea5dd4604c2f34720fd2810010aa551849d59d7d24908dae7dce46ec0faa246a",
+          "time": "2026-12-01T04:15:11Z",
+          "latencySec": 25,
+          "latencySrcBlocks": 83
+        },
+        {
+          "dvn": "0xd56e4eab23cb81f43168f9f45211eb027b9ac7cc",
+          "name": "Google",
+          "role": "required",
+          "status": "verified",
+          "classification": "normal",
+          "tx": "0x057dbc3ed30601c4848089f41d3b6050dad29f6c0d6b878010403f88a10d58d7",
+          "time": "2026-12-01T04:15:11Z",
+          "latencySec": 25,
+          "latencySrcBlocks": 83
+        }
+      ]
+    }
+  ],
+  "metrics": [
+    {
+      "dvn": "0x380275805876ff19055ea900cdb2b46a94ecf20d",
+      "name": "Horizen",
+      "assigned": 10,
+      "assignedOptional": 0,
+      "verified": 10,
+      "late": 0,
+      "missing": 0,
+      "pending": 0,
+      "uptime": 1,
+      "latencyMedianSec": 27,
+      "latencyP90Sec": 32,
+      "latencyP95Sec": 32,
+      "latencyMedianSrcBlocks": 91.5,
+      "latencyP95SrcBlocks": 114,
+      "anomalies": [],
+      "missedAssigned": [],
+      "lateNonces": [],
+      "pendingNonces": []
+    },
+    {
+      "dvn": "0x589dedbd617e0cbcb916a9223f4d1300c294236b",
+      "name": "LayerZero Labs",
+      "assigned": 10,
+      "assignedOptional": 0,
+      "verified": 10,
+      "late": 0,
+      "missing": 0,
+      "pending": 0,
+      "uptime": 1,
+      "latencyMedianSec": 27.5,
+      "latencyP90Sec": 32,
+      "latencyP95Sec": 61,
+      "latencyMedianSrcBlocks": 94,
+      "latencyP95SrcBlocks": 213,
+      "anomalies": [],
+      "missedAssigned": [],
+      "lateNonces": [],
+      "pendingNonces": []
+    },
+    {
+      "dvn": "0xa4fe5a5b9a846458a70cd0748228aed3bf65c2cd",
+      "name": "Canary",
+      "assigned": 10,
+      "assignedOptional": 0,
+      "verified": 10,
+      "late": 0,
+      "missing": 0,
+      "pending": 0,
+      "uptime": 1,
+      "latencyMedianSec": 27,
+      "latencyP90Sec": 32,
+      "latencyP95Sec": 32,
+      "latencyMedianSrcBlocks": 91.5,
+      "latencyP95SrcBlocks": 114,
+      "anomalies": [],
+      "missedAssigned": [],
+      "lateNonces": [],
+      "pendingNonces": []
+    },
+    {
+      "dvn": "0xd56e4eab23cb81f43168f9f45211eb027b9ac7cc",
+      "name": "Google",
+      "assigned": 10,
+      "assignedOptional": 0,
+      "verified": 10,
+      "late": 0,
+      "missing": 0,
+      "pending": 0,
+      "uptime": 1,
+      "latencyMedianSec": 27,
+      "latencyP90Sec": 32,
+      "latencyP95Sec": 32,
+      "latencyMedianSrcBlocks": 91.5,
+      "latencyP95SrcBlocks": 114,
+      "anomalies": [],
+      "missedAssigned": [],
+      "lateNonces": [],
+      "pendingNonces": []
+    }
+  ],
+  "crossCheck": null,
+  "definitions": {
+    "classification": {
+      "no_source": "Arbitrum EndpointV2.outboundNonce(srcOApp, 30101, dstOApp) at the last Arbitrum block at or before the verification time is below the nonce.",
+      "hash_mismatch": "A send with this nonce exists by then, but its payloadHash differs from PayloadVerified.proofHash.",
+      "normal": "A send exists and keccak256(guid ++ message) equals PayloadVerified.proofHash."
+    },
+    "dvnStatus": {
+      "verified": "Has a normal verification of the message, the first within 1800s of the send.",
+      "late": "Has a normal verification, but the first one came more than 1800s after the send.",
+      "missing": "Listed in the receive config (required or optional), no normal verification in the searched windows, and the send window is closed.",
+      "pending": "Listed, no normal verification yet, and the send window reaches past the destination head."
+    },
+    "role": "required / optional: listed in the receive config in effect at the send. unlisted: posted a verification without being listed.",
+    "assigned": "Sent messages in 3528..3537 whose receive config, getUlnConfig(dstOApp, 30110) on the receive library in effect at the first Ethereum block at or after the send, lists this DVN as required. assignedOptional: the same for optional.",
+    "verified": "Messages with at least one normal verification by this DVN in the searched windows (late ones included).",
+    "uptime": "Required messages verified by this DVN / required messages that are not pending. null when that is 0.",
+    "latency": "Seconds from the Arbitrum PacketSent block time to the DVN's first normal PayloadVerified block time. Median; p90 and p95 by nearest rank.",
+    "latencySrcBlocks": "Arbitrum blocks from the send block to the last Arbitrum block at or before the verification time.",
+    "anomalies": "Verifications by this DVN classified no_source or hash_mismatch."
+  },
+  "notes": [
+    "All times are ISO 8601 UTC from block timestamps. All block numbers, hashes, counts and latencies come from the chain reads listed in sources.",
+    "DVN names come from the @bay4/lzcheck registry (packages/lzcheck/data/registry.json, LayerZero metadata API), not from chain reads.",
+    "Verification search: Ethereum 0xc02ab410f0734efa3f14628780e6e695156024c2 PayloadVerified, filtered by address + topic0 and the full header (version 1, srcEid 30110, sender 0x4186bfc76e2e237523cbc30fd220fe055156b41f, dstEid 30101, receiver 0x85d456b2dff1fd8245387c0bfb64dfb700e98ef3, nonce). Windows: each nonce's send time to +2h, stopping early once every DVN in the receive config has verified the real packet (scannedToBlock). A verification outside these windows is not in this file.",
+    "Coverage: windows start at the send, and a no_source verification (one made before the source sent the nonce) always comes before the send, so this run cannot find one. Use --lookback-sec or --extra-window to search before the send.",
+    "Message-level classification is the worst of its verifications (no_source > hash_mismatch > normal).",
+    "late: the DVN's first normal verification came more than 1800s after the source PacketSent block.",
+    "Sender read from 0x85d456b2dff1fd8245387c0bfb64dfb700e98ef3.peers(30110) on Ethereum at block 26538545."
+  ],
+  "sources": [
+    "https://gateway.tenderly.co/public/arbitrum eth_call EndpointV2(0x1a44076050125825900e736c501f859c50fe728c).outboundNonce(0x4186bfc76e2e237523cbc30fd220fe055156b41f, 30101, 0x00000000000000000000000085d456b2dff1fd8245387c0bfb64dfb700e98ef3) at historical blocks (binary search and verification-time checks)",
+    "https://gateway.tenderly.co/public/arbitrum eth_getLogs address=0x1a44076050125825900e736c501f859c50fe728c topic0=0x1ab700d4ced0c005b164c0f789fd09fcbb0156d4c2041b8a3bfbcd961cd1567f (PacketSent) at each send block",
+    "https://gateway.tenderly.co/public/arbitrum and https://gateway.tenderly.co/public/mainnet eth_getBlockByNumber for block timestamps",
+    "https://gateway.tenderly.co/public/mainnet eth_call OApp(0x85d456b2dff1fd8245387c0bfb64dfb700e98ef3).peers(30110)",
+    "https://gateway.tenderly.co/public/mainnet eth_call EndpointV2(0x1a44076050125825900e736c501f859c50fe728c).getReceiveLibrary(0x85d456b2dff1fd8245387c0bfb64dfb700e98ef3, 30110)",
+    "https://gateway.tenderly.co/public/mainnet eth_call ReceiveLib.getUlnConfig(0x85d456b2dff1fd8245387c0bfb64dfb700e98ef3, 30110) at each message's send block and the configHistory blocks",
+    "https://gateway.tenderly.co/public/mainnet eth_getLogs address=0xc02ab410f0734efa3f14628780e6e695156024c2 topic0=0x2cb0eed7538baeae4c6fde038c0fd0384d27de0dd55a228c65847bda6aa1ab56 (PayloadVerified) in 100-block chunks",
+    "Registry: packages/lzcheck/data/registry.json (generated 2026-12-01T23:08:48.054Z)",
+    "Collector: dvn-grade/src/cli.ts (pnpm --filter @bay4/dvn-grade collect --src arbitrum --dst ethereum --receiver 0x85d456b2dff1fd8245387c0bfb64dfb700e98ef3 --last 10)"
+  ],
+  "rpc": {
+    "src": "https://gateway.tenderly.co/public/arbitrum",
+    "dst": "https://gateway.tenderly.co/public/mainnet"
+  },
+  "rpcCalls": {
+    "src": 323,
+    "dst": 118
+  }
+}

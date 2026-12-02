@@ -1,0 +1,1148 @@
+{
+  "meta": {
+    "generated": "2026-12-01",
+    "source_repo": "github.com/LayerZero-Labs/LayerZero-v2 @ 9c741e7f9790639537b1710a203bcdfd73b0b9ac (2026-02-27), packages/layerzero-v2/evm",
+    "rpc": {
+      "ethereum": "https://eth.drpc.org",
+      "unichain": "https://unichain.drpc.org"
+    },
+    "notes": [
+      "None of the events below has indexed parameters (topics[] has only topic0, all fields are in data), except LzReceiveAlert, whose receiver and executor are indexed.",
+      "status values: confirmed_onchain = a real log with this topic0 was fetched and decoded; computed_only = hash computed from source signature, no log seen yet.",
+      "See onchain.md for the command behind each fact."
+    ]
+  },
+  "events": [
+    {
+      "name": "PacketSent",
+      "signature": "PacketSent(bytes encodedPayload, bytes options, address sendLibrary)",
+      "canonical": "PacketSent(bytes,bytes,address)",
+      "topic0": "0x1ab700d4ced0c005b164c0f789fd09fcbb0156d4c2041b8a3bfbcd961cd1567f",
+      "emitter": "EndpointV2",
+      "source": "protocol/contracts/interfaces/ILayerZeroEndpointV2.sol",
+      "status": "confirmed_onchain",
+      "evidence": "Unichain EndpointV2 logs, blocks 45830866 and 45889207"
+    },
+    {
+      "name": "PacketVerified",
+      "signature": "PacketVerified(Origin origin, address receiver, bytes32 payloadHash); Origin = (uint32 srcEid, bytes32 sender, uint64 nonce)",
+      "canonical": "PacketVerified((uint32,bytes32,uint64),address,bytes32)",
+      "topic0": "0x0d87345f3d1c929caba93e1c3821b54ff3512e12b66aa3cfe54b6bcbc17e59b4",
+      "emitter": "EndpointV2",
+      "source": "protocol/contracts/interfaces/ILayerZeroEndpointV2.sol",
+      "status": "confirmed_onchain",
+      "evidence": "Ethereum tx 0x68eb14e2d0ea9eca0f6277b6e4242c898a08d83a9ffe322dd875e69112e3b564"
+    },
+    {
+      "name": "PacketDelivered",
+      "signature": "PacketDelivered(Origin origin, address receiver)",
+      "canonical": "PacketDelivered((uint32,bytes32,uint64),address)",
+      "topic0": "0x3cd5e48f9730b129dc7550f0fcea9c767b7be37837cd10e55eb35f734f4bca04",
+      "emitter": "EndpointV2 (also emitted by EndpointV2.clear)",
+      "source": "protocol/contracts/interfaces/ILayerZeroEndpointV2.sol",
+      "status": "confirmed_onchain",
+      "evidence": "Ethereum tx 0x1ae232da212c45f35c1525f851e4c41d529bf18af862d9ce9fd40bf709db4222"
+    },
+    {
+      "name": "DVNFeePaid",
+      "signature": "DVNFeePaid(address[] requiredDVNs, address[] optionalDVNs, uint256[] fees)",
+      "canonical": "DVNFeePaid(address[],address[],uint256[])",
+      "topic0": "0x07ea52d82345d6e838192107d8fd7123d9c2ec8e916cd0aad13fd2b60db24644",
+      "emitter": "SendUln302 (SendUlnBase); ReadLib1002 declares the same event",
+      "source": "messagelib/contracts/uln/SendUlnBase.sol",
+      "status": "confirmed_onchain",
+      "evidence": "376 logs from Ethereum SendUln302, blocks 26533357-26534857, all decoded"
+    },
+    {
+      "name": "PayloadVerified",
+      "signature": "PayloadVerified(address dvn, bytes header, uint256 confirmations, bytes32 proofHash)",
+      "canonical": "PayloadVerified(address,bytes,uint256,bytes32)",
+      "topic0": "0x2cb0eed7538baeae4c6fde038c0fd0384d27de0dd55a228c65847bda6aa1ab56",
+      "emitter": "ReceiveUln302 (ReceiveUlnBase)",
+      "source": "messagelib/contracts/uln/ReceiveUlnBase.sol",
+      "status": "confirmed_onchain",
+      "evidence": "Ethereum tx 0xfe575668f895e10f8496fca3bb928fa53bebbea3e1de567d61bcd12d935f0d6f",
+      "note": "ReceiveUln302.verify has no access control, so dvn is whoever called verify (normally a DVN contract via execute). A grader must filter dvn against the pathway's configured required/optional DVNs. proofHash holds the payloadHash despite its name. ReadLib1002 has a different PayloadVerified(address,bytes,bytes32,bytes32)."
+    },
+    {
+      "name": "UlnConfigSet",
+      "signature": "UlnConfigSet(address oapp, uint32 eid, UlnConfig config)",
+      "canonical": "UlnConfigSet(address,uint32,(uint64,uint8,uint8,uint8,address[],address[]))",
+      "topic0": "0x82118522aa536ac0e96cc5c689407ae42b89d592aa133890a01f1509842f5081",
+      "emitter": "SendUln302 and ReceiveUln302 (UlnBase)",
+      "source": "messagelib/contracts/uln/UlnBase.sol",
+      "status": "confirmed_onchain",
+      "evidence": "Ethereum txs 0x2d48d9331d96c46f8b4a9f7a7bdcf256d2034dadb42f039d27dc28077d520592 and 0xde7aa019a29b999606335c16e60d445cfa3d25a2b9d4f565db5aed5eb1a5a240",
+      "note": "Logs the raw param as set (0 = use default). Read getUlnConfig for the effective config."
+    },
+    {
+      "name": "DefaultUlnConfigsSet",
+      "signature": "DefaultUlnConfigsSet(SetDefaultUlnConfigParam[] params); SetDefaultUlnConfigParam = (uint32 eid, UlnConfig config)",
+      "canonical": "DefaultUlnConfigsSet((uint32,(uint64,uint8,uint8,uint8,address[],address[]))[])",
+      "topic0": "0xaaf3aaa0c11056e86ac56eb653e25b005ca1a7d4dcd21ba24647f7ab63f3b560",
+      "emitter": "SendUln302 and ReceiveUln302 (UlnBase)",
+      "source": "messagelib/contracts/uln/UlnBase.sol",
+      "status": "confirmed_onchain",
+      "evidence": "Ethereum ReceiveUln302 tx 0x268ba605640debf20a58c3d143d486cec15227bcde593737e6098516eb1ba2ad, block 25496488 (2026-07-09): default for eid 30110 moved from (20, 2 required [0x589d..., 0xd56e...]) to (20, 4 required [0x3802..., 0x589d..., 0xa4fe..., 0xa59b...])"
+    },
+    {
+      "name": "UpdateSigner",
+      "signature": "UpdateSigner(address _signer, bool _active)",
+      "canonical": "UpdateSigner(address,bool)",
+      "topic0": "0x863d338cad74814b108a06288ad5e0e80d56495e0332238b1d2cdcfa0ca8e5ce",
+      "emitter": "DVN (MultiSig)",
+      "source": "messagelib/contracts/uln/dvn/MultiSig.sol",
+      "status": "confirmed_onchain",
+      "evidence": "6 logs on LayerZero Labs DVN 0x589d..., 2026-05-08; 11 logs on 0xa59b...",
+      "note": "The MultiSig constructor adds the initial signers without emitting this event, so the event history alone cannot rebuild a signer set."
+    },
+    {
+      "name": "UpdateQuorum",
+      "signature": "UpdateQuorum(uint64 _quorum)",
+      "canonical": "UpdateQuorum(uint64)",
+      "topic0": "0xb600f3cf7f38a4b49bb0c75f722ef69f7e3e39ef3bb4aa8207fd86e724a23249",
+      "emitter": "DVN (MultiSig)",
+      "source": "messagelib/contracts/uln/dvn/MultiSig.sol",
+      "status": "confirmed_onchain",
+      "evidence": "Stargate DVN 0x8fafae7dd957044088b3d0f67359c327c6200d18 tx 0xfdf7e9fc0e68658444af04082405b21a2d6597ecd4f0431dad021b39a401504d, block 23699243 (2025-10-31), quorum=2",
+      "note": "Etherscan returned 'No records found' for 0x589d..., 0xa59b..., 0x3802..., 0x0655..., 0x7a23...; the constructor sets quorum without this event, so absence is normal."
+    },
+    {
+      "name": "PacketNilified",
+      "signature": "PacketNilified(uint32 srcEid, bytes32 sender, address receiver, uint64 nonce, bytes32 payloadHash)",
+      "canonical": "PacketNilified(uint32,bytes32,address,uint64,bytes32)",
+      "topic0": "0xaf0450c392c4f702515a457a362328c8aa21916048ca6d0419e248b30cb55292",
+      "emitter": "EndpointV2",
+      "source": "protocol/contracts/interfaces/IMessagingChannel.sol",
+      "status": "confirmed_onchain",
+      "evidence": "Ethereum tx 0x8def6f4e123da22e9397c7f8e600c9c19446b171b440b25796ef8d7be81ba4f1"
+    },
+    {
+      "name": "PacketBurnt",
+      "canonical": "PacketBurnt(uint32,bytes32,address,uint64,bytes32)",
+      "topic0": "0x7f68a37a6e69a0de35024a234558f9efe4b33b58657753d21eaaa82d51c3510e",
+      "emitter": "EndpointV2",
+      "source": "protocol/contracts/interfaces/IMessagingChannel.sol",
+      "status": "computed_only",
+      "signature": "PacketBurnt(uint32 srcEid, bytes32 sender, address receiver, uint64 nonce, bytes32 payloadHash)"
+    },
+    {
+      "name": "InboundNonceSkipped",
+      "canonical": "InboundNonceSkipped(uint32,bytes32,address,uint64)",
+      "topic0": "0x28f40053783033ef755556a0c3315379141f51a33aed8334174ffbadd90bde48",
+      "emitter": "EndpointV2",
+      "source": "protocol/contracts/interfaces/IMessagingChannel.sol",
+      "status": "computed_only",
+      "signature": "InboundNonceSkipped(uint32 srcEid, bytes32 sender, address receiver, uint64 nonce)"
+    },
+    {
+      "name": "LzReceiveAlert",
+      "canonical": "LzReceiveAlert(address,address,(uint32,bytes32,uint64),bytes32,uint256,uint256,bytes,bytes,bytes)",
+      "topic0": "0x7edfa10fe10193301ad8a8bea7e968c7bcabcc64981f368e3aeada40ce26ae2c",
+      "emitter": "EndpointV2",
+      "note": "receiver and executor are indexed (topic1, topic2)",
+      "source": "protocol/contracts/interfaces/ILayerZeroEndpointV2.sol",
+      "status": "computed_only",
+      "signature": "LzReceiveAlert(address indexed receiver, address indexed executor, Origin origin, bytes32 guid, uint256 gas, uint256 value, bytes message, bytes extraData, bytes reason)"
+    },
+    {
+      "name": "ExecutorFeePaid",
+      "canonical": "ExecutorFeePaid(address,uint256)",
+      "topic0": "0x61ed099e74a97a1d7f8bb0952a88ca8b7b8ebd00c126ea04671f92a81213318a",
+      "emitter": "SendUln302 (SendLibBase)",
+      "source": "messagelib/contracts/SendLibBase.sol",
+      "status": "computed_only",
+      "signature": "ExecutorFeePaid(address executor, uint256 fee)"
+    },
+    {
+      "name": "VerifySignaturesFailed",
+      "canonical": "VerifySignaturesFailed(uint256)",
+      "topic0": "0xd6d90193101048cc1b6edcdc2348f5acf7a4a4a97d3e7b668b74cb7602ab3ebc",
+      "emitter": "DVN",
+      "source": "messagelib/contracts/uln/dvn/DVN.sol",
+      "status": "computed_only",
+      "signature": "VerifySignaturesFailed(uint256 idx)"
+    },
+    {
+      "name": "ExecuteFailed",
+      "canonical": "ExecuteFailed(uint256,bytes)",
+      "topic0": "0xdc8cdd96296241bbefda4a8e18ad2e0985a8da6495b34d409cfc4c886ee3b0cf",
+      "emitter": "DVN",
+      "source": "messagelib/contracts/uln/dvn/DVN.sol",
+      "status": "computed_only",
+      "signature": "ExecuteFailed(uint256 _index, bytes _data)"
+    },
+    {
+      "name": "SendLibrarySet",
+      "canonical": "SendLibrarySet(address,uint32,address)",
+      "topic0": "0x4cff966ebee29a156dcb34cf72c1d06231fb1777f6bdf6e8089819232f002b1c",
+      "emitter": "EndpointV2",
+      "source": "protocol/contracts/interfaces/IMessageLibManager.sol",
+      "status": "computed_only",
+      "signature": "SendLibrarySet(address sender, uint32 eid, address newLib)"
+    },
+    {
+      "name": "ReceiveLibrarySet",
+      "canonical": "ReceiveLibrarySet(address,uint32,address)",
+      "topic0": "0xcd6f92f5ac6185a5acfa02c92090746cec64d777269cbcd0ed031e396657a1c2",
+      "emitter": "EndpointV2",
+      "source": "protocol/contracts/interfaces/IMessageLibManager.sol",
+      "status": "computed_only",
+      "signature": "ReceiveLibrarySet(address receiver, uint32 eid, address newLib)"
+    },
+    {
+      "name": "DelegateSet",
+      "canonical": "DelegateSet(address,address)",
+      "topic0": "0x6ee10e9ed4d6ce9742703a498707862f4b00f1396a87195eb93267b3d7983981",
+      "emitter": "EndpointV2",
+      "source": "protocol/contracts/interfaces/ILayerZeroEndpointV2.sol",
+      "status": "computed_only",
+      "signature": "DelegateSet(address sender, address delegate)"
+    }
+  ],
+  "functions": {
+    "uln302": [
+      {
+        "sig": "getUlnConfig(address _oapp, uint32 _remoteEid) view returns (UlnConfig)",
+        "selector": "0x43ea4fa9",
+        "on": "SendUln302, ReceiveUln302",
+        "note": "Effective config: the OApp's custom values merged over the default for that eid. Called on-chain with cast at several blocks.",
+        "status": "confirmed_onchain"
+      },
+      {
+        "sig": "getAppUlnConfig(address _oapp, uint32 _remoteEid) view returns (UlnConfig)",
+        "selector": "0x39e3f938",
+        "on": "SendUln302, ReceiveUln302",
+        "note": "Raw custom config, 0 = use default",
+        "status": "confirmed_onchain"
+      },
+      {
+        "sig": "getConfig(uint32 _eid, address _oapp, uint32 _configType) view returns (bytes)",
+        "selector": "0x9c33abf7",
+        "on": "SendUln302 (type 1 executor, 2 ULN), ReceiveUln302 (type 2 only)",
+        "status": "source_only"
+      },
+      {
+        "sig": "verify(bytes _packetHeader, bytes32 _payloadHash, uint64 _confirmations)",
+        "selector": "0x0223536e",
+        "on": "ReceiveUln302",
+        "note": "Called by the DVN contract; emits PayloadVerified",
+        "status": "confirmed_onchain"
+      },
+      {
+        "sig": "commitVerification(bytes _packetHeader, bytes32 _payloadHash)",
+        "selector": "0x0894edf1",
+        "on": "ReceiveUln302",
+        "note": "Anyone may call; checks the DVN threshold then calls EndpointV2.verify which emits PacketVerified",
+        "status": "confirmed_onchain"
+      },
+      {
+        "sig": "hashLookup(bytes32 headerHash, bytes32 payloadHash, address dvn) view returns (bool submitted, uint64 confirmations)",
+        "selector": "0x3c782a52",
+        "on": "ReceiveUln302",
+        "note": "Entries are deleted on commitVerification",
+        "status": "source_only"
+      },
+      {
+        "sig": "version() pure returns (uint64 major, uint8 minor, uint8 endpointVersion)",
+        "selector": "0x54fd4d50",
+        "on": "SendUln302, ReceiveUln302",
+        "note": "Returns (3,0,2) on Ethereum and Unichain",
+        "status": "confirmed_onchain"
+      }
+    ],
+    "ulnConfigStruct": {
+      "solidity": "struct UlnConfig { uint64 confirmations; uint8 requiredDVNCount; uint8 optionalDVNCount; uint8 optionalDVNThreshold; address[] requiredDVNs; address[] optionalDVNs; }",
+      "abiTuple": "(uint64,uint8,uint8,uint8,address[],address[])",
+      "rules": [
+        "In an OApp config, count 0 means use the default; 255 (NIL_DVN_COUNT) means none. confirmations 0 means default; type(uint64).max means 0.",
+        "DVN arrays must be sorted ascending with no duplicates. Required and optional may overlap.",
+        "Verifiable when every required DVN has submitted with confirmations >= config.confirmations, and at least optionalDVNThreshold optional DVNs have too.",
+        "The default config lives at ulnConfigs[address(0)][eid]."
+      ],
+      "source": "messagelib/contracts/uln/UlnBase.sol, ReceiveUlnBase.sol"
+    },
+    "endpointV2": [
+      {
+        "sig": "eid() view returns (uint32)",
+        "selector": "0x416ecebf",
+        "status": "confirmed_onchain"
+      },
+      {
+        "sig": "getSendLibrary(address _sender, uint32 _dstEid) view returns (address)",
+        "selector": "0xb96a277f",
+        "status": "confirmed_onchain"
+      },
+      {
+        "sig": "getReceiveLibrary(address _receiver, uint32 _srcEid) view returns (address lib, bool isDefault)",
+        "selector": "0x402f8468",
+        "status": "confirmed_onchain"
+      },
+      {
+        "sig": "defaultSendLibrary(uint32) view returns (address)",
+        "selector": "0xf64be4c7",
+        "status": "confirmed_onchain"
+      },
+      {
+        "sig": "defaultReceiveLibrary(uint32) view returns (address)",
+        "selector": "0x6f50a803",
+        "status": "confirmed_onchain"
+      },
+      {
+        "sig": "isRegisteredLibrary(address) view returns (bool)",
+        "selector": "0xdc706a62",
+        "status": "confirmed_onchain"
+      },
+      {
+        "sig": "getConfig(address _oapp, address _lib, uint32 _eid, uint32 _configType) view returns (bytes)",
+        "selector": "0x2b3197b9",
+        "status": "source_only"
+      },
+      {
+        "sig": "setConfig(address _oapp, address _lib, (uint32 eid, uint32 configType, bytes config)[] _params)",
+        "selector": "0x6dbd9f90",
+        "status": "confirmed_onchain"
+      },
+      {
+        "sig": "delegates(address) view returns (address)",
+        "selector": "0x587cde1e",
+        "status": "confirmed_onchain"
+      },
+      {
+        "sig": "outboundNonce(address _sender, uint32 _dstEid, bytes32 _receiver) view returns (uint64)",
+        "selector": "0x9c6d7340",
+        "status": "confirmed_onchain"
+      },
+      {
+        "sig": "inboundNonce(address _receiver, uint32 _srcEid, bytes32 _sender) view returns (uint64)",
+        "selector": "0xa0dd43fc",
+        "status": "confirmed_onchain"
+      },
+      {
+        "sig": "lazyInboundNonce(address _receiver, uint32 _srcEid, bytes32 _sender) view returns (uint64)",
+        "selector": "0x5b17bb70",
+        "status": "confirmed_onchain"
+      },
+      {
+        "sig": "inboundPayloadHash(address _receiver, uint32 _srcEid, bytes32 _sender, uint64 _nonce) view returns (bytes32)",
+        "selector": "0xc9fc7bcd",
+        "note": "0x0 = empty or cleared; 0xff..ff = nilified",
+        "status": "confirmed_onchain"
+      },
+      {
+        "sig": "lzReceive((uint32,bytes32,uint64) _origin, address _receiver, bytes32 _guid, bytes _message, bytes _extraData)",
+        "selector": "0x0c0c389e",
+        "status": "confirmed_onchain"
+      }
+    ],
+    "dvn": [
+      {
+        "sig": "quorum() view returns (uint64)",
+        "selector": "0x1703a018",
+        "deployed": "works on every multisig DVN tested"
+      },
+      {
+        "sig": "signerSize() view returns (uint256)",
+        "selector": "0xfd62e750",
+        "deployed": "works on every multisig DVN tested"
+      },
+      {
+        "sig": "signers(address) view returns (bool)",
+        "selector": "0x736c0d5b",
+        "deployed": "works on the older build (bytecode 17973/17173 bytes); in current source it is a compatibility wrapper"
+      },
+      {
+        "sig": "getSigners() view returns (address[])",
+        "selector": "0x94cf795e",
+        "deployed": "only on the newer build (bytecode 20004 bytes); reverts with empty data on the older build, including LayerZero Labs 0x589d..."
+      },
+      {
+        "sig": "isSigner(address) view returns (bool)",
+        "selector": "0x7df73e27",
+        "deployed": "only on the newer build; reverts on the older build"
+      },
+      {
+        "sig": "vid() view returns (uint32)",
+        "selector": "0xcf34c768",
+        "deployed": "101 on every Ethereum multisig DVN tested"
+      },
+      {
+        "sig": "execute((uint32 vid, address target, bytes callData, uint256 expiration, bytes signatures)[])",
+        "selector": "0xb143044b",
+        "note": "onlyRole(ADMIN_ROLE). Checks quorum ECDSA sigs over EIP-191(keccak256(abi.encodePacked(vid, target, expiration, callData))), signers strictly ascending."
+      },
+      {
+        "sig": "hashCallData(uint32 _vid, address _target, bytes _callData, uint256 _expiration) pure returns (bytes32)",
+        "selector": "0xf010cb23"
+      },
+      {
+        "sig": "setSigner(address,bool)",
+        "selector": "0x31cb6105",
+        "note": "onlySelf (through execute with quorum signatures)"
+      },
+      {
+        "sig": "setQuorum(uint64)",
+        "selector": "0x8585c945",
+        "note": "onlySelf"
+      }
+    ]
+  },
+  "packetCodec": {
+    "source": "protocol/contracts/messagelib/libs/PacketV1Codec.sol, protocol/contracts/libs/GUID.sol",
+    "layout": [
+      {
+        "field": "version",
+        "type": "uint8",
+        "offset": 0,
+        "length": 1,
+        "value": "1"
+      },
+      {
+        "field": "nonce",
+        "type": "uint64",
+        "offset": 1,
+        "length": 8
+      },
+      {
+        "field": "srcEid",
+        "type": "uint32",
+        "offset": 9,
+        "length": 4
+      },
+      {
+        "field": "sender",
+        "type": "bytes32",
+        "offset": 13,
+        "length": 32
+      },
+      {
+        "field": "dstEid",
+        "type": "uint32",
+        "offset": 45,
+        "length": 4
+      },
+      {
+        "field": "receiver",
+        "type": "bytes32",
+        "offset": 49,
+        "length": 32
+      },
+      {
+        "field": "guid",
+        "type": "bytes32",
+        "offset": 81,
+        "length": 32
+      },
+      {
+        "field": "message",
+        "type": "bytes",
+        "offset": 113,
+        "length": "rest"
+      }
+    ],
+    "header": "encodedPacket[0:81] = abi.encodePacked(version, nonce, srcEid, sender, dstEid, receiver); ReceiveUln302 requires length 81, version 1, dstEid == localEid",
+    "payload": "encodedPacket[81:] = abi.encodePacked(guid, message)",
+    "payloadHash": "keccak256(guid ++ message)",
+    "guid": "keccak256(abi.encodePacked(uint64 nonce, uint32 srcEid, bytes32 sender, uint32 dstEid, bytes32 receiver)), so it depends only on nonce and path, not on the message",
+    "linkRule": "PacketSent.encodedPayload[0:81] == PayloadVerified.header AND keccak256(PacketSent.encodedPayload[81:]) == PayloadVerified.proofHash AND the PacketSent block time is before the PayloadVerified block time. PacketVerified matches on (origin.srcEid, origin.sender, origin.nonce, receiver, payloadHash). A join on header, GUID or nonce alone gives false matches: the KelpDAO forged packets share header and GUID with real packets sent later.",
+    "verifiedBy": "Recomputed the GUID of Unichain nonce 308 (0x3f4510d8...) and the forged payloadHash (0xf79a27bb...) with cast keccak; both match on-chain values."
+  },
+  "addresses": [
+    {
+      "chain": "ethereum",
+      "chainId": 1,
+      "eid": 30101,
+      "endpoint": "0x1a44076050125825900e736c501f859c50fe728c",
+      "sendLib": "0xbb2ea70c9e858123480642cf96acbcce1372dce1",
+      "receiveLib": "0xc02ab410f0734efa3f14628780e6e695156024c2",
+      "status": "confirmed_onchain",
+      "checks": "eid()=30101; both libs version()=(3,0,2), isRegisteredLibrary=true, and the default send/receive lib for eids 30110, 30184, 30102, 30111"
+    },
+    {
+      "chain": "unichain",
+      "chainId": 130,
+      "eid": 30320,
+      "endpoint": "0x6f475642a6e85809b1c36fa62763669b1b48dd5b",
+      "sendLib": "0xc39161c743d0307eb9bcc9fef03eeb9dc4802de7",
+      "receiveLib": "0xe1844c5d63a9543023008d332bd3d2e6f1fe1043",
+      "status": "confirmed_onchain",
+      "checks": "eid()=30320; default send/receive lib for eid 30101; receiveLib version()=(3,0,2); sendLib appears as sendLibrary in PacketSent"
+    },
+    {
+      "chain": "arbitrum",
+      "chainId": 42161,
+      "eid": 30110,
+      "endpoint": "0x1a44076050125825900e736c501f859c50fe728c",
+      "sendLib": "0x975bcd720be66659e3eb3c0e4f1866a3020e493a",
+      "receiveLib": "0x7b9e184e07a6ee1ac23eae0fe8d6be2f663f05e6",
+      "status": "metadata_only_unverified"
+    }
+  ],
+  "addressSource": "https://metadata.layerzero-api.com/v1/metadata/deployments and https://metadata.layerzero-api.com/v1/metadata/dvns",
+  "dvns": [
+    {
+      "name": "LayerZero Labs",
+      "metadataId": "layerzero-labs",
+      "address": "0x589dedbd617e0cbcb916a9223f4d1300c294236b",
+      "bytecodeSize": 17973,
+      "build": "older",
+      "vid": 101,
+      "signers": 3,
+      "quorum": 2,
+      "signersAtExploitBlock24908274": {
+        "count": 3,
+        "quorum": 2,
+        "addresses": [
+          "0x5ab40527aa622960e26a171c58011de58dfa5be9",
+          "0x7e1879a1fba74d8107e2e3ee42f5fea5e6500f5b",
+          "0xe4059e1b02d8d74fc82d27bd5006ecc3605d9cec"
+        ]
+      },
+      "signerAddressesNow": [
+        "0x03429038953855beec609022284894049746c164",
+        "0x9b16cf4574c8e1084a3b38c9d8da3631bb200190",
+        "0x238fc6e3ffa0615925c96b23633f446881978ab5"
+      ],
+      "signerHistory": "All 3 signers rotated 2026-05-08 (blocks 25047062-25047352): 3 added, then the 3 old ones removed. The old ones never appear in an add event (constructor).",
+      "getSignersCallable": false,
+      "recentUsageRank": 1
+    },
+    {
+      "name": "Twinstake (metadata id: nethermind)",
+      "metadataId": "nethermind",
+      "address": "0xa59ba433ac34d2927232918ef5b2eaafcf130ba5",
+      "bytecodeSize": 17973,
+      "build": "older",
+      "vid": 101,
+      "signers": 2,
+      "quorum": 1,
+      "getSignersCallable": false,
+      "updateSignerEvents": 11,
+      "signerAddressesNow": [
+        "0x86f0f839417da25586832187967fb830b9bc1d75",
+        "0x598ca3934788fdf2e8dc31a749a45609c54e64f7"
+      ],
+      "signerHistory": "Rebuilt from 11 UpdateSigner logs (2024-12-20 to 2026-10-15) and checked with signers(addr): current set is 0x86f0... and 0x598c... (both added 2026-10-14). Set changed on 2026-04-23, five days after the incident.",
+      "recentUsageRank": 2,
+      "note": "Metadata canonicalName is Twinstake but id is nethermind. Which operator runs it today is unconfirmed."
+    },
+    {
+      "name": "Canary",
+      "metadataId": "canary",
+      "address": "0xa4fe5a5b9a846458a70cd0748228aed3bf65c2cd",
+      "bytecodeSize": 20004,
+      "build": "newer",
+      "vid": 101,
+      "signers": 1,
+      "quorum": 1,
+      "signerAddresses": [
+        "0x6a2fd45c6d6070ed25e5cd7d7142b9a54afeba5a"
+      ],
+      "getSignersCallable": true,
+      "recentUsageRank": 3
+    },
+    {
+      "name": "Horizen",
+      "metadataId": "horizen-labs",
+      "address": "0x380275805876ff19055ea900cdb2b46a94ecf20d",
+      "bytecodeSize": 17973,
+      "build": "older",
+      "vid": 101,
+      "signers": 2,
+      "quorum": 2,
+      "getSignersCallable": false,
+      "updateSignerEvents": 0,
+      "recentUsageRank": 4
+    },
+    {
+      "name": "Canary Sponsored",
+      "metadataId": "canary-sponsored",
+      "address": "0xf9d2c0915cac4c75b7ae359089333c8ac258e12c",
+      "bytecodeSize": 20004,
+      "build": "newer",
+      "vid": 101,
+      "signers": 1,
+      "quorum": 1,
+      "signerAddresses": [
+        "0x6a2fd45c6d6070ed25e5cd7d7142b9a54afeba5a"
+      ],
+      "getSignersCallable": true,
+      "recentUsageRank": 5,
+      "note": "Same single signer as Canary 0xa4fe..."
+    },
+    {
+      "name": "USDT0",
+      "metadataId": "usdt0",
+      "address": "0x3b0531eb02ab4ad72e7a531180beef9493a00dd2",
+      "bytecodeSize": 20004,
+      "build": "newer",
+      "vid": 101,
+      "signers": 2,
+      "quorum": 1,
+      "signerAddresses": [
+        "0xb88dca912e27eb7929a145458b99649c1120fe6b",
+        "0x016b9f17c65d55fd3b6b7a8d112df1a7ef73a1a2"
+      ],
+      "getSignersCallable": true,
+      "recentUsageRank": 6
+    },
+    {
+      "name": "Google",
+      "metadataId": "google-cloud",
+      "address": "0xd56e4eab23cb81f43168f9f45211eb027b9ac7cc",
+      "bytecodeSize": 17173,
+      "build": "older",
+      "vid": 101,
+      "signers": 3,
+      "quorum": 2,
+      "getSignersCallable": false,
+      "recentUsageRank": 8
+    },
+    {
+      "name": "Deutsche Telekom",
+      "metadataId": "deutsche-telekom",
+      "address": "0x373a6e5c0c4e89e24819f00aa37ea370917aaff4",
+      "bytecodeSize": 20004,
+      "build": "newer",
+      "vid": 101,
+      "signers": 1,
+      "quorum": 1,
+      "signerAddresses": [
+        "0xd031f474f7e6e28845e1d4856b9b1aef28970397"
+      ],
+      "getSignersCallable": true,
+      "recentUsageRank": 9
+    },
+    {
+      "name": "P2P",
+      "metadataId": "p2p",
+      "address": "0x06559ee34d85a88317bf0bfe307444116c631b67",
+      "bytecodeSize": 17973,
+      "build": "older",
+      "vid": 101,
+      "signers": 1,
+      "quorum": 1,
+      "getSignersCallable": false,
+      "recentUsageRank": 10
+    },
+    {
+      "name": "Nansen",
+      "metadataId": "nansen",
+      "address": "0x3a4636e9ab975d28d3af808b4e1c9fd936374e30",
+      "bytecodeSize": 20004,
+      "build": "newer",
+      "vid": 101,
+      "signers": 1,
+      "quorum": 1,
+      "signerAddresses": [
+        "0xa714e62887ec74a324479ec532444394e115495e"
+      ],
+      "getSignersCallable": true
+    },
+    {
+      "name": "Stargate (deprecated in metadata)",
+      "metadataId": "stargate",
+      "address": "0x8fafae7dd957044088b3d0f67359c327c6200d18",
+      "bytecodeSize": 17973,
+      "build": "older",
+      "vid": 101,
+      "signers": 3,
+      "quorum": 2,
+      "getSignersCallable": false,
+      "signerAddressesNow": [
+        "0x5ab40527aa622960e26a171c58011de58dfa5be9",
+        "0x7e1879a1fba74d8107e2e3ee42f5fea5e6500f5b",
+        "0xe4059e1b02d8d74fc82d27bd5006ecc3605d9cec"
+      ],
+      "signerHistory": "UpdateSigner logs on 2025-10-31 (blocks 23699125-23699280) added these 3 and removed 0x2f9e5630e7532aa293a0c83b6158b1e39ab2a438; UpdateQuorum(2) at 23699243. signers(addr) is true for all 3 at block 24908274 and now.",
+      "sharedSignersWith": "LayerZero Labs DVN 0x589d... before its 2026-05-08 rotation. Two of these keys (0x5ab4..., 0x7e18...) signed the forged KelpDAO attestation. They are still a 2-of-3 quorum on this contract today.",
+      "note": "Still assigned in 23 DVNFeePaid logs of the 1500-block sample"
+    },
+    {
+      "name": "BWare (deprecated in metadata)",
+      "metadataId": "bware-labs",
+      "address": "0x7a23612f07d81f16b26cf0b5a4c3eca0e8668df2",
+      "bytecodeSize": 17973,
+      "build": "older",
+      "vid": 101,
+      "signers": 1,
+      "quorum": 1,
+      "getSignersCallable": false
+    },
+    {
+      "name": "Polyhedra zkBridge v2 (deprecated in metadata)",
+      "metadataId": "polyhedra-network",
+      "address": "0x8ddf05f9a5c488b4973897e278b58895bf87cb24",
+      "bytecodeSize": 2206,
+      "build": "EIP-1967 proxy, implementation 0xdff54e8d2b31a197dc5859739e7177aa31fc3390",
+      "signers": null,
+      "quorum": null,
+      "note": "quorum()/signerSize() revert: not the MultiSig DVN. Signer model unconfirmed."
+    },
+    {
+      "name": "Chainlink CCIP",
+      "metadataId": "ccip",
+      "address": "0x771d10d0c86e26ea8d3b778ad4d31b30533b9cbf",
+      "bytecodeSize": 16168,
+      "signers": null,
+      "quorum": null,
+      "note": "quorum()/vid() revert: adapter DVN (source has CCIPDVNAdapter), not MultiSig. Unconfirmed which adapter build."
+    },
+    {
+      "name": "BitGo (deprecated in metadata)",
+      "metadataId": "bitgo",
+      "address": "0xc9ca319f6da263910fd9b037ec3d817a814ef3d8",
+      "bytecodeSize": 20004,
+      "build": "newer",
+      "vid": 101,
+      "signers": 3,
+      "quorum": 3,
+      "getSignersCallable": true,
+      "note": "Still verifying: 73 PayloadVerified in the sample"
+    },
+    {
+      "name": "LZDeadDVN",
+      "metadataId": "lz-dead-dvn",
+      "address": "0x747c741496a507e4b404b50463e691a8d692f6ac",
+      "bytecodeSize": 934,
+      "signers": null,
+      "quorum": null,
+      "note": "Placeholder DVN; it is the default required DVN for Ethereum receive from eid 30320 (default config confirmations 20)"
+    }
+  ],
+  "dvnUsageSample": {
+    "window": "Ethereum blocks 26533357-26534857 (1500 blocks, about 5 hours ending 2026-12-01)",
+    "method": "Counted dvn in PayloadVerified on ReceiveUln302, and each address in requiredDVNs/optionalDVNs of DVNFeePaid on SendUln302",
+    "payloadVerifiedTotal": 1738,
+    "dvnFeePaidTotal": 376,
+    "payloadVerifiedTop": [
+      [
+        "0x589dedbd617e0cbcb916a9223f4d1300c294236b",
+        457
+      ],
+      [
+        "0xa59ba433ac34d2927232918ef5b2eaafcf130ba5",
+        299
+      ],
+      [
+        "0xa4fe5a5b9a846458a70cd0748228aed3bf65c2cd",
+        192
+      ],
+      [
+        "0x380275805876ff19055ea900cdb2b46a94ecf20d",
+        189
+      ],
+      [
+        "0xf9d2c0915cac4c75b7ae359089333c8ac258e12c",
+        172
+      ],
+      [
+        "0x3b0531eb02ab4ad72e7a531180beef9493a00dd2",
+        148
+      ],
+      [
+        "0xc9ca319f6da263910fd9b037ec3d817a814ef3d8",
+        73
+      ],
+      [
+        "0xd56e4eab23cb81f43168f9f45211eb027b9ac7cc",
+        72
+      ],
+      [
+        "0x373a6e5c0c4e89e24819f00aa37ea370917aaff4",
+        28
+      ],
+      [
+        "0x06559ee34d85a88317bf0bfe307444116c631b67",
+        24
+      ]
+    ],
+    "dvnFeePaidTop": [
+      [
+        "0x589dedbd617e0cbcb916a9223f4d1300c294236b",
+        340
+      ],
+      [
+        "0xa59ba433ac34d2927232918ef5b2eaafcf130ba5",
+        196
+      ],
+      [
+        "0xa4fe5a5b9a846458a70cd0748228aed3bf65c2cd",
+        147
+      ],
+      [
+        "0x3b0531eb02ab4ad72e7a531180beef9493a00dd2",
+        135
+      ],
+      [
+        "0x380275805876ff19055ea900cdb2b46a94ecf20d",
+        120
+      ],
+      [
+        "0xf9d2c0915cac4c75b7ae359089333c8ac258e12c",
+        86
+      ],
+      [
+        "0x373a6e5c0c4e89e24819f00aa37ea370917aaff4",
+        51
+      ],
+      [
+        "0x06559ee34d85a88317bf0bfe307444116c631b67",
+        43
+      ],
+      [
+        "0xd56e4eab23cb81f43168f9f45211eb027b9ac7cc",
+        39
+      ],
+      [
+        "0x3a4636e9ab975d28d3af808b4e1c9fd936374e30",
+        38
+      ]
+    ],
+    "caveat": "One short sample on one chain. Not a long-run ranking."
+  },
+  "kelp": {
+    "incidentReport": "https://layerzero.network/publications/kelpdao-incident-report.pdf (dated 2026-05-18)",
+    "pathway": {
+      "source": {
+        "chain": "unichain",
+        "eid": 30320
+      },
+      "destination": {
+        "chain": "ethereum",
+        "eid": 30101
+      },
+      "receiveLib": "0xc02ab410f0734efa3f14628780e6e695156024c2 (ReceiveUln302, default at the time: getReceiveLibrary isDefault=true)",
+      "sourceSendLib": "0xc39161c743d0307eb9bcc9fef03eeb9dc4802de7"
+    },
+    "oapps": {
+      "ethereum": {
+        "address": "0x85d456b2dff1fd8245387c0bfb64dfb700e98ef3",
+        "kind": "OFT adapter (token() = rsETH 0xa1290d69c65a6fe4df752f95823fae25cb99e5a7, sharedDecimals 6)",
+        "peerFor30320AtExploit": "0x000000000000000000000000c3eacf0612346366db554c991d7858716db09f58",
+        "peerFor30320Now": "0x0",
+        "ownerAndDelegateAtExploit": "0xcbcdd778aa25476f203814214dd3e9b9c46829a1 (Safe, threshold 3 of 6 owners at block 24908274)",
+        "ownerAndDelegateNow": "0x49bd9989e31ad35b0a62c20be86335196a3135b1"
+      },
+      "unichain": {
+        "address": "0xc3eacf0612346366db554c991d7858716db09f58",
+        "kind": "OFT (token() returns itself)",
+        "ownerAndDelegateAtExploit": "0x9fc47d6a2f5a1efd8baf475e1873c76d9b28ddfd"
+      }
+    },
+    "forgedTx": {
+      "nonce308": {
+        "dvnExecute_PayloadVerified": {
+          "tx": "0xfe575668f895e10f8496fca3bb928fa53bebbea3e1de567d61bcd12d935f0d6f",
+          "block": 24908275,
+          "time": "2026-04-18T17:33:35Z",
+          "from": "0xd95d7761a585bbc1b59b4b6f441b9edc2878dade",
+          "to": "0x589dedbd617e0cbcb916a9223f4d1300c294236b"
+        },
+        "commitVerification_PacketVerified": {
+          "tx": "0x68eb14e2d0ea9eca0f6277b6e4242c898a08d83a9ffe322dd875e69112e3b564",
+          "block": 24908283,
+          "time": "2026-04-18T17:35:11Z",
+          "from": "0x4966260619701a80637cdbdac6a6ce0131f8575e",
+          "to": "0xc02ab410f0734efa3f14628780e6e695156024c2"
+        },
+        "lzReceive_PacketDelivered": {
+          "tx": "0x1ae232da212c45f35c1525f851e4c41d529bf18af862d9ce9fd40bf709db4222",
+          "block": 24908285,
+          "time": "2026-04-18T17:35:35Z",
+          "from": "0x4966260619701a80637cdbdac6a6ce0131f8575e",
+          "to": "0x1a44076050125825900e736c501f859c50fe728c"
+        },
+        "header": "0x01000000000000013400007670000000000000000000000000c3eacf0612346366db554c991d7858716db09f580000759500000000000000000000000085d456b2dff1fd8245387c0bfb64dfb700e98ef3",
+        "guid": "0x3f4510d855cf3a805fec59daafae640d290749b7bf1e5450f91b5fb0018b3b4e",
+        "message": "0x0000000000000000000000008b1b6c9a6db1304000412dd21ae6a70a82d60d3b0000001b1ff0ed00",
+        "decodedMessage": {
+          "sendTo": "0x8b1b6c9a6db1304000412dd21ae6a70a82d60d3b",
+          "amountSD": 116500000000,
+          "amountLD": "116500000000000000000000",
+          "rsETH": 116500
+        },
+        "payloadHash": "0xf79a27bb975e38a484124e6f31aad957397b6760a15e522241cd4c372663fef4",
+        "confirmations": 42,
+        "signersRecovered": [
+          "0x5ab40527aa622960e26a171c58011de58dfa5be9",
+          "0x7e1879a1fba74d8107e2e3ee42f5fea5e6500f5b"
+        ],
+        "dvnExecuteHash": "0xfa94130990e9ae3f7539a4a0a72d47b59d67dd94586dcf675f1c724a1d3ef2af",
+        "result": "Delivered: rsETH Transfer of 116500e18 from the adapter 0x85d4... to 0x8b1b..."
+      },
+      "nonce309": {
+        "dvnExecute_PayloadVerified": {
+          "tx": "0xa3e663b98704def447350b7960d3824340e5c3bad538da529c3a7d21b48836b7",
+          "block": 24908535,
+          "time": "2026-04-18T18:25:47Z",
+          "from": "0xd3a227725c3eae3681eb2817ef6c09200ba46a3f",
+          "to": "0x589dedbd617e0cbcb916a9223f4d1300c294236b"
+        },
+        "commitVerification_PacketVerified": {
+          "tx": "0xea851cd85ca45d7ca7012df929e4ef1c602d9a3de5ec93746aa8f24ccafb58aa",
+          "block": 24908538,
+          "time": "2026-04-18T18:26:23Z"
+        },
+        "payloadHash": "0xbf86af6f10782715c263b7c76c86e7a965b29f2a0119806ea4eb108d197e0c7e",
+        "confirmations": 42,
+        "delivered": false,
+        "nilified": {
+          "tx": "0x8def6f4e123da22e9397c7f8e600c9c19446b171b440b25796ef8d7be81ba4f1",
+          "block": 25095008,
+          "time": "2026-05-14T17:56:11Z"
+        },
+        "message": "unknown: never delivered, only its hash is on-chain"
+      }
+    },
+    "block": 24908283,
+    "dvn": {
+      "address": "0x589dedbd617e0cbcb916a9223f4d1300c294236b",
+      "name": "LayerZero Labs",
+      "proof": "dvn field of both PayloadVerified logs; tx.to of both execute txs"
+    },
+    "matchingPacketSent": {
+      "atVerificationTime": false,
+      "evidence": "Unichain EndpointV2.outboundNonce(0xc3ea..., 30101, 0x85d4...) = 307 at Unichain block 45785352 (2026-04-18T17:35:11Z). Nonce 307 was sent at Unichain block 45603960 (2026-04-16T15:11:59Z).",
+      "laterRealPackets": [
+        {
+          "nonce": 308,
+          "unichainBlock": 45830866,
+          "time": "2026-04-19T06:13:45Z",
+          "tx": "0x28fa5d1cc4ebcd87e8a15336636841e93d94bb9b9f4e5f76469c07ee49d4e4ea",
+          "guid": "0x3f4510d855cf3a805fec59daafae640d290749b7bf1e5450f91b5fb0018b3b4e",
+          "payloadHash": "0x53f5bc447777a9eb1481e9817a5a2d44d8b944140cda4b62625121e06ab609d7",
+          "matchesForged": "header and GUID yes, payloadHash no"
+        },
+        {
+          "nonce": 309,
+          "unichainBlock": 45889207,
+          "time": "2026-04-19T22:26:06Z",
+          "tx": "0x8536b8ea3ff1164a4a36470d0700389e459f54e4cead29f9b5199a19e11cb7dd",
+          "guid": "0x19073f141ef29ea2eb2c52046e60942a928b2106651e622b73c68e27c969cfe6",
+          "payloadHash": "0x8dfd13ed57cc6aa5636ef52d2ed1506d79b9f54d5633b150128e4125ec25247b",
+          "matchesForged": "header and GUID yes, payloadHash no"
+        }
+      ]
+    },
+    "configBefore": {
+      "atBlock": 24908274,
+      "receiveSide_ethereum_from30320": {
+        "confirmations": 42,
+        "requiredDVNCount": 1,
+        "optionalDVNCount": 0,
+        "optionalDVNThreshold": 0,
+        "requiredDVNs": [
+          "0x589dedbd617e0cbcb916a9223f4d1300c294236b"
+        ],
+        "optionalDVNs": []
+      },
+      "sendSide_unichain_to30101_atUnichainBlock45785352": {
+        "confirmations": 42,
+        "requiredDVNCount": 1,
+        "optionalDVNCount": 0,
+        "optionalDVNThreshold": 0,
+        "requiredDVNs": [
+          "0x282b3386571f7f794450d5789911a9804fa346b4"
+        ],
+        "optionalDVNs": []
+      },
+      "otherEthereumReceivePathwaysAt24908274": "eids 30110, 30111, 30184 also (42, 1/1, [0x589d...])",
+      "setIn": {
+        "tx": "0x2d48d9331d96c46f8b4a9f7a7bdcf256d2034dadb42f039d27dc28077d520592",
+        "block": 22179964,
+        "time": "2025-04-02T08:14:47Z",
+        "from": "0xcf7bf9d3a485b9c4d4a38d65e4d68e081a585662 (the OApp delegate at that block)",
+        "note": "This is the tx the report links as 'modified'."
+      },
+      "beforeThatTx_atBlock22179963": {
+        "appConfig": "all zero (no custom config)",
+        "effective": {
+          "confirmations": 20,
+          "requiredDVNs": [
+            "0x747c741496a507e4b404b50463e691a8d692f6ac"
+          ],
+          "note": "default = LZDeadDVN"
+        }
+      }
+    },
+    "configAfter": {
+      "firstChangeBlock": 24941884,
+      "time": "2026-04-23T09:55:23Z",
+      "tx": "0xde7aa019a29b999606335c16e60d445cfa3d25a2b9d4f565db5aed5eb1a5a240",
+      "from": "0xfcc1c98f887c93c38deb5e38a6fb820ad3fb9dfd",
+      "to": "0xcbcdd778aa25476f203814214dd3e9b9c46829a1 (Safe)",
+      "receiveSide_ethereum_from30320": {
+        "confirmations": 64,
+        "requiredDVNCount": 4,
+        "optionalDVNCount": 0,
+        "optionalDVNThreshold": 0,
+        "requiredDVNs": [
+          "0x380275805876ff19055ea900cdb2b46a94ecf20d",
+          "0x589dedbd617e0cbcb916a9223f4d1300c294236b",
+          "0xa4fe5a5b9a846458a70cd0748228aed3bf65c2cd",
+          "0xa59ba433ac34d2927232918ef5b2eaafcf130ba5"
+        ],
+        "optionalDVNs": []
+      },
+      "scope": "Same 4-of-4 config set for 25 source eids in one tx: 30110, 30111, 30217, 30260, 30243, 30214, 30184, 30183, 30274, 30165, 30303, 30335, 30329, 30362, 30332, 30367, 30320, 30377, 30106, 30339, 30383, 30396, 30398, 30181, 30390",
+      "latest": "Same as above at the latest block on 2026-12-01; getReceiveLibrary now returns isDefault=false (library pinned)"
+    },
+    "discrepanciesWithReport": [
+      "The report says a previous 2-of-2 config was modified to 1-of-1 and links tx 0x2d48.... On-chain, that tx moved the eid-30320 receive config from no custom config (default: LZDeadDVN, 20 confirmations) to 1/1 LayerZero Labs. Unconfirmed where the 2-of-2 was; it may be another pathway or the send side.",
+      "The report names the delegate as EOA 0x1f7a03b70c5448dfd0a2c5a7865169253c2c769b. EndpointV2.delegates(0x85d4...) was 0xcf7b... at block 22179964, 0xcbcd... (Safe) at 24908274, and 0x49bd... now. On Unichain it was 0x9fc4... at the exploit. Unconfirmed what role 0x1f7a... had."
+    ]
+  },
+  "dune": {
+    "note": "Found with searchTables and searchTablesByContractAddress only. No queries were executed.",
+    "tables": [
+      {
+        "name": "lzv2_ethereum.endpointv2_evt_packetsent",
+        "event": "PacketSent",
+        "chain": "ethereum",
+        "partitionColumns": "not reported",
+        "dateColumn": "evt_block_date"
+      },
+      {
+        "name": "lzv2_ethereum.endpointv2_evt_packetverified",
+        "event": "PacketVerified",
+        "chain": "ethereum",
+        "columns": "origin (varchar), receiver, payloadHash",
+        "partitionColumns": "not reported",
+        "dateColumn": "evt_block_date"
+      },
+      {
+        "name": "lzv2_ethereum.endpointv2_evt_packetdelivered",
+        "event": "PacketDelivered",
+        "chain": "ethereum",
+        "columns": "origin (varchar), receiver",
+        "partitionColumns": "not reported",
+        "dateColumn": "evt_block_date"
+      },
+      {
+        "name": "lzv2_ethereum.endpointv2_evt_packetnilified",
+        "event": "PacketNilified",
+        "chain": "ethereum",
+        "partitionColumns": "not reported"
+      },
+      {
+        "name": "lzv2_ethereum.endpointv2_call_lzreceive",
+        "event": "lzReceive call",
+        "chain": "ethereum",
+        "partitionColumns": "not reported",
+        "dateColumn": "call_block_date"
+      },
+      {
+        "name": "layerzero_ethereum.receiveuln302_evt_payloadverified",
+        "event": "PayloadVerified",
+        "chain": "ethereum",
+        "columns": "dvn, header, confirmations, proofHash",
+        "partitionColumns": "not reported",
+        "dateColumn": "evt_block_date"
+      },
+      {
+        "name": "layerzero_ethereum.receiveuln302_evt_ulnconfigset",
+        "event": "UlnConfigSet (receive)",
+        "chain": "ethereum",
+        "partitionColumns": "not reported"
+      },
+      {
+        "name": "layerzero_ethereum.receiveuln302_evt_defaultulnconfigsset",
+        "event": "DefaultUlnConfigsSet (receive)",
+        "chain": "ethereum",
+        "partitionColumns": "not reported"
+      },
+      {
+        "name": "layerzero_ethereum.senduln302_evt_dvnfeepaid",
+        "event": "DVNFeePaid",
+        "chain": "ethereum",
+        "partitionColumns": "not reported"
+      },
+      {
+        "name": "layerzero_ethereum.senduln302_evt_ulnconfigset",
+        "event": "UlnConfigSet (send)",
+        "chain": "ethereum",
+        "partitionColumns": "not reported"
+      },
+      {
+        "name": "layerzero_ethereum.senduln302_evt_defaultulnconfigsset",
+        "event": "DefaultUlnConfigsSet (send)",
+        "chain": "ethereum",
+        "partitionColumns": "not reported"
+      },
+      {
+        "name": "layerzero_ethereum.dvn_eth_layerzero_evt_updatesigner",
+        "event": "UpdateSigner on the LayerZero Labs DVN 0x589d...",
+        "chain": "ethereum",
+        "partitionColumns": "not reported"
+      },
+      {
+        "name": "layerzero_ethereum.dvn_evt_updatesigner",
+        "event": "UpdateSigner (DVN contracts decoded under the DVN name)",
+        "chain": "ethereum",
+        "partitionColumns": "not reported"
+      },
+      {
+        "name": "layerzero_multichain.dvn_evt_updatesigner / layerzero_multichain.dvn_evt_updatequorum",
+        "event": "UpdateSigner / UpdateQuorum",
+        "chain": "blast, ethereum",
+        "partitionColumns": "not reported"
+      },
+      {
+        "name": "layerzero_multichain.senduln302_evt_dvnfeepaid",
+        "event": "DVNFeePaid",
+        "chain": "34 chains; unichain not listed",
+        "partitionColumns": "not reported"
+      },
+      {
+        "name": "layerzero_multichain.receiveuln302_evt_payloadverified",
+        "event": "PayloadVerified",
+        "chain": "apechain, ethereum, hyperevm, tezos_evm (no unichain, no arbitrum)",
+        "partitionColumns": "not reported"
+      },
+      {
+        "name": "layerzero_multichain.endpointv2_evt_packetverified",
+        "event": "PacketVerified",
+        "chain": "32 chains incl. unichain, arbitrum (not ethereum: that is lzv2_ethereum)",
+        "partitionColumns": "not reported"
+      },
+      {
+        "name": "layerzero_unichain.endpointv2_evt_packetsent",
+        "event": "PacketSent",
+        "chain": "unichain",
+        "partitionColumns": "not reported"
+      },
+      {
+        "name": "ethereum.logs",
+        "event": "raw logs, filter by topic0",
+        "chain": "ethereum",
+        "partitionColumns": [
+          "block_date"
+        ]
+      },
+      {
+        "name": "unichain.logs",
+        "event": "raw logs, filter by topic0",
+        "chain": "unichain",
+        "partitionColumns": [
+          "block_date"
+        ]
+      },
+      {
+        "name": "ethereum.logs_decoded",
+        "event": "decoded logs",
+        "chain": "ethereum",
+        "partitionColumns": [
+          "contract_name",
+          "namespace"
+        ]
+      }
+    ],
+    "gaps": [
+      "Ethereum EndpointV2 tables are in schema lzv2_*; ULN302 and DVN tables are in layerzero_*.",
+      "No decoded SendUln302 or ReceiveUln302 tables surfaced for unichain (layerzero_unichain has only EndpointV2 and SendUln301). Use unichain.logs with topic0.",
+      "No LayerZero spell table surfaced for query 'layerzero' with categories=[spell].",
+      "searchTables did not return partition_columns for any decoded table."
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "@bay4/dvnrules",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "src/index.ts",
+  "scripts": { "test": "vitest run", "build-data": "tsx scripts/build-operators.ts" },
+  "devDependencies": { "vitest": "^3", "typescript": "^5", "tsx": "^4" }
+}

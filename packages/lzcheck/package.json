@@ -1,0 +1,21 @@
+{
+  "name": "@bay4/lzcheck",
+  "version": "0.1.0",
+  "description": "Reads a LayerZero V2 OApp's DVN configuration on every connected chain and reports what can go wrong.",
+  "type": "module",
+  "main": "src/index.ts",
+  "scripts": {
+    "test": "vitest run",
+    "registry": "tsx scripts/build-registry.ts",
+    "check": "tsx src/cli.ts"
+  },
+  "dependencies": {
+    "viem": "^2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.7.5",
+    "tsx": "^4",
+    "typescript": "^5",
+    "vitest": "^3"
+  }
+}

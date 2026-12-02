@@ -1,0 +1,56 @@
+{
+ "source": "multicall3 aggregate3 on ethereum at block 26538479",
+ "recordedAt": "2026-12-01T23:14:28.203Z",
+ "results": [
+  {
+   "label": "allowance(FINER, Router02, 0xd312ff83CCB352Ae000ecca6ef1976FEbaC59f9E)",
+   "success": true,
+   "returnData": "0x00000000000000000000000000000000000000000002cca8918fea476b52fec0"
+  },
+  {
+   "label": "USDC.symbol()",
+   "success": true,
+   "returnData": "0x000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000045553444300000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "label": "MKR.symbol()",
+   "success": true,
+   "returnData": "0x4d4b520000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "label": "USDC.decimals()",
+   "success": true,
+   "returnData": "0x0000000000000000000000000000000000000000000000000000000000000006"
+  },
+  {
+   "label": "UNI-V2 USDC/WETH.totalSupply()",
+   "success": true,
+   "returnData": "0x00000000000000000000000000000000000000000000000000fb0e46a50f8906"
+  },
+  {
+   "label": "UNI-V2 USDC/WETH.balanceOf(Router02)",
+   "success": true,
+   "returnData": "0x0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "label": "UNI-V2 USDC/WETH.decimals()",
+   "success": true,
+   "returnData": "0x0000000000000000000000000000000000000000000000000000000000000012"
+  },
+  {
+   "label": "Permit2.totalSupply()",
+   "success": false,
+   "returnData": "0x"
+  },
+  {
+   "label": "Permit2.balanceOf(Router02)",
+   "success": false,
+   "returnData": "0x"
+  },
+  {
+   "label": "Permit2.decimals()",
+   "success": false,
+   "returnData": "0x"
+  }
+ ]
+}

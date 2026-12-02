@@ -1,0 +1,968 @@
+<title>Under the Hood 개발 데이터룸</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: one dark column like the BAY deck; square boxes, one accent, rooms open by hash. */
+@font-face { font-family: "Paperlogy"; src: url("fonts/paperlogy-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Paperlogy"; src: url("fonts/paperlogy-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+:root {
+  --ground: #121212;
+  --deep: #02122F;
+  --surface: #1A2333;
+  --surface-2: #161C28;
+  --line: #2A3650;
+  --line-strong: #4A5A75;
+  --ink: #E6F1FD;
+  --soft: #B8C7DB;
+  --muted: #8FA3BF;
+  --accent: #129AF0;
+  --hl: #0A61E7;
+  --paper: #FFFFFF;
+  --flow-back: #8FB0DC;
+  --sans: "Paperlogy", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--ground); color: var(--ink); font-family: var(--sans); font-size: 15px; line-height: 1.65; }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 72px; display: flex; flex-direction: column; gap: 48px; }
+h1, h2, h3 { font-weight: 600; margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+h1 { font-size: clamp(30px, 5vw, 44px); line-height: 1.2; }
+h2 { font-size: 22px; line-height: 1.3; }
+h3 { font-size: 17px; line-height: 1.4; }
+p { margin: 0; }
+.eyebrow { color: var(--accent); font-size: 13px; letter-spacing: 0.08em; font-weight: 600; }
+.lead { color: var(--soft); font-size: 17px; max-width: 64ch; }
+.meta { color: var(--muted); font-size: 13px; }
+.section { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.section-head { display: flex; flex-direction: column; gap: 6px; }
+.section-head p { color: var(--soft); max-width: 70ch; }
+.hero { display: flex; flex-direction: column; gap: 14px; }
+
+/* At a glance */
+.glance { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.glance > div { background: var(--surface); border: 1px solid var(--line); padding: 16px 18px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.glance .k { color: var(--muted); font-size: 13px; }
+.glance .v { font-size: 19px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.glance .s { color: var(--soft); font-size: 13px; }
+.principle { border-left: 3px solid var(--accent); padding: 4px 0 4px 16px; display: flex; flex-direction: column; gap: 6px; color: var(--soft); }
+.principle b { color: var(--ink); font-weight: 600; }
+
+/* Tables */
+.table-scroll { overflow-x: auto; border-top: 1px solid var(--line-strong); }
+table { width: 100%; border-collapse: collapse; min-width: 820px; }
+th, td { text-align: left; vertical-align: top; padding: 12px 12px 12px 0; border-bottom: 1px solid var(--line); }
+th { color: var(--muted); font-weight: 400; font-size: 13px; white-space: nowrap; }
+td { color: var(--soft); font-size: 14px; }
+td.area a { color: var(--ink); font-weight: 600; text-decoration: none; display: inline-flex; gap: 8px; align-items: baseline; }
+td.area a:hover { color: var(--accent); }
+.tag { font-family: var(--mono); color: var(--accent); font-size: 13px; }
+.nowrap { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.chip { display: inline-block; font-size: 12px; padding: 2px 8px; border: 1px solid var(--line-strong); color: var(--soft); white-space: nowrap; }
+.chip.done { background: var(--hl); border-color: var(--hl); color: var(--paper); }
+.chip.research { border-color: var(--flow-back); color: var(--flow-back); }
+.owner { width: 100%; min-width: 120px; background: var(--surface-2); border: 1px solid var(--line); color: var(--ink); font: inherit; font-size: 14px; padding: 6px 10px; border-radius: 0; }
+.owner::placeholder { color: var(--muted); }
+.owner[readonly] { border-style: dashed; }
+.save-note { font-size: 12px; color: var(--muted); min-height: 1em; }
+
+/* Room cards */
+.rooms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.room-card { display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: inherit; border: 1px solid var(--line); background: var(--surface-2); padding: 12px; min-width: 0; }
+.room-card:hover { border-color: var(--accent); }
+.room-card .thumb { aspect-ratio: 16 / 9; max-width: 100%; background: var(--ground); border: 1px solid var(--line); overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.room-card .thumb img, .room-card .thumb svg { width: 100%; height: 100%; object-fit: cover; display: block; }
+.room-card .t { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.room-card .t h3 { color: var(--ink); }
+.room-card .c { color: var(--muted); font-size: 13px; }
+.quick { border: 1px solid var(--line); background: var(--surface); padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.quick ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
+
+/* Figures */
+figure { margin: 0; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+figure img { width: 100%; height: auto; border: 1px solid var(--line); display: block; }
+figcaption { color: var(--muted); font-size: 13px; }
+.svg-box { overflow-x: auto; border: 1px solid var(--line); background: var(--ground); }
+.svg-box svg { display: block; width: 100%; height: auto; min-width: 640px; }
+
+/* Room pages */
+.back { color: var(--muted); text-decoration: none; font-size: 14px; }
+.back:hover { color: var(--accent); }
+.room-head { display: flex; flex-direction: column; gap: 12px; }
+.room-head .row { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; }
+.room-head label { color: var(--muted); font-size: 13px; display: flex; align-items: center; gap: 8px; }
+.room-head .owner { width: 200px; }
+.grid2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; }
+.steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.steps li { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; }
+.steps .n { width: 28px; height: 28px; border: 2px solid var(--accent); border-radius: 50%; color: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.steps b { color: var(--ink); font-weight: 600; display: block; }
+.steps p { color: var(--soft); }
+.plain { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; color: var(--soft); }
+.plain b { color: var(--ink); font-weight: 600; }
+.checks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.checks li { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 10px; align-items: start; color: var(--soft); }
+.box { width: 18px; height: 18px; border: 1px solid var(--line-strong); margin-top: 3px; display: flex; align-items: center; justify-content: center; }
+.box.on { background: var(--hl); border-color: var(--hl); }
+.box.on::after { content: ""; width: 9px; height: 5px; border-left: 2px solid var(--paper); border-bottom: 2px solid var(--paper); transform: rotate(-45deg) translate(1px, -1px); }
+.plan { display: flex; flex-direction: column; gap: 0; border-top: 1px solid var(--line); }
+.plan > div { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.plan .d { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+.plan .w { color: var(--soft); }
+.note { background: var(--surface); border: 1px solid var(--line); padding: 14px 16px; color: var(--soft); display: flex; flex-direction: column; gap: 8px; }
+.note b { color: var(--ink); font-weight: 600; }
+code, .mono { font-family: var(--mono); font-size: 13px; color: var(--flow-back); overflow-wrap: anywhere; }
+
+/* Library */
+.libgroups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.libgroup { border: 1px solid var(--line); padding: 16px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.libgroup ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.libgroup li { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.libgroup li span { color: var(--muted); font-size: 13px; }
+form.add { border: 1px solid var(--line); background: var(--surface-2); padding: 16px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+form.add .full { grid-column: 1 / -1; }
+form.add label { display: flex; flex-direction: column; gap: 4px; color: var(--muted); font-size: 13px; min-width: 0; }
+form.add input, form.add select, form.add textarea { background: var(--ground); border: 1px solid var(--line); color: var(--ink); font: inherit; font-size: 14px; padding: 8px 10px; border-radius: 0; width: 100%; }
+form.add textarea { min-height: 64px; resize: vertical; }
+.actions { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+button { font: inherit; font-size: 14px; cursor: pointer; border-radius: 0; }
+.btn { background: var(--hl); color: var(--paper); border: 1px solid var(--hl); padding: 8px 18px; font-weight: 600; }
+.btn[disabled] { opacity: 0.5; cursor: default; }
+.btn-ghost { background: transparent; color: var(--soft); border: 1px solid var(--line-strong); padding: 4px 10px; font-size: 13px; }
+.btn-ghost.warn { color: var(--paper); border-color: var(--accent); }
+.status { color: var(--muted); font-size: 13px; }
+.items { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+.item { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--line); align-items: start; }
+.item .a { font-family: var(--mono); color: var(--accent); font-size: 13px; }
+.item .body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.item .title { color: var(--ink); font-weight: 600; overflow-wrap: anywhere; }
+.item .sub { color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+.item .memo { color: var(--soft); font-size: 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.empty { color: var(--muted); padding: 16px 0; }
+footer.foot { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); padding-top: 16px; }
+
+@media (max-width: 820px) {
+  .rooms { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid2, .libgroups { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .glance, .rooms { grid-template-columns: minmax(0, 1fr); }
+  form.add { grid-template-columns: minmax(0, 1fr); }
+  .plan > div { grid-template-columns: 84px minmax(0, 1fr); }
+  .item { grid-template-columns: minmax(0, 1fr) auto; }
+  .item .a { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: no-preference) { .room-card { transition: border-color .15s; } }
+</style>
+
+<!-- ============ HOME ============ -->
+<main class="wrap" data-view="home">
+  <header class="hero">
+    <div class="eyebrow">BAY 3조 · UNDER THE HOOD</div>
+    <h1>개발 데이터룸</h1>
+    <p class="lead">원고 4장에서 제안한 도구 세 가지를 발표 전까지 시연할 수 있게 만드는 페이지입니다. 위 표에서 영역과 담당을 정하고, 아래 룸에서 영역별 목표, 스펙, 플랜을 봅니다.</p>
+    <p class="meta">2026년 12월 1일 갱신</p>
+  </header>
+
+  <section class="section" aria-label="한눈에 보기">
+    <div class="glance">
+      <div><span class="k">발표</span><span class="v">12월 3일 (목)</span><span class="s">사이트 링크로 세 도구를 보여 줌</span></div>
+      <div><span class="k">개발 마무리</span><span class="v">12월 3일 (목) 낮</span><span class="s">간단하게 끝내고 링크를 슬라이드에</span></div>
+      <div><span class="k">팀 회의</span><span class="v">12월 2일 (수) 낮이나 오후</span><span class="s">시간 조율 중, 담당 확정</span></div>
+    </div>
+    <div class="principle">
+      <p><b>발표에서는 컨셉을 보여 줍니다.</b> 세 도구를 웹사이트로 띄워 두고 발표 때 링크로 들어가 보여 줍니다.</p>
+      <p><b>사이트는 발표 전까지만 떠 있으면 됩니다.</b> 링크는 슬라이드에 미리 달아 둡니다.</p>
+    </div>
+  </section>
+
+  <section class="section" id="areas">
+    <div class="section-head">
+      <h2>개발 영역</h2>
+      <p>담당 칸에 이름을 적으면 바로 저장되고 팀원 모두에게 보입니다. 한 사람이 여러 영역을 맡아도 됩니다.</p>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>영역</th><th>하는 일</th><th>산출물</th><th>마감</th><th>지금 상태</th><th style="width:180px">담당</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="area"><a href="#dvn"><span class="tag">A</span>검증자 등급</a></td>
+            <td>온체인 기록 수집과 대조, 지표, 운영자 공개 항목, 등급 산정과 화면</td>
+            <td>사고 전후 등급 비교 화면, 조합 점검 화면</td>
+            <td class="nowrap">12/3 낮</td>
+            <td><span class="chip research">자료 조사 완료</span></td>
+            <td><input class="owner" id="owner-A-table" data-area="A" placeholder="이름" aria-label="검증자 등급 담당"><div class="save-note" data-note="A"></div></td>
+          </tr>
+          <tr>
+            <td class="area"><a href="#snap"><span class="tag">B</span>손실 상한 Snap</a></td>
+            <td>거래 해석, 견적 조회, 손실 상한 계산, 서명 화면 표시</td>
+            <td>MetaMask Flask에 설치되는 Snap, 시연용 스왑 페이지</td>
+            <td class="nowrap">12/3 낮</td>
+            <td><span class="chip done">계산 코어 완료</span></td>
+            <td><input class="owner" id="owner-B-table" data-area="B" placeholder="이름" aria-label="손실 상한 Snap 담당"><div class="save-note" data-note="B"></div></td>
+          </tr>
+          <tr>
+            <td class="area"><a href="#bot"><span class="tag">C</span>봇 자가 점검</a></td>
+            <td>포크 재현, 점검 세 가지, 사례 두 건 재현</td>
+            <td>로컬에서 도는 점검 도구, 사례 점검 결과</td>
+            <td class="nowrap">12/3 낮</td>
+            <td><span class="chip">미착수</span></td>
+            <td><input class="owner" id="owner-C-table" data-area="C" placeholder="이름" aria-label="봇 자가 점검 담당"><div class="save-note" data-note="C"></div></td>
+          </tr>
+          <tr>
+            <td class="area"><a href="#site"><span class="tag">D</span>시연 사이트</a></td>
+            <td>세 도구를 한 사이트로 묶기, 배포, 슬라이드 링크</td>
+            <td>발표 때 여는 사이트 링크</td>
+            <td class="nowrap">12/3 낮</td>
+            <td><span class="chip">미착수</span></td>
+            <td><input class="owner" id="owner-D-table" data-area="D" placeholder="이름" aria-label="시연 사이트 담당"><div class="save-note" data-note="D"></div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>플랜</h2>
+      <p>내일 회의에서 담당을 정하고 이틀 동안 개발해 목요일 낮에 마무리합니다. 채운 칸은 끝난 일입니다.</p>
+    </div>
+    <figure>
+      <div class="svg-box">
+        <svg viewBox="0 0 1040 300" role="img" aria-label="12월 1일부터 3일까지의 개발 플랜: 1일 스펙과 자료 정리, 2일 팀 회의 후 영역별 개발, 3일 낮 개발 마무리와 발표">
+          <defs><marker id="arr-plan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#129AF0"/></marker></defs>
+          <line x1="40" y1="64" x2="1000" y2="64" stroke="#4A5A75" stroke-width="2"/>
+          <!-- day markers -->
+          <g font-family="Paperlogy, Apple SD Gothic Neo, sans-serif">
+            <circle cx="180" cy="64" r="9" fill="#0A61E7" stroke="#0A61E7" stroke-width="2"/>
+            <text x="180" y="36" fill="#E6F1FD" font-size="17" font-weight="600" text-anchor="middle">12/1 화 · 오늘</text>
+            <circle cx="520" cy="64" r="9" fill="#121212" stroke="#129AF0" stroke-width="2"/>
+            <text x="520" y="36" fill="#E6F1FD" font-size="17" font-weight="600" text-anchor="middle">12/2 수</text>
+            <circle cx="860" cy="64" r="9" fill="#121212" stroke="#129AF0" stroke-width="2"/>
+            <text x="860" y="36" fill="#E6F1FD" font-size="17" font-weight="600" text-anchor="middle">12/3 목 · 발표</text>
+
+            <!-- 12/1 -->
+            <rect x="40" y="92" width="280" height="44" fill="#0A61E7"/>
+            <text x="56" y="119" fill="#FFFFFF" font-size="15">개발 페이지와 스펙 정리</text>
+            <rect x="40" y="146" width="280" height="44" fill="#0A61E7"/>
+            <text x="56" y="173" fill="#FFFFFF" font-size="15">A 자료 조사 (온체인, 운영자 공개)</text>
+            <rect x="40" y="200" width="280" height="44" fill="#0A61E7"/>
+            <text x="56" y="227" fill="#FFFFFF" font-size="15">B 손실 상한 계산 코어</text>
+
+            <!-- 12/2 -->
+            <rect x="380" y="92" width="280" height="44" fill="#161C28" stroke="#129AF0" stroke-width="2"/>
+            <text x="396" y="119" fill="#E6F1FD" font-size="15">팀 회의: 담당 확정 (낮이나 오후)</text>
+            <rect x="380" y="146" width="280" height="98" fill="#161C28" stroke="#4A5A75" stroke-width="1.5"/>
+            <text x="396" y="173" fill="#E6F1FD" font-size="15">영역별 개발</text>
+            <text x="396" y="199" fill="#B8C7DB" font-size="14">A 수집·대조·등급   B Snap 본체</text>
+            <text x="396" y="223" fill="#B8C7DB" font-size="14">C 점검 도구   D 사이트 골격</text>
+
+            <!-- 12/3 -->
+            <rect x="720" y="92" width="280" height="44" fill="#161C28" stroke="#4A5A75" stroke-width="1.5"/>
+            <text x="736" y="119" fill="#E6F1FD" font-size="15">오전: 데이터 연결, 사이트 배포</text>
+            <rect x="720" y="146" width="280" height="44" fill="#161C28" stroke="#129AF0" stroke-width="2"/>
+            <text x="736" y="173" fill="#E6F1FD" font-size="15">낮: 개발 마무리, 링크를 슬라이드에</text>
+            <rect x="720" y="200" width="280" height="44" fill="#161C28" stroke="#4A5A75" stroke-width="1.5"/>
+            <text x="736" y="227" fill="#E6F1FD" font-size="15">발표: 링크로 시연</text>
+
+            <!-- flow arrows between days -->
+            <path d="M320,114 L372,114" stroke="#129AF0" stroke-width="2.5" fill="none" marker-end="url(#arr-plan)"/>
+            <path d="M660,114 L712,114" stroke="#129AF0" stroke-width="2.5" fill="none" marker-end="url(#arr-plan)"/>
+            <!-- legend -->
+            <rect x="40" y="268" width="14" height="14" fill="#0A61E7"/>
+            <text x="62" y="280" fill="#8FA3BF" font-size="13">끝남</text>
+            <rect x="112" y="268" width="14" height="14" fill="#161C28" stroke="#129AF0" stroke-width="2"/>
+            <text x="134" y="280" fill="#8FA3BF" font-size="13">정해진 시점</text>
+            <rect x="222" y="268" width="14" height="14" fill="#161C28" stroke="#4A5A75" stroke-width="1.5"/>
+            <text x="244" y="280" fill="#8FA3BF" font-size="13">남은 일</text>
+          </g>
+        </svg>
+      </div>
+      <figcaption>담당은 12월 2일 회의에서 정하고, 개발은 12월 3일 낮에 마무리합니다.</figcaption>
+    </figure>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>데이터룸</h2>
+      <p>영역마다 룸이 하나씩 있습니다. 룸에는 개괄 목표, 다이어그램, 스펙, 플랜, 완료 기준, 지금 상태가 들어 있습니다.</p>
+    </div>
+    <div class="rooms">
+      <a class="room-card" href="#dvn">
+        <div class="thumb"><img src="figures/fig4-2.png" alt="검증자 등급 프로토타입 아키텍처 그림"></div>
+        <div class="t"><h3>A 검증자 등급</h3><span class="chip research">자료 조사 완료</span></div>
+        <p class="c">LayerZero 검증자를 사고 전날과 지금, 같은 기준으로</p>
+      </a>
+      <a class="room-card" href="#snap">
+        <div class="thumb"><img src="figures/fig4-3.png" alt="서명 전 샌드위치 손실 상한 표시 그림"></div>
+        <div class="t"><h3>B 손실 상한 Snap</h3><span class="chip done">계산 코어 완료</span></div>
+        <p class="c">서명 직전에 샌드위치 손실 상한을 보여 주는 MetaMask 플러그인</p>
+      </a>
+      <a class="room-card" href="#bot">
+        <div class="thumb"><img src="figures/fig4-4.png" alt="MEV 봇 자가 점검 도구 그림"></div>
+        <div class="t"><h3>C 봇 자가 점검</h3><span class="chip">미착수</span></div>
+        <p class="c">봇 운영자가 과거 거래를 포크로 재현해 자기 봇을 점검</p>
+      </a>
+      <a class="room-card" href="#site">
+        <div class="thumb">
+          <svg viewBox="0 0 320 180" role="img" aria-label="시연 사이트 구성 축소도">
+            <rect width="320" height="180" fill="#121212"/>
+            <rect x="24" y="70" width="64" height="40" fill="#161C28" stroke="#4A5A75"/>
+            <text x="56" y="95" fill="#B8C7DB" font-size="12" text-anchor="middle" font-family="Paperlogy, sans-serif">슬라이드</text>
+            <path d="M88,90 L118,90" stroke="#129AF0" stroke-width="2.5"/>
+            <polygon points="118,85 127,90 118,95" fill="#129AF0"/>
+            <rect x="128" y="56" width="72" height="68" fill="#0A61E7"/>
+            <text x="164" y="95" fill="#FFFFFF" font-size="13" text-anchor="middle" font-family="Paperlogy, sans-serif">사이트</text>
+            <path d="M200,90 L216,90 L216,40 L236,40 M216,90 L236,90 M216,90 L216,140 L236,140" stroke="#129AF0" stroke-width="2.5" fill="none"/>
+            <rect x="240" y="26" width="56" height="28" fill="#161C28" stroke="#129AF0"/>
+            <text x="268" y="45" fill="#E6F1FD" font-size="12" text-anchor="middle" font-family="Paperlogy, sans-serif">A</text>
+            <rect x="240" y="76" width="56" height="28" fill="#161C28" stroke="#129AF0"/>
+            <text x="268" y="95" fill="#E6F1FD" font-size="12" text-anchor="middle" font-family="Paperlogy, sans-serif">B</text>
+            <rect x="240" y="126" width="56" height="28" fill="#161C28" stroke="#129AF0"/>
+            <text x="268" y="145" fill="#E6F1FD" font-size="12" text-anchor="middle" font-family="Paperlogy, sans-serif">C</text>
+          </svg>
+        </div>
+        <div class="t"><h3>D 시연 사이트</h3><span class="chip">미착수</span></div>
+        <p class="c">세 도구를 한 사이트로 묶어 발표 때 링크로 열기</p>
+      </a>
+      <a class="room-card" href="#library">
+        <div class="thumb">
+          <svg viewBox="0 0 320 180" role="img" aria-label="자료실 아이콘">
+            <rect width="320" height="180" fill="#121212"/>
+            <g fill="none" stroke="#E6F1FD" stroke-width="4">
+              <rect x="112" y="34" width="72" height="96"/>
+              <rect x="136" y="50" width="72" height="96" fill="#121212"/>
+            </g>
+            <rect x="150" y="70" width="44" height="6" fill="#4A5A75"/>
+            <rect x="150" y="86" width="44" height="6" fill="#4A5A75"/>
+            <rect x="150" y="102" width="44" height="6" fill="#4A5A75"/>
+            <rect x="150" y="118" width="44" height="6" fill="#129AF0"/>
+          </svg>
+        </div>
+        <div class="t"><h3>자료실</h3><span class="chip">누구나 추가</span></div>
+        <p class="c">문서, 자료, 출처를 모아 두는 곳. 링크와 파일 올리기</p>
+      </a>
+      <div class="quick">
+        <h3>바로 가기</h3>
+        <ul>
+          <li><a href="https://app.notion.com/p/1-Under-the-Hood-4246a5639b7e80ec82bbc95bd233de3a" target="_blank" rel="noopener">원고: 3조 리서치 아티클 (BAY 노션)</a></li>
+          <li><a href="#library">자료실: 1차 자료와 팀이 올린 자료</a></li>
+          <li><a href="#areas">개발 영역과 담당</a></li>
+        </ul>
+        <p class="meta">개발 저장소 <span class="mono">bay4-under-the-hood</span>는 아직 GitHub에 올리지 않았습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">숫자에는 단위와 기준일을 붙입니다. 원문을 아직 확인하지 못한 숫자는 시연 화면에 넣지 않습니다.</footer>
+</main>
+
+<!-- ============ ROOM A ============ -->
+<main class="wrap" data-view="dvn" hidden>
+  <a class="back" href="#">← 데이터룸으로</a>
+  <header class="room-head">
+    <div class="eyebrow">영역 A · 원고 4.1</div>
+    <h1>검증자 등급</h1>
+    <p class="lead">LayerZero 검증자를 온체인 작동 이력과 운영자 공개 항목으로 평가해 등급을 매깁니다. 발표에서는 사고 전날(4월 17일)과 지금의 LayerZero Labs 검증자를 같은 기준으로 나란히 보여 줍니다.</p>
+    <div class="row">
+      <span class="chip research">자료 조사 완료</span>
+      <label for="owner-A-room">담당 <input class="owner" id="owner-A-room" data-area="A" placeholder="이름"></label>
+      <span class="save-note" data-note="A"></span>
+    </div>
+  </header>
+
+  <section class="section">
+    <h2>개괄 목표</h2>
+    <p class="lead">앱이 고르는 검증자의 운영 방식은 지금 바깥에서 확인할 수 없습니다. 등급은 그 사실을 "미공개" 표시로 드러냅니다. 시연이 보여 줄 것은 두 가지입니다.</p>
+    <ul class="plain">
+      <li>사고 전날 기준으로 평가해도 LayerZero Labs 검증자의 인프라 항목은 미공개, 단독 검증 참여는 최하위로 나온다는 것</li>
+      <li>앱 주소를 넣으면 경로마다 지정된 검증자와 그 등급, 인프라 중복도가 나온다는 것</li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <h2>다이어그램</h2>
+    <div class="grid2">
+      <figure><img src="figures/fig4-2.png" alt="검증자 등급 프로토타입의 다섯 계층: 수집, 대조, 지표, 공개 항목, 등급과 화면"><figcaption>그림 4-2. 온체인 기록과 운영자 공개 자료를 같은 기준으로 묶는 다섯 계층</figcaption></figure>
+      <figure><img src="figures/fig4-1.png" alt="검증자 등급의 평가 항목과 2026년 4월 17일 LayerZero Labs 검증자 평가"><figcaption>그림 4-1. 평가 항목과 4월 17일 기준 LayerZero Labs 검증자</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>스펙</h2>
+    <ol class="steps">
+      <li><span class="n">1</span><div><b>수집</b><p>출발 체인의 PacketSent, DVNFeePaid, 도착 체인의 PayloadVerified, PacketVerified, PacketDelivered, 설정 변경(UlnConfigSet, DefaultUlnConfigsSet)과 검증자 컨트랙트 변경(UpdateSigner, UpdateQuorum)을 모읍니다. 서로 다른 업체의 RPC 두 곳 이상에서 교차 조회합니다.</p></div></li>
+      <li><span class="n">2</span><div><b>대조</b><p>패킷 헤더(nonce, 출발 체인, 송신 앱, 도착 체인, 수신 앱)에 payloadHash와 시점까지 맞춰 출발 기록과 확인 기록을 묶습니다. 헤더만 맞추면 사고 다음 날 송신된 진짜 nonce 308이 위조 확인과 짝지어집니다(아래 조사 결과).</p></div></li>
+      <li><span class="n">3</span><div><b>지표</b><p>검증자별 가동률, 확인 지연(중앙값과 상위 백분위), 이상 확인, 단독 검증 참여, 서명 요건을 계산합니다.</p></div></li>
+      <li><span class="n">4</span><div><b>공개 항목</b><p>RPC 업체와 합의 응답 수, 예비 RPC 전환과 실패 시 동작, 클라이언트, 서명 키 보관, 클라우드와 지역, 단독 검증 정책을 출처와 확인 날짜와 함께 기록합니다. 날짜별로 보존해 특정 시점의 등급을 재현합니다.</p></div></li>
+      <li><span class="n">5</span><div><b>등급과 화면</b><p>요건을 모두 채워야 다음 단계로 올라가는 단계형 등급 0, 1, 2(원고 4.1.3)로 산정합니다. 화면은 검증자 화면, 경로 화면, 조합 점검 화면(앱 주소로 getUlnConfig 조회) 세 개입니다.</p></div></li>
+    </ol>
+    <div class="note">
+      <p><b>시연 범위</b></p>
+      <ul class="plain">
+        <li>경로: Unichain(eid 30320)에서 이더리움(eid 30101)으로 가는 rsETH 경로와, 처리량이 많은 경로 몇 개</li>
+        <li>검증자: LayerZero Labs와 주요 검증자(Google Cloud, Horizen, Canary, Deutsche Telekom, Nethermind 표시가 Twinstake로 바뀐 검증자)</li>
+        <li>공개 항목은 운영자가 이미 공개한 자료로만 채웁니다.</li>
+        <li>기술 제안: TypeScript와 viem으로 수집, JSON으로 저장, 화면은 시연 사이트(영역 D)의 한 페이지</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>플랜</h2>
+    <div class="plan">
+      <div><span class="d">12/2 수</span><span class="w">수집과 대조를 Kelp 경로의 사고 구간(이더리움 블록 24907812~24908556)에 먼저 돌려, 위조 확인이 "출발 체인에 없는 메시지"로 분류되는지 확인합니다. 이어서 공개 항목 JSON과 등급 규칙을 만듭니다.</span></div>
+      <div><span class="d">12/3 목 오전</span><span class="w">화면 세 개를 만들고 시연 사이트에 붙입니다.</span></div>
+      <div><span class="d">12/3 목 낮</span><span class="w">마무리. 사고 전후 비교 장면을 슬라이드 순서에 맞춰 확인합니다.</span></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>완료 기준</h2>
+    <ul class="checks">
+      <li><span class="box"></span><span>선택한 경로에서 검증자별 지표 표가 나온다</span><span class="chip">OPEN</span></li>
+      <li><span class="box"></span><span>LayerZero Labs 검증자의 사고 보고서 공개 전과 후 등급이 항목별 근거와 함께 나란히 나온다</span><span class="chip">OPEN</span></li>
+      <li><span class="box"></span><span>앱 주소를 넣으면 경로별 현재 설정과 검증자 등급이 나온다</span><span class="chip">OPEN</span></li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <h2>지금 상태와 조사 결과</h2>
+    <p class="lead">12월 1일에 온체인 자료와 운영자 공개 자료 조사를 마쳤습니다. 구현은 아직 시작하지 않았습니다.</p>
+    <div class="grid2">
+      <div class="note">
+        <p><b>온체인에서 확인한 것</b></p>
+        <ul class="plain">
+          <li>사고 당시 Kelp 경로의 수신 설정은 LayerZero Labs 검증자 하나만 필요한 1/1이었고, 4월 23일에 검증자 네 곳이 모두 확인해야 하는 4-of-4로 바뀌었습니다.</li>
+          <li>4월 18일 17:33:35(UTC), 이더리움 블록 24908275에서 LayerZero Labs 검증자가 nonce 308을 확인했습니다. 그 시점 Unichain에서 이 경로로 나간 마지막 메시지는 nonce 307이었습니다.</li>
+          <li>확인에는 등록된 서명자 3명 중 2명의 정상 서명이 쓰였습니다.</li>
+          <li>진짜 nonce 308과 309는 다음 날 송신되었습니다. 헤더는 위조 메시지와 같고 payloadHash만 다릅니다.</li>
+          <li>nonce 309도 위조 확인이 있었지만 실행되지 않았고 5월 14일에 무효 처리되었습니다. 사고 보고서에는 이 건이 없습니다.</li>
+        </ul>
+      </div>
+      <div class="note">
+        <p><b>운영자 공개 자료에서 확인한 것</b></p>
+        <ul class="plain">
+          <li>4월 17일 기준 LayerZero Labs 검증자의 여섯 항목은 모두 미공개입니다.</li>
+          <li>지금은 RPC 합의 사용, 클라이언트 1종(TypeScript), 단독 검증 거부가 공개되었습니다. 합의 실패 시 동작, 서명 키 보관, 운영 지역은 아직 미공개입니다.</li>
+          <li>합의 실패 시 동작을 공개한 운영자는 없습니다. 원고 기준을 그대로 적용하면 사고 전후 모두 전원 등급 0입니다.</li>
+          <li>이더리움 검증자 컨트랙트의 서명 요건(12월 1일): LayerZero Labs와 Google Cloud 2/3, Horizen 2/2, Deutsche Telekom과 Canary 1/1.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="meta">상세 기록: 저장소 <span class="mono">dvn-grade/research/onchain.md</span>, <span class="mono">disclosures.md</span> (이벤트 시그니처, 주소, 확인 명령과 출처 포함)</p>
+  </section>
+
+  <section class="section">
+    <h2>열린 질문</h2>
+    <ul class="plain">
+      <li><b>등급 규칙 해석</b>: 전원 등급 0이 나오는 상황에서 시연을 등급 숫자로 할지, 항목별 변화로 할지</li>
+      <li><b>로그 수집 경로</b>: 무료 RPC는 한 번에 100블록까지만 로그를 줍니다. Etherscan API나 유료 RPC가 필요하고, 두 곳 교차 조회도 이 선택에 달려 있습니다.</li>
+      <li><b>4월 시점 서명 요건</b>: 무료 RPC가 과거 상태 조회를 막아 아직 읽지 못했습니다.</li>
+      <li><b>원고와 다른 점 두 가지</b>: 1.5의 "2-of-2를 1/1로 변경"은 온체인에서 기본값(LZDeadDVN)에서 1/1로 바뀐 것으로 나옵니다. 4.1.2의 예비 RPC 전환은 사고 보고서보다 앞선 4월 19일 성명에서 처음 공개되었습니다. 원고 담당 확인이 필요합니다.</li>
+    </ul>
+  </section>
+</main>
+
+<!-- ============ ROOM B ============ -->
+<main class="wrap" data-view="snap" hidden>
+  <a class="back" href="#">← 데이터룸으로</a>
+  <header class="room-head">
+    <div class="eyebrow">영역 B · 원고 4.2.1</div>
+    <h1>손실 상한 Snap</h1>
+    <p class="lead">유저가 스왑에 서명하기 직전, 샌드위치로 잃을 수 있는 최대 금액(손실 상한)을 MetaMask 서명 화면에 보여 줍니다. 발표에서는 원고 2.2의 예시 거래로 서명 화면에 손실 상한이 뜨는 장면을 보여 줍니다.</p>
+    <div class="row">
+      <span class="chip done">계산 코어 완료</span>
+      <label for="owner-B-room">담당 <input class="owner" id="owner-B-room" data-area="B" placeholder="이름"></label>
+      <span class="save-note" data-note="B"></span>
+    </div>
+  </header>
+
+  <section class="section">
+    <h2>개괄 목표</h2>
+    <p class="lead">슬리피지 허용 범위는 샌드위치 봇이 가져갈 수 있는 몫의 상한입니다. 유저는 그 금액을 서명 전에 모릅니다. Snap은 거래를 막지 않고, 서명 직전에 지갑 안에서 그 금액을 계산해 보여 줄 수 있다는 것을 시연합니다.</p>
+  </section>
+
+  <section class="section">
+    <h2>다이어그램</h2>
+    <figure><img src="figures/fig4-3.png" alt="Snap이 서명 직전 거래를 읽고 손실 상한을 서명 화면에 보여 주는 네 단계"><figcaption>그림 4-3. 거래 해석, 풀 조회, 상한 계산, 표시의 네 단계 (수치는 원고 2.2 예시, 수수료 제외)</figcaption></figure>
+  </section>
+
+  <section class="section">
+    <h2>스펙</h2>
+    <ol class="steps">
+      <li><span class="n">1</span><div><b>거래 해석</b><p>Uniswap V2 Router02로 가는 입력 고정형 스왑 6종(수수료 토큰 지원 함수 포함)에서 입력 수량, 최소 수령량, 경로, 수령 주소를 읽습니다. 다른 컨트랙트로 가는 거래나 출력 고정형 스왑에는 표시하지 않습니다.</p></div></li>
+      <li><span class="n">2</span><div><b>견적 조회</b><p>지갑의 RPC로 Router02.getAmountsOut을 한 번 부릅니다. 라우터가 경로의 풀마다 잔고를 읽어 0.3% 수수료까지 반영한 예상 수령량을 돌려줍니다. 토큰 기호와 소수 자릿수도 같은 RPC로 읽습니다. 외부 서버는 부르지 않습니다.</p></div></li>
+      <li><span class="n">3</span><div><b>상한 계산</b><p>예상 수령량에서 최소 수령량을 뺀 값이 손실 상한입니다. 입력 토큰 기준 금액은 평균 체결가로 환산합니다.</p></div></li>
+      <li><span class="n">4</span><div><b>표시</b><p>서명 화면 패널에 허용 범위, 최소 수령량, 손실 상한을 띄웁니다. 비율이 기준을 넘으면 severity를 critical로 두어 서명 전에 경고창을 띄우고, 허용 범위를 줄이거나 비공개 경로를 쓰라고 권합니다.</p></div></li>
+    </ol>
+    <div class="note">
+      <p><b>권한과 설치</b></p>
+      <ul class="plain">
+        <li>쓰는 권한은 <code>endowment:transaction-insight</code>와 <code>endowment:ethereum-provider</code> 두 개이고, 둘 다 MetaMask 심사가 필요 없는 권한입니다.</li>
+        <li>일반 MetaMask에 설치하려면 npm에 배포해야 합니다. 로컬에서 띄운 Snap은 MetaMask Flask에서만 설치됩니다.</li>
+        <li>서명 전 경고창(severity critical)은 지금 Flask에서만 뜹니다. 그래서 시연은 Flask로 합니다.</li>
+      </ul>
+    </div>
+    <div class="note">
+      <p><b>시연 구성</b></p>
+      <ul class="plain">
+        <li>발표 노트북: MetaMask Flask, 로컬 Snap, 이더리움 메인넷 포크(anvil), Router02를 직접 부르는 시연용 스왑 페이지, 허용 범위 1%</li>
+        <li>시연 사이트: 같은 계산을 브라우저에서 돌리는 계산기 (Snap 없이도 보이는 장면)</li>
+        <li>기술: <code>@metamask/snaps-sdk</code>(TypeScript, JSX), viem, 계산 코어는 저장소의 <code>packages/losscap</code></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>플랜</h2>
+    <div class="plan">
+      <div><span class="d">12/1 화</span><span class="w">계산 코어 완료: 거래 해석, 견적 조회, 상한 계산과 테스트 20개</span></div>
+      <div><span class="d">12/2 수</span><span class="w">Snap 본체(onTransaction과 패널), Flask 설치 확인, 시연용 스왑 페이지와 anvil 포크 세팅</span></div>
+      <div><span class="d">12/3 목 오전</span><span class="w">포크에서 서명 화면 확인, 경고 기준 비율 확정, 시연 사이트 계산기 페이지</span></div>
+      <div><span class="d">12/3 목 낮</span><span class="w">마무리. 발표 노트북에서 시연 순서대로 한 번 돌려 봅니다.</span></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>완료 기준</h2>
+    <ul class="checks">
+      <li><span class="box on"></span><span>원고 2.2 예시(1,000 ETH와 3,000,000 USDC 풀, 허용 범위 1%)를 수수료를 빼고 계산하면 손실 상한 0.1 ETH, 약 300 USDC가 나온다 (단위 테스트)</span><span class="chip done">통과</span></li>
+      <li><span class="box"></span><span>포크 환경에서 스왑에 서명할 때 Snap 패널에 손실 상한이 나타난다</span><span class="chip">OPEN</span></li>
+      <li><span class="box"></span><span>기준을 넘는 거래에서 서명 전 경고창이 뜬다</span><span class="chip">OPEN</span></li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <h2>지금 상태</h2>
+    <ul class="plain">
+      <li><b>계산 코어</b>: 저장소 <code>packages/losscap</code>, 테스트 20개 통과</li>
+      <li><b>실제 체인과 대조</b>: 이더리움 블록 26534800에서 Router02가 준 실제 견적(1,000 USDC를 WETH로)과 계산 결과가 같다는 것을 테스트로 고정했습니다.</li>
+      <li><b>남은 일</b>: Snap 본체와 시연용 스왑 페이지는 아직 시작하지 않았습니다.</li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <h2>열린 질문</h2>
+    <ul class="plain">
+      <li><b>경고 기준 비율</b>: 아직 정하지 않았습니다.</li>
+      <li><b>수수료 포함 수치</b>: 0.3% 수수료를 넣으면 2.2 예시의 예상 수령량은 약 9.97 ETH, 손실 상한은 약 0.07 ETH입니다. 원고와 그림 4-3은 수수료 제외 기준(0.1 ETH)입니다. 시연 화면에 어느 쪽을 띄울지 정해야 합니다.</li>
+      <li><b>원고와 다른 점</b>: 4.2.1은 "일반 MetaMask 브라우저 확장 프로그램에 바로 설치"라고 씁니다. 권한은 맞지만 설치에는 npm 배포가 필요하고, 경고창은 Flask에서만 뜹니다.</li>
+      <li><b>Uniswap 웹 앱이 쓰는 라우터</b>: 확인 필요. 시연은 Router02를 직접 부르는 페이지로 합니다.</li>
+    </ul>
+  </section>
+</main>
+
+<!-- ============ ROOM C ============ -->
+<main class="wrap" data-view="bot" hidden>
+  <a class="back" href="#">← 데이터룸으로</a>
+  <header class="room-head">
+    <div class="eyebrow">영역 C · 원고 4.2.2</div>
+    <h1>봇 자가 점검</h1>
+    <p class="lead">봇 운영자가 공격을 받기 전에 과거 거래를 포크로 재현해 자기 봇을 점검하는 로컬 도구입니다. 발표에서는 실제 사례를 공격 직전 시점으로 되돌린 점검 결과를 보여 줍니다.</p>
+    <div class="row">
+      <span class="chip">미착수</span>
+      <label for="owner-C-room">담당 <input class="owner" id="owner-C-room" data-area="C" placeholder="이름"></label>
+      <span class="save-note" data-note="C"></span>
+    </div>
+  </header>
+
+  <section class="section">
+    <h2>개괄 목표</h2>
+    <p class="lead">봇의 결함은 공격을 받은 뒤에야 드러납니다. 이 도구는 Li 외(2026)가 악용 가능한 봇을 찾을 때 쓴 모의 실험을 봇 운영자가 자기 봇에 쓰도록 옮긴 것입니다. 같은 방법을 공격자도 쓸 수 있으므로 공개 서비스가 아니라 운영자가 자기 환경에서 돌리는 도구로 만듭니다.</p>
+  </section>
+
+  <section class="section">
+    <h2>다이어그램</h2>
+    <figure><img src="figures/fig4-4.png" alt="봇 주소와 과거 정상 거래로 포크를 재현하고 세 가지 점검을 거쳐 결과를 내는 흐름"><figcaption>그림 4-4. 포크 재현 위에서 접근 제어, 콜백, 남은 승인을 점검합니다</figcaption></figure>
+  </section>
+
+  <section class="section">
+    <h2>스펙</h2>
+    <ol class="steps">
+      <li><span class="n">1</span><div><b>포크 재현</b><p>입력은 봇 컨트랙트 주소와 그 봇의 과거 정상 거래 하나입니다. 정상 거래가 들어간 블록 직전 상태로 로컬 포크(anvil)를 띄웁니다. 소스 코드 없이 온체인 거래만으로 돌아가야 합니다.</p></div></li>
+      <li><span class="n">2</span><div><b>접근 제어 점검</b><p>정상 거래와 같은 함수를 운영자가 아닌 주소로 호출하고, 수령 주소에 해당하는 입력을 바꿔 다시 실행합니다. 봇 잔고가 줄고 호출한 주소가 이익을 얻으면 검사 부재로 판정합니다(원고 2.4.2).</p></div></li>
+      <li><span class="n">3</span><div><b>콜백 점검</b><p>운영자가 아닌 주소가 봇을 수령 컨트랙트로 지정해 플래시론을 요청할 때 봇의 콜백이 그대로 실행되는지 봅니다(원고 2.4.3). 시연에서는 대출 프로토콜 한 곳만 지원합니다.</p></div></li>
+      <li><span class="n">4</span><div><b>남은 승인 점검</b><p>봇이 다른 컨트랙트에 준 자산 사용 승인 가운데 지금도 남아 있는 승인과 그 대상을 나열합니다(원고 2.6).</p></div></li>
+      <li><span class="n">5</span><div><b>결과</b><p>항목별 판정, 근거가 된 재현 거래, 봇 잔고의 변화를 출력합니다.</p></div></li>
+    </ol>
+    <div class="note">
+      <p><b>시연 범위</b></p>
+      <ul class="plain">
+        <li>사례 두 건을 공격 직전 시점으로 되돌려 점검합니다: 원고 2.4.2 사례의 봇, 2026년 6월 jaredfromsubway.eth 봇</li>
+        <li>시연 사이트에는 저장된 점검 결과만 올립니다. 사이트에서 점검을 실행하는 기능은 만들지 않습니다.</li>
+        <li>기술 제안: Foundry(anvil, cast)와 TypeScript</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>플랜</h2>
+    <div class="plan">
+      <div><span class="d">12/2 수</span><span class="w">사례 두 건의 컨트랙트 주소와 공격 직전 블록 확보, 포크 재현과 남은 승인 점검</span></div>
+      <div><span class="d">12/3 목 오전</span><span class="w">접근 제어 점검, 결과 JSON을 시연 사이트에 연결</span></div>
+      <div><span class="d">12/3 목 낮</span><span class="w">마무리</span></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>완료 기준</h2>
+    <ul class="checks">
+      <li><span class="box"></span><span>원고 2.4.2 사례에서 접근 제어 점검이 "검사 부재"로 판정하고, 재현 거래와 잔고 변화를 보여 준다</span><span class="chip">OPEN</span></li>
+      <li><span class="box"></span><span>jaredfromsubway.eth 사례에서 공격 직전 시점의 남은 승인 목록이 나온다</span><span class="chip">OPEN</span></li>
+      <li><span class="box"></span><span>정상적으로 보호된 봇 하나에서 접근 제어 점검이 통과한다 (오탐 확인)</span><span class="chip">OPEN</span></li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <h2>지금 상태</h2>
+    <p class="lead">아직 시작하지 않았습니다. 두 사례의 컨트랙트 주소와 공격 직전 블록도 아직 확보하지 못했습니다.</p>
+  </section>
+
+  <section class="section">
+    <h2>열린 질문</h2>
+    <ul class="plain">
+      <li><b>사례 데이터 출처</b>: 논문 데이터셋(저장소 위치 확인 필요)과 CertiK의 jaredfromsubway.eth 분석</li>
+      <li><b>수령 주소 찾기</b>: 소스 코드가 없는 봇에서 입력 가운데 수령 주소 자리를 찾는 방식은 봇마다 맞지 않을 수 있습니다.</li>
+      <li><b>점검 범위 밖</b>: 한 번도 호출되지 않은 함수나 경로, 릴레이 같은 거래 전달 인프라의 결함은 찾지 못합니다. 발표에서 한계로 말합니다.</li>
+    </ul>
+  </section>
+</main>
+
+<!-- ============ ROOM D ============ -->
+<main class="wrap" data-view="site" hidden>
+  <a class="back" href="#">← 데이터룸으로</a>
+  <header class="room-head">
+    <div class="eyebrow">영역 D · 발표</div>
+    <h1>시연 사이트</h1>
+    <p class="lead">세 도구를 한 사이트에 묶어 발표 때 링크로 열어 보여 줍니다. 사이트는 발표 전까지만 떠 있으면 되고, 링크는 슬라이드에 미리 답니다.</p>
+    <div class="row">
+      <span class="chip">미착수</span>
+      <label for="owner-D-room">담당 <input class="owner" id="owner-D-room" data-area="D" placeholder="이름"></label>
+      <span class="save-note" data-note="D"></span>
+    </div>
+  </header>
+
+  <section class="section">
+    <h2>개괄 목표</h2>
+    <p class="lead">발표자는 슬라이드의 링크 하나로 세 도구의 화면을 차례로 엽니다. 사이트의 각 페이지는 해당 도구가 만든 결과 파일 하나를 읽어 보여 주므로, 영역 A, B, C가 서로 기다리지 않고 따로 개발할 수 있습니다.</p>
+  </section>
+
+  <section class="section">
+    <h2>다이어그램</h2>
+    <figure>
+      <div class="svg-box">
+        <svg viewBox="0 0 1040 400" role="img" aria-label="슬라이드 링크가 시연 사이트를 열고, 사이트의 세 페이지가 각 도구의 결과를 읽는 구성. 실제 Snap 서명 화면은 발표 노트북의 Flask에서 따로 보여 준다.">
+          <defs><marker id="arr-d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#129AF0"/></marker></defs>
+          <g font-family="Paperlogy, Apple SD Gothic Neo, sans-serif">
+            <!-- slide -->
+            <rect x="24" y="150" width="150" height="64" fill="#161C28" stroke="#4A5A75" stroke-width="1.5"/>
+            <text x="99" y="178" fill="#E6F1FD" font-size="15" text-anchor="middle">발표 슬라이드</text>
+            <text x="99" y="200" fill="#8FA3BF" font-size="13" text-anchor="middle">링크를 미리 달아 둠</text>
+            <path d="M174,182 L236,182" stroke="#129AF0" stroke-width="2.5" fill="none" marker-end="url(#arr-d)"/>
+            <text x="205" y="172" fill="#8FA3BF" font-size="12" text-anchor="middle">연다</text>
+            <!-- site -->
+            <rect x="240" y="40" width="150" height="284" fill="#0A61E7"/>
+            <text x="315" y="176" fill="#FFFFFF" font-size="17" font-weight="600" text-anchor="middle">시연 사이트</text>
+            <text x="315" y="198" fill="#FFFFFF" font-size="13" text-anchor="middle">정적 페이지, 배포</text>
+            <!-- pages -->
+            <path d="M390,82 L452,82" stroke="#129AF0" stroke-width="2.5" fill="none" marker-end="url(#arr-d)"/>
+            <path d="M390,182 L452,182" stroke="#129AF0" stroke-width="2.5" fill="none" marker-end="url(#arr-d)"/>
+            <path d="M390,282 L452,282" stroke="#129AF0" stroke-width="2.5" fill="none" marker-end="url(#arr-d)"/>
+            <rect x="456" y="52" width="220" height="60" fill="#161C28" stroke="#129AF0" stroke-width="2"/>
+            <text x="472" y="78" fill="#E6F1FD" font-size="15">A 등급 화면</text>
+            <text x="472" y="100" fill="#B8C7DB" font-size="13">사고 전후 비교, 조합 점검</text>
+            <rect x="456" y="152" width="220" height="60" fill="#161C28" stroke="#129AF0" stroke-width="2"/>
+            <text x="472" y="178" fill="#E6F1FD" font-size="15">B 손실 상한 계산기</text>
+            <text x="472" y="200" fill="#B8C7DB" font-size="13">브라우저에서 같은 계산</text>
+            <rect x="456" y="252" width="220" height="60" fill="#161C28" stroke="#129AF0" stroke-width="2"/>
+            <text x="472" y="278" fill="#E6F1FD" font-size="15">C 점검 결과</text>
+            <text x="472" y="300" fill="#B8C7DB" font-size="13">저장된 결과만, 실행 없음</text>
+            <!-- sources -->
+            <path d="M810,82 L684,82" stroke="#8FB0DC" stroke-width="2" fill="none" marker-end="url(#arr-d)"/>
+            <path d="M810,182 L684,182" stroke="#8FB0DC" stroke-width="2" fill="none" marker-end="url(#arr-d)"/>
+            <path d="M810,282 L684,282" stroke="#8FB0DC" stroke-width="2" fill="none" marker-end="url(#arr-d)"/>
+            <text x="747" y="72" fill="#8FA3BF" font-size="12" text-anchor="middle">JSON 읽기</text>
+            <text x="747" y="172" fill="#8FA3BF" font-size="12" text-anchor="middle">코드 공유</text>
+            <text x="747" y="272" fill="#8FA3BF" font-size="12" text-anchor="middle">JSON 읽기</text>
+            <rect x="814" y="52" width="202" height="60" fill="#121212" stroke="#4A5A75" stroke-width="1.5"/>
+            <text x="828" y="78" fill="#E6F1FD" font-size="14">수집기와 등급 규칙</text>
+            <text x="828" y="100" fill="#8FA3BF" font-size="12">앱 주소 조회는 브라우저 RPC</text>
+            <rect x="814" y="152" width="202" height="60" fill="#121212" stroke="#4A5A75" stroke-width="1.5"/>
+            <text x="828" y="178" fill="#E6F1FD" font-size="14">packages/losscap</text>
+            <text x="828" y="200" fill="#8FA3BF" font-size="12">Snap과 같은 계산 코어</text>
+            <rect x="814" y="252" width="202" height="60" fill="#121212" stroke="#4A5A75" stroke-width="1.5"/>
+            <text x="828" y="278" fill="#E6F1FD" font-size="14">로컬 점검 도구</text>
+            <text x="828" y="300" fill="#8FA3BF" font-size="12">운영자 환경에서만 실행</text>
+            <!-- laptop demo -->
+            <rect x="456" y="344" width="560" height="40" fill="none" stroke="#4A5A75" stroke-width="1.5" stroke-dasharray="6 5"/>
+            <text x="472" y="369" fill="#B8C7DB" font-size="13">발표 노트북: MetaMask Flask + 로컬 Snap + anvil 포크로 실제 서명 화면을 따로 시연</text>
+          </g>
+        </svg>
+      </div>
+      <figcaption>각 페이지는 해당 도구의 결과만 읽습니다. 실제 Snap 서명 화면은 사이트가 아니라 발표 노트북에서 보여 줍니다.</figcaption>
+    </figure>
+  </section>
+
+  <section class="section">
+    <h2>스펙</h2>
+    <ul class="plain">
+      <li><b>구성</b>: 정적 사이트(Vite) 한 개, 페이지 세 개. 페이지마다 해당 도구가 내보낸 결과 파일 하나를 읽습니다.</li>
+      <li><b>A 페이지</b>: 수집기가 만든 지표와 공개 항목 JSON, 등급 규칙. 앱 주소 조합 점검은 브라우저에서 RPC로 getUlnConfig를 부릅니다.</li>
+      <li><b>B 페이지</b>: <code>packages/losscap</code>을 그대로 써서 거래 조건을 넣으면 손실 상한을 계산합니다.</li>
+      <li><b>C 페이지</b>: 점검 도구가 저장한 결과 JSON만 보여 줍니다.</li>
+      <li><b>배포</b>: Vercel 개인 계정에서 배포할 수 있는 것을 확인했습니다. 배포는 Henry 확인 후 합니다.</li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <h2>플랜</h2>
+    <div class="plan">
+      <div><span class="d">12/2 수</span><span class="w">사이트 골격과 페이지 세 개, 각 도구의 결과 파일 형식 합의</span></div>
+      <div><span class="d">12/3 목 오전</span><span class="w">결과 파일 연결, 배포, 슬라이드에 링크</span></div>
+      <div><span class="d">12/3 목 낮</span><span class="w">발표 노트북에서 링크 순서대로 열어 확인</span></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>완료 기준</h2>
+    <ul class="checks">
+      <li><span class="box"></span><span>배포한 링크에서 세 페이지가 열리고 발표 전까지 유지된다</span><span class="chip">OPEN</span></li>
+      <li><span class="box"></span><span>각 페이지가 해당 도구의 결과를 보여 준다</span><span class="chip">OPEN</span></li>
+      <li><span class="box"></span><span>슬라이드에 링크가 들어간다</span><span class="chip">OPEN</span></li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <h2>지금 상태</h2>
+    <p class="lead">사이트는 아직 시작하지 않았습니다. 개발 저장소(<span class="mono">bay4-under-the-hood</span>, 로컬 git)는 만들어 두었고, 영역별 폴더(<span class="mono">packages/losscap</span>, <span class="mono">dvn-grade</span>, <span class="mono">bot-check</span>, <span class="mono">snap</span>, <span class="mono">site</span>) 구조로 나눠 두었습니다.</p>
+  </section>
+</main>
+
+<!-- ============ LIBRARY ============ -->
+<main class="wrap" data-view="library" hidden>
+  <a class="back" href="#">← 데이터룸으로</a>
+  <header class="room-head">
+    <div class="eyebrow">자료실</div>
+    <h1>문서, 자료, 출처</h1>
+    <p class="lead">개발에 쓰는 1차 자료와 팀원이 올린 자료를 모읍니다. 링크나 파일을 올리면 팀원 모두에게 보입니다.</p>
+  </header>
+
+  <section class="section">
+    <div class="section-head"><h2>팀 자료</h2><p>링크만, 파일만, 또는 둘 다 올릴 수 있습니다. 영역을 고르면 어느 룸 자료인지 표시됩니다.</p></div>
+    <form class="add" id="add-form" novalidate>
+      <label class="full" for="f-title">제목<input id="f-title" maxlength="140" placeholder="예: LayerZero 사고 보고서 요약 메모" required></label>
+      <label for="f-url">링크 (https://로 시작)<input id="f-url" inputmode="url" placeholder="https://"></label>
+      <label for="f-area">영역<select id="f-area"><option value="공통">공통</option><option value="A">A 검증자 등급</option><option value="B">B 손실 상한 Snap</option><option value="C">C 봇 자가 점검</option><option value="D">D 시연 사이트</option></select></label>
+      <label class="full" for="f-note">메모<textarea id="f-note" maxlength="1000" placeholder="무엇인지, 어디에 쓰는지 한두 줄"></textarea></label>
+      <label class="full" for="f-file" id="file-label">파일 (선택, 20MB까지)<input id="f-file" type="file"></label>
+      <div class="full actions"><button class="btn" id="f-submit" type="submit">올리기</button><span class="status" id="f-status" role="status"></span></div>
+    </form>
+    <div class="items" id="items"><p class="empty" id="items-empty">아직 올라온 자료가 없습니다. 위에서 첫 자료를 올려 주세요.</p></div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><h2>1차 자료</h2><p>원고와 스펙이 근거로 삼은 자료입니다.</p></div>
+    <div class="libgroups">
+      <div class="libgroup">
+        <h3>원고와 설계</h3>
+        <ul>
+          <li><a href="https://app.notion.com/p/1-Under-the-Hood-4246a5639b7e80ec82bbc95bd233de3a" target="_blank" rel="noopener">3조 리서치 아티클 「Under the Hood」</a><span>BAY 노션 Team 3. 4장이 세 도구의 설계</span></li>
+          <li><a href="#dvn">영역 A 스펙</a><span>원고 4.1.3, 4.1.4</span></li>
+          <li><a href="#snap">영역 B 스펙</a><span>원고 4.2.1</span></li>
+          <li><a href="#bot">영역 C 스펙</a><span>원고 4.2.2</span></li>
+        </ul>
+      </div>
+      <div class="libgroup">
+        <h3>LayerZero (영역 A)</h3>
+        <ul>
+          <li><a href="https://layerzero.network/publications/kelpdao-incident-report.pdf" target="_blank" rel="noopener">LayerZero Labs, KelpDAO 사고 보고서 (PDF)</a><span>2026년 5월 18일</span></li>
+          <li><a href="https://docs.layerzero.network/v2/concepts/modular-security/production-dvn-configuration" target="_blank" rel="noopener">LayerZero Docs: Production DVN Configuration</a><span>앱의 검증자 설정 권장</span></li>
+          <li><a href="https://docs.layerzero.network/v2/workers/off-chain/gasolina-implementation" target="_blank" rel="noopener">LayerZero Docs: Gasolina Implementation Guide</a><span>운영 점검표(Production hardening checklist)</span></li>
+          <li><a href="https://github.com/LayerZero-Labs/LayerZero-v2" target="_blank" rel="noopener">LayerZero-v2 컨트랙트 소스</a><span>이벤트와 PacketV1Codec</span></li>
+        </ul>
+      </div>
+      <div class="libgroup">
+        <h3>MetaMask와 Uniswap (영역 B)</h3>
+        <ul>
+          <li><a href="https://docs.metamask.io/snaps/features/transaction-insights" target="_blank" rel="noopener">MetaMask Snaps: Transaction insights</a><span>onTransaction, severity critical</span></li>
+          <li><a href="https://docs.metamask.io/snaps/how-to/get-allowlisted/" target="_blank" rel="noopener">MetaMask Snaps: 심사가 필요 없는 권한</a><span>Open permissions 목록</span></li>
+          <li><a href="https://github.com/Uniswap/v2-periphery/blob/master/contracts/interfaces/IUniswapV2Router02.sol" target="_blank" rel="noopener">Uniswap V2 Router02 인터페이스</a><span>스왑 함수와 getAmountsOut</span></li>
+        </ul>
+      </div>
+      <div class="libgroup">
+        <h3>MEV 봇 (영역 C)</h3>
+        <ul>
+          <li><a href="https://doi.org/10.1145/3777912.3809150" target="_blank" rel="noopener">Li 외(2026), When Hunters Are Hunted, IMC 2026</a><span>봇 공격 유형과 모의 실험</span></li>
+          <li><span>논문 데이터셋과 CertiK의 jaredfromsubway.eth 분석: 링크 확인 필요. 찾으면 위 팀 자료에 올려 주세요.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  // ---------- routing ----------
+  const VIEWS = ["home", "dvn", "snap", "bot", "site", "library"];
+  function show() {
+    const h = (location.hash || "").slice(1);
+    const name = VIEWS.includes(h) ? h : (h === "areas" ? "home" : "home");
+    document.querySelectorAll("[data-view]").forEach(el => { el.hidden = el.dataset.view !== name; });
+    if (h === "areas") document.getElementById("areas")?.scrollIntoView();
+    else window.scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", show);
+  show();
+
+  // ---------- helpers ----------
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const notes = (area, text) => $$(`[data-note="${area}"]`).forEach(n => { n.textContent = text; });
+  const safeUrl = u => (typeof u === "string" && /^https:\/\//i.test(u.trim())) ? u.trim() : null;
+
+  // ---------- owners (shared names) ----------
+  const ownerInputs = $$("input.owner");
+  let db = null, user = null, assets = null, writeBlocked = false;
+  const pending = {}; const writing = {};
+
+  function setReadOnly(msg) {
+    writeBlocked = true;
+    ownerInputs.forEach(i => { i.readOnly = true; });
+    ["A","B","C","D"].forEach(a => notes(a, msg));
+  }
+
+  async function saveOwner(area, name) {
+    if (!db || writeBlocked) return;
+    if (writing[area]) { pending[area] = name; return; }
+    writing[area] = true;
+    notes(area, "저장 중");
+    try {
+      await db.doc("owners/" + area).set({ name: name.slice(0, 60), updatedAt: Date.now() });
+      notes(area, "저장됨");
+    } catch (e) {
+      if (e && e.code === "invalid_argument") setReadOnly("보기 권한이라 적을 수 없습니다");
+      else notes(area, "저장하지 못했습니다. 잠시 뒤 다시 적어 주세요.");
+    } finally {
+      writing[area] = false;
+      if (pending[area] !== undefined) { const n = pending[area]; delete pending[area]; saveOwner(area, n); }
+    }
+  }
+
+  const timers = {};
+  ownerInputs.forEach(inp => {
+    inp.addEventListener("input", () => {
+      const area = inp.dataset.area;
+      ownerInputs.filter(o => o !== inp && o.dataset.area === area).forEach(o => { o.value = inp.value; });
+      clearTimeout(timers[area]);
+      timers[area] = setTimeout(() => saveOwner(area, inp.value.trim()), 700);
+    });
+  });
+
+  // ---------- library ----------
+  const form = $("#add-form"), statusEl = $("#f-status"), itemsEl = $("#items"), emptyEl = $("#items-empty");
+  let docs = [];
+  let canWrite = true;
+
+  async function renderItems() {
+    $$(".item", itemsEl).forEach(n => n.remove());
+    emptyEl.hidden = docs.length > 0;
+    let names = {};
+    const ids = [...new Set(docs.map(d => d.addedBy).filter(Boolean))];
+    if (user && ids.length) { try { names = await user.profiles(ids); } catch { names = {}; } }
+    for (const d of docs) {
+      const row = document.createElement("div"); row.className = "item";
+      const a = document.createElement("span"); a.className = "a"; a.textContent = d.area || "공통";
+      const body = document.createElement("div"); body.className = "body";
+      const url = safeUrl(d.url);
+      const t = document.createElement(url ? "a" : "span"); t.className = "title"; t.textContent = d.title || "(제목 없음)";
+      if (url) { t.href = url; t.target = "_blank"; t.rel = "noopener"; }
+      body.appendChild(t);
+      if (url) { const s = document.createElement("span"); s.className = "sub"; s.textContent = url; body.appendChild(s); }
+      if (d.assetId && /^[0-9a-f]{32}$/.test(d.assetId)) {
+        const f = document.createElement("a"); f.className = "sub"; f.href = "/_blob/" + d.assetId; f.target = "_blank"; f.rel = "noopener";
+        f.textContent = "파일: " + (d.fileName || "첨부 파일"); body.appendChild(f);
+      }
+      if (d.note) { const m = document.createElement("span"); m.className = "memo"; m.textContent = d.note; body.appendChild(m); }
+      const who = document.createElement("span"); who.className = "sub";
+      const nm = (names[d.addedBy] && names[d.addedBy].name) || "팀원";
+      const dt = d.addedAt ? new Date(d.addedAt) : null;
+      who.textContent = nm + (dt ? " · " + (dt.getMonth() + 1) + "월 " + dt.getDate() + "일 " + String(dt.getHours()).padStart(2, "0") + ":" + String(dt.getMinutes()).padStart(2, "0") : "");
+      body.appendChild(who);
+      const act = document.createElement("div");
+      if (canWrite && db) {
+        const b = document.createElement("button"); b.type = "button"; b.className = "btn-ghost"; b.textContent = "삭제";
+        b.addEventListener("click", async () => {
+          if (!b.classList.contains("warn")) { b.classList.add("warn"); b.textContent = "정말 삭제"; setTimeout(() => { b.classList.remove("warn"); b.textContent = "삭제"; }, 4000); return; }
+          b.disabled = true;
+          try { await db.doc("library/" + d.id).delete(); } catch { b.disabled = false; b.textContent = "삭제 실패"; }
+        });
+        act.appendChild(b);
+      }
+      row.append(a, body, act);
+      itemsEl.appendChild(row);
+    }
+  }
+
+  form.addEventListener("submit", async ev => {
+    ev.preventDefault();
+    if (!db) { statusEl.textContent = "로그인한 팀원만 올릴 수 있습니다."; return; }
+    const title = $("#f-title").value.trim();
+    const rawUrl = $("#f-url").value.trim();
+    const note = $("#f-note").value.trim();
+    const area = $("#f-area").value;
+    const file = $("#f-file").files[0];
+    if (!title) { statusEl.textContent = "제목을 적어 주세요."; $("#f-title").focus(); return; }
+    if (rawUrl && !safeUrl(rawUrl)) { statusEl.textContent = "링크는 https://로 시작해야 합니다."; $("#f-url").focus(); return; }
+    if (!rawUrl && !file && !note) { statusEl.textContent = "링크, 파일, 메모 중 하나는 넣어 주세요."; return; }
+    const btn = $("#f-submit"); btn.disabled = true;
+    try {
+      const entry = { title: title.slice(0, 140), url: rawUrl || "", note: note.slice(0, 1000), area, addedAt: Date.now() };
+      if (user) { try { const id = await user.id(); if (id) entry.addedBy = id; } catch {} }
+      if (file) {
+        if (!assets) { statusEl.textContent = "이 화면에서는 파일을 올릴 수 없습니다. 링크로 올려 주세요."; btn.disabled = false; return; }
+        statusEl.textContent = "파일 올리는 중";
+        const up = await assets.upload(file);
+        entry.assetId = up.id; entry.fileName = file.name.slice(0, 120); entry.fileType = up.contentType || file.type || ""; entry.size = up.sizeBytes || file.size;
+      }
+      statusEl.textContent = "저장 중";
+      await db.collection("library").add(entry);
+      form.reset();
+      statusEl.textContent = "올렸습니다.";
+    } catch (e) {
+      const c = e && e.code;
+      statusEl.textContent = c === "invalid_argument" ? "보기 권한이라 올릴 수 없습니다."
+        : c === "quota_exceeded" ? "저장 공간이 가득 찼습니다. 오래된 자료를 지운 뒤 다시 올려 주세요."
+        : c === "unsupported_type" ? "이 형식의 파일은 올릴 수 없습니다. 링크로 올려 주세요."
+        : "올리지 못했습니다. 잠시 뒤 다시 시도해 주세요.";
+    } finally { btn.disabled = false; }
+  });
+
+  // ---------- capabilities ----------
+  (async () => {
+    const c = window.claude;
+    if (!c || !c.use) { setReadOnly("이 화면에서는 저장되지 않습니다"); statusEl.textContent = "이 화면에서는 올릴 수 없습니다."; return; }
+    [db, user, assets] = await Promise.all([c.use("db"), c.use("user"), c.use("assets")]);
+    if (!assets) { $("#f-file").disabled = true; $("#file-label").firstChild.textContent = "파일 (이 화면에서는 올릴 수 없음, 링크로 올려 주세요)"; }
+    if (!db) { setReadOnly("로그인하면 적을 수 있습니다"); statusEl.textContent = "로그인한 팀원만 올릴 수 있습니다."; $("#f-submit").disabled = true; return; }
+    if (user) {
+      try { const w = await user.can("data.write"); if (w === false) { canWrite = false; setReadOnly("보기 권한이라 적을 수 없습니다"); $("#f-submit").disabled = true; statusEl.textContent = "보기 권한이라 올릴 수 없습니다."; } } catch {}
+    }
+
+    const loadTimer = setTimeout(() => { emptyEl.textContent = "자료를 아직 불러오지 못했습니다. 연결을 확인해 주세요."; }, 10000);
+    db.collection("owners").onSnapshot(snap => {
+      for (const d of snap.docs) {
+        const v = (d.data() && typeof d.data().name === "string") ? d.data().name : "";
+        ownerInputs.filter(i => i.dataset.area === d.id && document.activeElement !== i).forEach(i => { i.value = v; });
+      }
+    }, () => {});
+    db.collection("library").orderBy("addedAt", "desc").limit(300).onSnapshot(snap => {
+      if (!snap.metadata.fromCache) clearTimeout(loadTimer);
+      docs = snap.docs.map(d => ({ id: d.id, ...(d.data() || {}) }));
+      emptyEl.textContent = "아직 올라온 자료가 없습니다. 위에서 첫 자료를 올려 주세요.";
+      renderItems();
+    }, () => { clearTimeout(loadTimer); emptyEl.textContent = "자료를 불러오지 못했습니다."; });
+  })();
+})();
+</script>

@@ -1,0 +1,24 @@
+{
+ "source": "etherscan v2 getLogs, chainid 1, BAYC Approval",
+ "recordedAt": "2026-12-01T23:14:28.203Z",
+ "rows": [
+  {
+   "address": "0xbc4ca0eda7647a8ab7c2061c2e118a18a936f13d",
+   "topics": [
+    "0x8c5be1e5ebec7d5bd14f71427d1e84f3dd0314c0f7b2291e5b200ac8c7c3b925",
+    "0x000000000000000000000000aba7161a7fb69c88e16ed9f455ce62b791ee4d03",
+    "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "0x000000000000000000000000000000000000000000000000000000000000001d"
+   ],
+   "data": "0x",
+   "blockNumber": "0xbbabf9",
+   "blockHash": "0x7c7a81b0a4d54c8dcf0d4762692bf7eac95f8260bfc5bd0b52cd43dd81c3a0b1",
+   "timeStamp": "0x60834d8d",
+   "gasPrice": "0x1031f5618e",
+   "gasUsed": "0x1717b",
+   "logIndex": "0xba",
+   "transactionHash": "0x3f9cfb4355bd5a3e0571cc1ad08563367e59c7e515510ec35a1f7495636fced3",
+   "transactionIndex": "0x52"
+  }
+ ]
+}

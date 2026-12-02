@@ -1,0 +1,22 @@
+{
+ "source": "eth_getLogs topics [Approval, Router02] block 18141874",
+ "recordedAt": "2026-12-01T23:14:28.203Z",
+ "rows": [
+  {
+   "address": "0xd312ff83ccb352ae000ecca6ef1976febac59f9e",
+   "topics": [
+    "0x8c5be1e5ebec7d5bd14f71427d1e84f3dd0314c0f7b2291e5b200ac8c7c3b925",
+    "0x0000000000000000000000007a250d5630b4cf539739df2c5dacb4c659f2488d",
+    "0x000000000000000000000000d312ff83ccb352ae000ecca6ef1976febac59f9e"
+   ],
+   "data": "0x00000000000000000000000000000000000000000002cca8918fea476b52fec0",
+   "blockHash": "0x99a5835f1898a5eac6733fb0c043d71f15d5fc89729aa4bc9f9c8b8830f59c39",
+   "blockNumber": "0x114d2b2",
+   "blockTimestamp": "0x650459ff",
+   "transactionHash": "0x192267b60ed74647efcbd87dda80cc20344a4c350c91ee361b970f9e787c41e5",
+   "transactionIndex": "0xa",
+   "logIndex": "0x44",
+   "removed": false
+  }
+ ]
+}

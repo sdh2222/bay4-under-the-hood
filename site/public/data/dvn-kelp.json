@@ -1,0 +1,1419 @@
+{
+  "asOf": "2026-12-01",
+  "generatedAt": "2026-12-01T23:34:16Z",
+  "latest": {
+    "ethereum": {
+      "block": 26538555,
+      "time": "2026-12-01T23:29:35Z"
+    },
+    "unichain": {
+      "block": 65419418,
+      "time": "2026-12-01T23:29:37Z",
+      "outboundNonce": 320
+    }
+  },
+  "pathway": {
+    "srcEid": 30320,
+    "dstEid": 30101,
+    "srcChain": "unichain",
+    "dstChain": "ethereum",
+    "srcOApp": "0xc3eacf0612346366db554c991d7858716db09f58",
+    "dstOApp": "0x85d456b2dff1fd8245387c0bfb64dfb700e98ef3",
+    "srcEndpoint": "0x6f475642a6e85809b1c36fa62763669b1b48dd5b",
+    "dstEndpoint": "0x1a44076050125825900e736c501f859c50fe728c",
+    "receiveLib": "0xc02ab410f0734efa3f14628780e6e695156024c2",
+    "receiveLibrary": [
+      {
+        "block": 24908274,
+        "lib": "0xc02ab410f0734efa3f14628780e6e695156024c2",
+        "isDefault": true
+      },
+      {
+        "block": 26538555,
+        "lib": "0xc02ab410f0734efa3f14628780e6e695156024c2",
+        "isDefault": false
+      }
+    ]
+  },
+  "configHistory": [
+    {
+      "label": "기본값",
+      "block": 22179963,
+      "time": "2025-04-02T08:14:35Z",
+      "confirmations": 20,
+      "requiredDVNCount": 1,
+      "optionalDVNCount": 0,
+      "optionalThreshold": 0,
+      "requiredDVNs": [
+        "0x747c741496a507e4b404b50463e691a8d692f6ac"
+      ],
+      "optionalDVNs": []
+    },
+    {
+      "label": "1/1 설정",
+      "block": 22179964,
+      "time": "2025-04-02T08:14:47Z",
+      "confirmations": 42,
+      "requiredDVNCount": 1,
+      "optionalDVNCount": 0,
+      "optionalThreshold": 0,
+      "requiredDVNs": [
+        "0x589dedbd617e0cbcb916a9223f4d1300c294236b"
+      ],
+      "optionalDVNs": []
+    },
+    {
+      "label": "사고 당시",
+      "block": 24908274,
+      "time": "2026-04-18T17:33:23Z",
+      "confirmations": 42,
+      "requiredDVNCount": 1,
+      "optionalDVNCount": 0,
+      "optionalThreshold": 0,
+      "requiredDVNs": [
+        "0x589dedbd617e0cbcb916a9223f4d1300c294236b"
+      ],
+      "optionalDVNs": []
+    },
+    {
+      "label": "사고 후 변경",
+      "block": 24941884,
+      "time": "2026-04-23T09:55:23Z",
+      "confirmations": 64,
+      "requiredDVNCount": 4,
+      "optionalDVNCount": 0,
+      "optionalThreshold": 0,
+      "requiredDVNs": [
+        "0x380275805876ff19055ea900cdb2b46a94ecf20d",
+        "0x589dedbd617e0cbcb916a9223f4d1300c294236b",
+        "0xa4fe5a5b9a846458a70cd0748228aed3bf65c2cd",
+        "0xa59ba433ac34d2927232918ef5b2eaafcf130ba5"
+      ],
+      "optionalDVNs": []
+    },
+    {
+      "label": "현재",
+      "block": 26538555,
+      "time": "2026-12-01T23:29:35Z",
+      "confirmations": 64,
+      "requiredDVNCount": 4,
+      "optionalDVNCount": 0,
+      "optionalThreshold": 0,
+      "requiredDVNs": [
+        "0x380275805876ff19055ea900cdb2b46a94ecf20d",
+        "0x589dedbd617e0cbcb916a9223f4d1300c294236b",
+        "0xa4fe5a5b9a846458a70cd0748228aed3bf65c2cd",
+        "0xa59ba433ac34d2927232918ef5b2eaafcf130ba5"
+      ],
+      "optionalDVNs": []
+    }
+  ],
+  "messages": [
+    {
+      "nonce": 290,
+      "guid": "0x1d5d8222f63ae6cea9a3e50caec1ec7ca1037b957120ca01a9de29e7e62ae8f2",
+      "src": {
+        "chain": "unichain",
+        "block": 37796940,
+        "time": "2026-01-16T06:34:59Z",
+        "tx": "0xbe4c03969a902937303b6159abf8b653f5e8933bbbe97403b947610f52405fca",
+        "logIndex": 14,
+        "payloadHash": "0x2ba846eab2135df4d1fe6414e65e1e53ae98f13d0b2c700fbe5516aa3eefda0e",
+        "sendLibrary": "0xc39161c743d0307eb9bcc9fef03eeb9dc4802de7"
+      },
+      "config": {
+        "ethBlock": 24245527,
+        "ethTime": "2026-01-16T06:34:59Z",
+        "confirmations": 42,
+        "requiredDVNCount": 1,
+        "optionalDVNCount": 0,
+        "optionalThreshold": 0,
+        "requiredDVNs": [
+          "0x589dedbd617e0cbcb916a9223f4d1300c294236b"
+        ],
+        "optionalDVNs": []
+      },
+      "searchWindows": [
+        {
+          "label": "nonce 290 send +2h",
+          "fromBlock": 24245527,
+          "toBlock": 24246125
+        },
+        {
+          "label": "incident",
+          "fromBlock": 24907812,
+          "toBlock": 24908556
+        }
+      ],
+      "verifications": [
+        {
+          "dvn": "0x589dedbd617e0cbcb916a9223f4d1300c294236b",
+          "name": "LayerZero Labs",
+          "block": 24245531,
+          "time": "2026-01-16T06:35:47Z",
+          "tx": "0x4bc5ab6da203a4f747866a7571e7e46ad3efead577d6c745673f71240e923f5b",
+          "logIndex": 175,
+          "payloadHash": "0x2ba846eab2135df4d1fe6414e65e1e53ae98f13d0b2c700fbe5516aa3eefda0e",
+          "confirmations": 42,
+          "classification": "normal",
+          "latencySec": 48,
+          "sourceCheck": {
+            "unichainBlock": 37796988,
+            "unichainTime": "2026-01-16T06:35:47Z",
+            "outboundNonce": 290
+          },
+          "foundIn": [
+            "nonce 290 send +2h"
+          ]
+        }
+      ],
+      "classification": "normal"
+    },
+    {
+      "nonce": 291,
+      "guid": "0xf887b47ff1281f0c2e146b077656c527f859087e7cd4d2062fb56ab20ca2aae5",
+      "src": {
+        "chain": "unichain",
+        "block": 37882852,
+        "time": "2026-01-17T06:26:51Z",
+        "tx": "0x7696e65aead62cdb2d4e7bf474b42575f002d9fb61a1a7e208d0d2c5ca04c1a5",
+        "logIndex": 17,
+        "payloadHash": "0xdfc4aa249e3e4e963e964d63e1ca377c740a73b59fac7ff2493281af84ae62b9",
+        "sendLibrary": "0xc39161c743d0307eb9bcc9fef03eeb9dc4802de7"
+      },
+      "config": {
+        "ethBlock": 24252662,
+        "ethTime": "2026-01-17T06:26:59Z",
+        "confirmations": 42,
+        "requiredDVNCount": 1,
+        "optionalDVNCount": 0,
+        "optionalThreshold": 0,
+        "requiredDVNs": [
+          "0x589dedbd617e0cbcb916a9223f4d1300c294236b"
+        ],
+        "optionalDVNs": []
+      },
+      "searchWindows": [
+        {
+          "label": "nonce 291 send +2h",
+          "fromBlock": 24252662,
+          "toBlock": 24253260
+        },
+        {
+          "label": "incident",
+          "fromBlock": 24907812,
+          "toBlock": 24908556
+        }
+      ],
+      "verifications": [
+        {
+          "dvn": "0x589dedbd617e0cbcb916a9223f4d1300c294236b",
+          "name": "LayerZero Labs",
+          "block": 24252666,
+          "time": "2026-01-17T06:27:47Z",
+          "tx": "0x2fa9457c9415ea656f5e4f9c40c9fe2e0fba2c6f3cdf450382b61cae3a3c14df",
+          "logIndex": 238,
+          "payloadHash": "0xdfc4aa249e3e4e963e964d63e1ca377c740a73b59fac7ff2493281af84ae62b9",
+          "confirmations": 42,
+          "classification": "normal",
+          "latencySec": 56,
+          "sourceCheck": {
+            "unichainBlock": 37882908,
+            "unichainTime": "2026-01-17T06:27:47Z",
+            "outboundNonce": 291
+          },
+          "foundIn": [
+            "nonce 291 send +2h"
+          ]
+        }
+      ],
+      "classification": "normal"
+    },
+    {
+      "nonce": 292,
+      "guid": "0x678eda46ddedd6ee26fde8c2b20a25f5a661e0a12abf05d429fac3c6828a0639",
+      "src": {
+        "chain": "unichain",
+        "block": 38044270,
+        "time": "2026-01-19T03:17:09Z",
+        "tx": "0x7db129568f4037de9a523bbbc57426498db359e5f7dba60d4de4172ba22c2786",
+        "logIndex": 8,
+        "payloadHash": "0x405fe7ac43d093e7dd85d3df3cdf220f2de4ad016002593723a284ebbe889619",
+        "sendLibrary": "0xc39161c743d0307eb9bcc9fef03eeb9dc4802de7"
+      },
+      "config": {
+        "ethBlock": 24266073,
+        "ethTime": "2026-01-19T03:17:11Z",
+        "confirmations": 42,
+        "requiredDVNCount": 1,
+        "optionalDVNCount": 0,
+        "optionalThreshold": 0,
+        "requiredDVNs": [
+          "0x589dedbd617e0cbcb916a9223f4d1300c294236b"
+        ],
+        "optionalDVNs": []
+      },
+      "searchWindows": [
+        {
+          "label": "nonce 292 send +2h",
+          "fromBlock": 24266073,
+          "toBlock": 24266670
+        },
+        {
+          "label": "incident",
+          "fromBlock": 24907812,
+          "toBlock": 24908556
+        }
+      ],
+      "verifications": [
+        {
+          "dvn": "0x589dedbd617e0cbcb916a9223f4d1300c294236b",
+          "name": "LayerZero Labs",
+          "block": 24266077,
+          "time": "2026-01-19T03:17:59Z",
+          "tx": "0x3d0127ac8a9cac4508264cc84651e791f5d83c14df3b6418c7f33df934be159f",
+          "logIndex": 317,
+          "payloadHash": "0x405fe7ac43d093e7dd85d3df3cdf220f2de4ad016002593723a284ebbe889619",
+          "confirmations": 42,
+          "classification": "normal",
+          "latencySec": 50,
+          "sourceCheck": {
+            "unichainBlock": 38044320,
+            "unichainTime": "2026-01-19T03:17:59Z",
+            "outboundNonce": 292
+          },
+          "foundIn": [
+            "nonce 292 send +2h"
+          ]
+        }
+      ],
+      "classification": "normal"
+    },
+    {
+      "nonce": 293,
+      "guid": "0x7d16006a407c934fa7163e0a36d00996db2fff79bbf1ede6f32eb900258273be",
+      "src": {
+        "chain": "unichain",
+        "block": 38058668,
+        "time": "2026-01-19T07:17:07Z",
+        "tx": "0x56bfc2a2ccfdecb93097b01531661724d804299f960f112c36c2b7afd248a5b8",
+        "logIndex": 7,
+        "payloadHash": "0x0164df3f899d4fc2da0a682ac2c57ff1ee8460910fa099a10503b67e5cca4f88",
+        "sendLibrary": "0xc39161c743d0307eb9bcc9fef03eeb9dc4802de7"
+      },
+      "config": {
+        "ethBlock": 24267268,
+        "ethTime": "2026-01-19T07:17:11Z",
+        "confirmations": 42,
+        "requiredDVNCount": 1,
+        "optionalDVNCount": 0,
+        "optionalThreshold": 0,
+        "requiredDVNs": [
+          "0x589dedbd617e0cbcb916a9223f4d1300c294236b"
+        ],
+        "optionalDVNs": []
+      },
+      "searchWindows": [
+        {
+          "label": "nonce 293 send +2h",
+          "fromBlock": 24267268,
+          "toBlock": 24267864
+        },
+        {
+          "label": "incident",
+          "fromBlock": 24907812,
+          "toBlock": 24908556
+        }
+      ],
+      "verifications": [
+        {
+          "dvn": "0x589dedbd617e0cbcb916a9223f4d1300c294236b",
+          "name": "LayerZero Labs",
+          "block": 24267273,
+          "time": "2026-01-19T07:18:11Z",
+          "tx": "0x71e5ef6014ca436529c310256f7b791451366b15140a70cf8beb752293c80802",
+          "logIndex": 402,
+          "payloadHash": "0x0164df3f899d4fc2da0a682ac2c57ff1ee8460910fa099a10503b67e5cca4f88",
+          "confirmations": 42,
+          "classification": "normal",
+          "latencySec": 64,
+          "sourceCheck": {
+            "unichainBlock": 38058732,
+            "unichainTime": "2026-01-19T07:18:11Z",
+            "outboundNonce": 293
+          },
+          "foundIn": [
+            "nonce 293 send +2h"
+          ]
+        }
+      ],
+      "classification": "normal"
+    },
+    {
+      "nonce": 294,
+      "guid": "0x19093d44d5aa8d0f08462dcbf95d588a39b4601c7f6e2a502ef927b39c634def",
+      "src": {
+        "chain": "unichain",
+        "block": 38062150,
+        "time": "2026-01-19T08:15:09Z",
+        "tx": "0x0e1f659b6490ccdbc2cd527e83408b0925ccc0f4b245f24258e509db3e7ff6c2",
+        "logIndex": 4,
+        "payloadHash": "0x8768c4fa693cf50e35270d84438c8ce75c128a2cb4be3dc2c81b34adf2f8a861",
+        "sendLibrary": "0xc39161c743d0307eb9bcc9fef03eeb9dc4802de7"
+      },
+      "config": {
+        "ethBlock": 24267557,
+        "ethTime": "2026-01-19T08:15:11Z",
+        "confirmations": 42,
+        "requiredDVNCount": 1,
+        "optionalDVNCount": 0,
+        "optionalThreshold": 0,
+        "requiredDVNs": [
+          "0x589dedbd617e0cbcb916a9223f4d1300c294236b"
+        ],
+        "optionalDVNs": []
+      },
+      "searchWindows": [
+        {
+          "label": "nonce 294 send +2h",
+          "fromBlock": 24267557,
+          "toBlock": 24268153
+        },
+        {
+          "label": "incident",
+          "fromBlock": 24907812,
+          "toBlock": 24908556
+        }
+      ],
+      "verifications": [
+        {
+          "dvn": "0x589dedbd617e0cbcb916a9223f4d1300c294236b",
+          "name": "LayerZero Labs",
+          "block": 24267561,
+          "time": "2026-01-19T08:15:59Z",
+          "tx": "0x18106b26c0a58c66d857decbc6f2182f75d917642598097f8da50288a169c344",
+          "logIndex": 481,
+          "payloadHash": "0x8768c4fa693cf50e35270d84438c8ce75c128a2cb4be3dc2c81b34adf2f8a861",
+          "confirmations": 42,
+          "classification": "normal",
+          "latencySec": 50,
+          "sourceCheck": {
+            "unichainBlock": 38062200,
+            "unichainTime": "2026-01-19T08:15:59Z",
+            "outboundNonce": 294
+          },
+          "foundIn": [
+            "nonce 293 send +2h",
+            "nonce 294 send +2h"
+          ]
+        }
+      ],
+      "classification": "normal"
+    },
+    {
+      "nonce": 295,
+      "guid": "0xd7e7f268089d410e67d51f293d44abbf5ed8eb75cf24d1dff260db47b0a6513b",
+      "src": {
+        "chain": "unichain",
+        "block": 38124641,
+        "time": "2026-01-20T01:36:40Z",
+        "tx": "0x31dea32c60f981ed70368c226c91dea3bcecb8ac9717a89bce0e85accaf4fa42",
+        "logIndex": 11,
+        "payloadHash": "0xc50a26d2d52f5c8bff5beb0050905629b965e748c9b36a4fb8d9b211fcb0e123",
+        "sendLibrary": "0xc39161c743d0307eb9bcc9fef03eeb9dc4802de7"
+      },
+      "config": {
+        "ethBlock": 24272746,
+        "ethTime": "2026-01-20T01:36:47Z",
+        "confirmations": 42,
+        "requiredDVNCount": 1,
+        "optionalDVNCount": 0,
+        "optionalThreshold": 0,
+        "requiredDVNs": [
+          "0x589dedbd617e0cbcb916a9223f4d1300c294236b"
+        ],
+        "optionalDVNs": []
+      },
+      "searchWindows": [
+        {
+          "label": "nonce 295 send +2h",
+          "fromBlock": 24272746,
+          "toBlock": 24273342
+        },
+        {
+          "label": "incident",
+          "fromBlock": 24907812,
+          "toBlock": 24908556
+        }
+      ],
+      "verifications": [
+        {
+          "dvn": "0x589dedbd617e0cbcb916a9223f4d1300c294236b",
+          "name": "LayerZero Labs",
+          "block": 24272749,
+          "time": "2026-01-20T01:37:23Z",
+          "tx": "0x48ec669ad27d881f9b960f213cb2229721e721ef2c03386ffe2e8b1fcfb7a519",
+          "logIndex": 282,
+          "payloadHash": "0xc50a26d2d52f5c8bff5beb0050905629b965e748c9b36a4fb8d9b211fcb0e123",
+          "confirmations": 42,
+          "classification": "normal",
+          "latencySec": 43,
+          "sourceCheck": {
+            "unichainBlock": 38124684,
+            "unichainTime": "2026-01-20T01:37:23Z",
+            "outboundNonce": 295
+          },
+          "foundIn": [
+            "nonce 295 send +2h"
+          ]
+        }
+      ],
+      "classification": "normal"
+    },
+    {
+      "nonce": 296,
+      "guid": "0x4cb75f4d203bfabb7db05404a60a90bee4a2d9464ff46fc2a23acdfe3e0ca2c2",
+      "src": {
+        "chain": "unichain",
+        "block": 38301870,
+        "time": "2026-01-22T02:50:29Z",
+        "tx": "0x4d870d140373fcfec8a1ad1703d886cf6ceb2f0c7201ee646f7454d63903fc74",
+        "logIndex": 5,
+        "payloadHash": "0xe8810932c5c2c4bbd8c6449a7e52df758340d310adb86064f96ef8be0b37b25d",
+        "sendLibrary": "0xc39161c743d0307eb9bcc9fef03eeb9dc4802de7"
+      },
+      "config": {
+        "ethBlock": 24287454,
+        "ethTime": "2026-01-22T02:50:35Z",
+        "confirmations": 42,
+        "requiredDVNCount": 1,
+        "optionalDVNCount": 0,
+        "optionalThreshold": 0,
+        "requiredDVNs": [
+          "0x589dedbd617e0cbcb916a9223f4d1300c294236b"
+        ],
+        "optionalDVNs": []
+      },
+      "searchWindows": [
+        {
+          "label": "nonce 296 send +2h",
+          "fromBlock": 24287454,
+          "toBlock": 24288048
+        },
+        {
+          "label": "incident",
+          "fromBlock": 24907812,
+          "toBlock": 24908556
+        }
+      ],
+      "verifications": [
+        {
+          "dvn": "0x589dedbd617e0cbcb916a9223f4d1300c294236b",
+          "name": "LayerZero Labs",
+          "block": 24287458,
+          "time": "2026-01-22T02:51:23Z",
+          "tx": "0xdcb98cb4d8841961d6916c88e6ac3af32395b0db66473f681f9e691bc3633c5a",
+          "logIndex": 268,
+          "payloadHash": "0xe8810932c5c2c4bbd8c6449a7e52df758340d310adb86064f96ef8be0b37b25d",
+          "confirmations": 42,
+          "classification": "normal",
+          "latencySec": 54,
+          "sourceCheck": {
+            "unichainBlock": 38301924,
+            "unichainTime": "2026-01-22T02:51:23Z",
+            "outboundNonce": 296
+          },
+          "foundIn": [
+            "nonce 296 send +2h"
+          ]
+        }
+      ],
+      "classification": "normal"
+    },
+    {
+      "nonce": 297,
+      "guid": "0x87d07a05d49e9777c43933092f0a569239bc3d40552e8261d92074b92fcb7fd6",
+      "src": {
+        "chain": "unichain",
+        "block": 38358747,
+        "time": "2026-01-22T18:38:26Z",
+        "tx": "0x668d0b0b7fc48f51ea96431f555104ea5d86290ad0360e6df3de76bb41706aff",
+        "logIndex": 16,
+        "payloadHash": "0x473898cbe69e408d6444d8f4eccc271070c8bf48843d547c2d2f4855bbee10bf",
+        "sendLibrary": "0xc39161c743d0307eb9bcc9fef03eeb9dc4802de7"
+      },
+      "config": {
+        "ethBlock": 24292166,
+        "ethTime": "2026-01-22T18:38:35Z",
+        "confirmations": 42,
+        "requiredDVNCount": 1,
+        "optionalDVNCount": 0,
+        "optionalThreshold": 0,
+        "requiredDVNs": [
+          "0x589dedbd617e0cbcb916a9223f4d1300c294236b"
+        ],
+        "optionalDVNs": []
+      },
+      "searchWindows": [
+        {
+          "label": "nonce 297 send +2h",
+          "fromBlock": 24292166,
+          "toBlock": 24292765
+        },
+        {
+          "label": "incident",
+          "fromBlock": 24907812,
+          "toBlock": 24908556
+        }
+      ],
+      "verifications": [
+        {
+          "dvn": "0x589dedbd617e0cbcb916a9223f4d1300c294236b",
+          "name": "LayerZero Labs",
+          "block": 24292170,
+          "time": "2026-01-22T18:39:23Z",
+          "tx": "0xc394053984aee7eeabccb0c7ae96b2468d168a25eda70f67b549c00dfab2291d",
+          "logIndex": 313,
+          "payloadHash": "0x473898cbe69e408d6444d8f4eccc271070c8bf48843d547c2d2f4855bbee10bf",
+          "confirmations": 42,
+          "classification": "normal",
+          "latencySec": 57,
+          "sourceCheck": {
+            "unichainBlock": 38358804,
+            "unichainTime": "2026-01-22T18:39:23Z",
+            "outboundNonce": 297
+          },
+          "foundIn": [
+            "nonce 297 send +2h"
+          ]
+        }
+      ],
+      "classification": "normal"
+    },
+    {
+      "nonce": 298,
+      "guid": "0x6b6371a5c45abaa01787fc5a3e214a3204a840eb406c0b9b3f64f96b63e6f753",
+      "src": {
+        "chain": "unichain",
+        "block": 38425032,
+        "time": "2026-01-23T13:03:11Z",
+        "tx": "0xc70a3315f945f7678903cec7b32380541271e1d6578c6bf2a3950ef46a7c3872",
+        "logIndex": 6,
+        "payloadHash": "0x447352b09e4ae99d879f3120ebc543c5f037f9064518e122a1f8df1d986e7c1e",
+        "sendLibrary": "0xc39161c743d0307eb9bcc9fef03eeb9dc4802de7"
+      },
+      "config": {
+        "ethBlock": 24297660,
+        "ethTime": "2026-01-23T13:03:11Z",
+        "confirmations": 42,
+        "requiredDVNCount": 1,
+        "optionalDVNCount": 0,
+        "optionalThreshold": 0,
+        "requiredDVNs": [
+          "0x589dedbd617e0cbcb916a9223f4d1300c294236b"
+        ],
+        "optionalDVNs": []
+      },
+      "searchWindows": [
+        {
+          "label": "nonce 298 send +2h",
+          "fromBlock": 24297660,
+          "toBlock": 24298254
+        },
+        {
+          "label": "incident",
+          "fromBlock": 24907812,
+          "toBlock": 24908556
+        }
+      ],
+      "verifications": [
+        {
+          "dvn": "0x589dedbd617e0cbcb916a9223f4d1300c294236b",
+          "name": "LayerZero Labs",
+          "block": 24297663,
+          "time": "2026-01-23T13:03:59Z",
+          "tx": "0xbe61c6f1b37dd375d11802e8e6092c5e2a19ad09cf4b735a2b90d29ada8f3f93",
+          "logIndex": 362,
+          "payloadHash": "0x447352b09e4ae99d879f3120ebc543c5f037f9064518e122a1f8df1d986e7c1e",
+          "confirmations": 42,
+          "classification": "normal",
+          "latencySec": 48,
+          "sourceCheck": {
+            "unichainBlock": 38425080,
+            "unichainTime": "2026-01-23T13:03:59Z",
+            "outboundNonce": 298
+          },
+          "foundIn": [
+            "nonce 298 send +2h"
+          ]
+        }
+      ],
+      "classification": "normal"
+    },
+    {
+      "nonce": 299,
+      "guid": "0xc3960d3e997edc1980d187dbb35e160fae2942be41aa62ee8b6682534a7d2f99",
+      "src": {
+        "chain": "unichain",
+        "block": 38426079,
+        "time": "2026-01-23T13:20:38Z",
+        "tx": "0xa3a969b7634093418796c28335ee79385aa4fea5e652ee5494ed8a15d383b83d",
+        "logIndex": 14,
+        "payloadHash": "0x3e67e7745ba2ca7014051d7568dd5e0bb82e619a10bd8e286c77a8054ac59026",
+        "sendLibrary": "0xc39161c743d0307eb9bcc9fef03eeb9dc4802de7"
+      },
+      "config": {
+        "ethBlock": 24297746,
+        "ethTime": "2026-01-23T13:20:47Z",
+        "confirmations": 42,
+        "requiredDVNCount": 1,
+        "optionalDVNCount": 0,
+        "optionalThreshold": 0,
+        "requiredDVNs": [
+          "0x589dedbd617e0cbcb916a9223f4d1300c294236b"
+        ],
+        "optionalDVNs": []
+      },
+      "searchWindows": [
+        {
+          "label": "nonce 299 send +2h",
+          "fromBlock": 24297746,
+          "toBlock": 24298341
+        },
+        {
+          "label": "incident",
+          "fromBlock": 24907812,
+          "toBlock": 24908556
+        }
+      ],
+      "verifications": [
+        {
+          "dvn": "0x589dedbd617e0cbcb916a9223f4d1300c294236b",
+          "name": "LayerZero Labs",
+          "block": 24297750,
+          "time": "2026-01-23T13:21:35Z",
+          "tx": "0x0b805ab852372b60078c90d8f257ec7dd8b7697ad78a4c4f615502abc4c6af67",
+          "logIndex": 453,
+          "payloadHash": "0x3e67e7745ba2ca7014051d7568dd5e0bb82e619a10bd8e286c77a8054ac59026",
+          "confirmations": 42,
+          "classification": "normal",
+          "latencySec": 57,
+          "sourceCheck": {
+            "unichainBlock": 38426136,
+            "unichainTime": "2026-01-23T13:21:35Z",
+            "outboundNonce": 299
+          },
+          "foundIn": [
+            "nonce 298 send +2h",
+            "nonce 299 send +2h"
+          ]
+        }
+      ],
+      "classification": "normal"
+    },
+    {
+      "nonce": 300,
+      "guid": "0x1f048ecb9d3ed56e64e0e07b75e8755ee6b034fcaf82d97b465967df6a168ec5",
+      "src": {
+        "chain": "unichain",
+        "block": 39513284,
+        "time": "2026-02-05T03:20:43Z",
+        "tx": "0x857d7033ece08b149f7982386d52e024c567e4283242b6e34252e9226e24dd3e",
+        "logIndex": 4,
+        "payloadHash": "0x249321104d249e629c1a01a53781e4b982f300546c66bc06e5f04ee9bdb04629",
+        "sendLibrary": "0xc39161c743d0307eb9bcc9fef03eeb9dc4802de7"
+      },
+      "config": {
+        "ethBlock": 24387913,
+        "ethTime": "2026-02-05T03:20:47Z",
+        "confirmations": 42,
+        "requiredDVNCount": 1,
+        "optionalDVNCount": 0,
+        "optionalThreshold": 0,
+        "requiredDVNs": [
+          "0x589dedbd617e0cbcb916a9223f4d1300c294236b"
+        ],
+        "optionalDVNs": []
+      },
+      "searchWindows": [
+        {
+          "label": "nonce 300 send +2h",
+          "fromBlock": 24387913,
+          "toBlock": 24388507
+        },
+        {
+          "label": "incident",
+          "fromBlock": 24907812,
+          "toBlock": 24908556
+        }
+      ],
+      "verifications": [
+        {
+          "dvn": "0x589dedbd617e0cbcb916a9223f4d1300c294236b",
+          "name": "LayerZero Labs",
+          "block": 24387919,
+          "time": "2026-02-05T03:21:59Z",
+          "tx": "0x224716448103d7cab2d1827c8775d1c7f898d1c48393446357738e1e9975fb37",
+          "logIndex": 346,
+          "payloadHash": "0x249321104d249e629c1a01a53781e4b982f300546c66bc06e5f04ee9bdb04629",
+          "confirmations": 42,
+          "classification": "normal",
+          "latencySec": 76,
+          "sourceCheck": {
+            "unichainBlock": 39513360,
+            "unichainTime": "2026-02-05T03:21:59Z",
+            "outboundNonce": 300
+          },
+          "foundIn": [
+            "nonce 300 send +2h"
+          ]
+        }
+      ],
+      "classification": "normal"
+    },
+    {
+      "nonce": 301,
+      "guid": "0x3594acbdf81dda1fe97f8f9da1af5f795ca9bc2006e3533b75bce9bd8d767e2d",
+      "src": {
+        "chain": "unichain",
+        "block": 40545249,
+        "time": "2026-02-17T02:00:08Z",
+        "tx": "0x5906fc5dd287cedfbce92938342785359c46dc5918f27001da768f52bea2b586",
+        "logIndex": 6,
+        "payloadHash": "0x82b9b808e9cbc5ba8557d54c2c404a9d467226d655e0c37f716ea65b10173834",
+        "sendLibrary": "0xc39161c743d0307eb9bcc9fef03eeb9dc4802de7"
+      },
+      "config": {
+        "ethBlock": 24473426,
+        "ethTime": "2026-02-17T02:00:11Z",
+        "confirmations": 42,
+        "requiredDVNCount": 1,
+        "optionalDVNCount": 0,
+        "optionalThreshold": 0,
+        "requiredDVNs": [
+          "0x589dedbd617e0cbcb916a9223f4d1300c294236b"
+        ],
+        "optionalDVNs": []
+      },
+      "searchWindows": [
+        {
+          "label": "nonce 301 send +2h",
+          "fromBlock": 24473426,
+          "toBlock": 24474022
+        },
+        {
+          "label": "incident",
+          "fromBlock": 24907812,
+          "toBlock": 24908556
+        }
+      ],
+      "verifications": [
+        {
+          "dvn": "0x589dedbd617e0cbcb916a9223f4d1300c294236b",
+          "name": "LayerZero Labs",
+          "block": 24473432,
+          "time": "2026-02-17T02:01:23Z",
+          "tx": "0xb8bc3f2effa600808eb28ae0b65d449d61d0928750fb44e5bf3a50696dcb244b",
+          "logIndex": 881,
+          "payloadHash": "0x82b9b808e9cbc5ba8557d54c2c404a9d467226d655e0c37f716ea65b10173834",
+          "confirmations": 42,
+          "classification": "normal",
+          "latencySec": 75,
+          "sourceCheck": {
+            "unichainBlock": 40545324,
+            "unichainTime": "2026-02-17T02:01:23Z",
+            "outboundNonce": 301
+          },
+          "foundIn": [
+            "nonce 301 send +2h"
+          ]
+        }
+      ],
+      "classification": "normal"
+    },
+    {
+      "nonce": 302,
+      "guid": "0x52c67f08fe15eaaeb4b2e2424cb4a016f5e34803a77eecb0c877e023051722fe",
+      "src": {
+        "chain": "unichain",
+        "block": 41426683,
+        "time": "2026-02-27T06:50:42Z",
+        "tx": "0xd20de13a36d1dec8d6d0faf10d2eee2eb5af0b5f86fc61f0a8c874063dda9f0a",
+        "logIndex": 6,
+        "payloadHash": "0x2fb3e2b6785e7a7a08d2103cecbc4b49acc55514dc7a336b570efb3ebc504842",
+        "sendLibrary": "0xc39161c743d0307eb9bcc9fef03eeb9dc4802de7"
+      },
+      "config": {
+        "ethBlock": 24546584,
+        "ethTime": "2026-02-27T06:50:47Z",
+        "confirmations": 42,
+        "requiredDVNCount": 1,
+        "optionalDVNCount": 0,
+        "optionalThreshold": 0,
+        "requiredDVNs": [
+          "0x589dedbd617e0cbcb916a9223f4d1300c294236b"
+        ],
+        "optionalDVNs": []
+      },
+      "searchWindows": [
+        {
+          "label": "nonce 302 send +2h",
+          "fromBlock": 24546584,
+          "toBlock": 24547181
+        },
+        {
+          "label": "incident",
+          "fromBlock": 24907812,
+          "toBlock": 24908556
+        }
+      ],
+      "verifications": [
+        {
+          "dvn": "0x589dedbd617e0cbcb916a9223f4d1300c294236b",
+          "name": "LayerZero Labs",
+          "block": 24546588,
+          "time": "2026-02-27T06:51:35Z",
+          "tx": "0x7f258a840718aaf15a95d7325f636f20ebf09a0862952a225ae2d4d1771e23ea",
+          "logIndex": 473,
+          "payloadHash": "0x2fb3e2b6785e7a7a08d2103cecbc4b49acc55514dc7a336b570efb3ebc504842",
+          "confirmations": 42,
+          "classification": "normal",
+          "latencySec": 53,
+          "sourceCheck": {
+            "unichainBlock": 41426736,
+            "unichainTime": "2026-02-27T06:51:35Z",
+            "outboundNonce": 302
+          },
+          "foundIn": [
+            "nonce 302 send +2h"
+          ]
+        }
+      ],
+      "classification": "normal"
+    },
+    {
+      "nonce": 303,
+      "guid": "0x3ec60e0ee410ce93ef938beab679c1ae2ae6a1e362cb9828e547a952e336abb5",
+      "src": {
+        "chain": "unichain",
+        "block": 42967023,
+        "time": "2026-03-17T02:43:02Z",
+        "tx": "0xbb8ced9687fbf11114d71a2cb2717aab427a4a56a61178a883e48a28b0235725",
+        "logIndex": 12,
+        "payloadHash": "0x69bd12db1a8b6c61a0b3a09854132fb1491bbe2490e0b268fcbb9669956eaead",
+        "sendLibrary": "0xc39161c743d0307eb9bcc9fef03eeb9dc4802de7"
+      },
+      "config": {
+        "ethBlock": 24674308,
+        "ethTime": "2026-03-17T02:43:11Z",
+        "confirmations": 42,
+        "requiredDVNCount": 1,
+        "optionalDVNCount": 0,
+        "optionalThreshold": 0,
+        "requiredDVNs": [
+          "0x589dedbd617e0cbcb916a9223f4d1300c294236b"
+        ],
+        "optionalDVNs": []
+      },
+      "searchWindows": [
+        {
+          "label": "nonce 303 send +2h",
+          "fromBlock": 24674308,
+          "toBlock": 24674904
+        },
+        {
+          "label": "incident",
+          "fromBlock": 24907812,
+          "toBlock": 24908556
+        }
+      ],
+      "verifications": [
+        {
+          "dvn": "0x589dedbd617e0cbcb916a9223f4d1300c294236b",
+          "name": "LayerZero Labs",
+          "block": 24674312,
+          "time": "2026-03-17T02:43:59Z",
+          "tx": "0xa55c49ec1e8309a504d1ba8948a5a167e4088d3b22bf8f925a90cad5ae031c75",
+          "logIndex": 1166,
+          "payloadHash": "0x69bd12db1a8b6c61a0b3a09854132fb1491bbe2490e0b268fcbb9669956eaead",
+          "confirmations": 42,
+          "classification": "normal",
+          "latencySec": 57,
+          "sourceCheck": {
+            "unichainBlock": 42967080,
+            "unichainTime": "2026-03-17T02:43:59Z",
+            "outboundNonce": 303
+          },
+          "foundIn": [
+            "nonce 303 send +2h"
+          ]
+        }
+      ],
+      "classification": "normal"
+    },
+    {
+      "nonce": 304,
+      "guid": "0x2727cc77f0cf171ce94c4d16df01f9f42c8f0e1e3785a53ab1832dbfdca16ba9",
+      "src": {
+        "chain": "unichain",
+        "block": 42967962,
+        "time": "2026-03-17T02:58:41Z",
+        "tx": "0x93b0160632d8db9f5d998e80ed355535dda99c9555a9f0ace81b008fba6891ff",
+        "logIndex": 11,
+        "payloadHash": "0x60026b74e6793584c618ad85a499587406464836eb45104b66c11a560c6531e1",
+        "sendLibrary": "0xc39161c743d0307eb9bcc9fef03eeb9dc4802de7"
+      },
+      "config": {
+        "ethBlock": 24674386,
+        "ethTime": "2026-03-17T02:58:47Z",
+        "confirmations": 42,
+        "requiredDVNCount": 1,
+        "optionalDVNCount": 0,
+        "optionalThreshold": 0,
+        "requiredDVNs": [
+          "0x589dedbd617e0cbcb916a9223f4d1300c294236b"
+        ],
+        "optionalDVNs": []
+      },
+      "searchWindows": [
+        {
+          "label": "nonce 304 send +2h",
+          "fromBlock": 24674386,
+          "toBlock": 24674982
+        },
+        {
+          "label": "incident",
+          "fromBlock": 24907812,
+          "toBlock": 24908556
+        }
+      ],
+      "verifications": [
+        {
+          "dvn": "0x589dedbd617e0cbcb916a9223f4d1300c294236b",
+          "name": "LayerZero Labs",
+          "block": 24674391,
+          "time": "2026-03-17T02:59:47Z",
+          "tx": "0x461810bb009b3acb306898c447e24af5a002a0498ecf48d9d02516d3e0ea1e4c",
+          "logIndex": 257,
+          "payloadHash": "0x60026b74e6793584c618ad85a499587406464836eb45104b66c11a560c6531e1",
+          "confirmations": 42,
+          "classification": "normal",
+          "latencySec": 66,
+          "sourceCheck": {
+            "unichainBlock": 42968028,
+            "unichainTime": "2026-03-17T02:59:47Z",
+            "outboundNonce": 304
+          },
+          "foundIn": [
+            "nonce 303 send +2h",
+            "nonce 304 send +2h"
+          ]
+        }
+      ],
+      "classification": "normal"
+    },
+    {
+      "nonce": 305,
+      "guid": "0x3152a6882e2eedb7169d8866a5ccdcf2e7f74377cff8873edfc24f2c61d55c68",
+      "src": {
+        "chain": "unichain",
+        "block": 43655006,
+        "time": "2026-03-25T01:49:25Z",
+        "tx": "0x7d280c4eb61763fc7637820a27c23a53ee45bb1c750a7113b32272d60b3608b7",
+        "logIndex": 9,
+        "payloadHash": "0xb2a06e3c0d66ad69359bfebfc092097ded0f2b03cf107b16b35bdc43b57c44af",
+        "sendLibrary": "0xc39161c743d0307eb9bcc9fef03eeb9dc4802de7"
+      },
+      "config": {
+        "ethBlock": 24731386,
+        "ethTime": "2026-03-25T01:49:35Z",
+        "confirmations": 42,
+        "requiredDVNCount": 1,
+        "optionalDVNCount": 0,
+        "optionalThreshold": 0,
+        "requiredDVNs": [
+          "0x589dedbd617e0cbcb916a9223f4d1300c294236b"
+        ],
+        "optionalDVNs": []
+      },
+      "searchWindows": [
+        {
+          "label": "nonce 305 send +2h",
+          "fromBlock": 24731386,
+          "toBlock": 24731983
+        },
+        {
+          "label": "incident",
+          "fromBlock": 24907812,
+          "toBlock": 24908556
+        }
+      ],
+      "verifications": [
+        {
+          "dvn": "0x589dedbd617e0cbcb916a9223f4d1300c294236b",
+          "name": "LayerZero Labs",
+          "block": 24731389,
+          "time": "2026-03-25T01:50:11Z",
+          "tx": "0x87738190dea23996d9c440238516039e17590de08c63e2917a92b84abc94486e",
+          "logIndex": 480,
+          "payloadHash": "0xb2a06e3c0d66ad69359bfebfc092097ded0f2b03cf107b16b35bdc43b57c44af",
+          "confirmations": 42,
+          "classification": "normal",
+          "latencySec": 46,
+          "sourceCheck": {
+            "unichainBlock": 43655052,
+            "unichainTime": "2026-03-25T01:50:11Z",
+            "outboundNonce": 305
+          },
+          "foundIn": [
+            "nonce 305 send +2h"
+          ]
+        }
+      ],
+      "classification": "normal"
+    },
+    {
+      "nonce": 306,
+      "guid": "0x2941e7c1579bc53215cdf3981c3b5058b25c963b36da134c4daab797a935bab0",
+      "src": {
+        "chain": "unichain",
+        "block": 45586643,
+        "time": "2026-04-16T10:23:22Z",
+        "tx": "0xf469656ae65fa8ab7739103718200a15e9c6e57132ac218afd91853de66101a8",
+        "logIndex": 8,
+        "payloadHash": "0x29aa9e2553504a0a03ea4fec904a09fb502121897bb83ce3e8fbcd6050f0af6f",
+        "sendLibrary": "0xc39161c743d0307eb9bcc9fef03eeb9dc4802de7"
+      },
+      "config": {
+        "ethBlock": 24891763,
+        "ethTime": "2026-04-16T10:23:23Z",
+        "confirmations": 42,
+        "requiredDVNCount": 1,
+        "optionalDVNCount": 0,
+        "optionalThreshold": 0,
+        "requiredDVNs": [
+          "0x589dedbd617e0cbcb916a9223f4d1300c294236b"
+        ],
+        "optionalDVNs": []
+      },
+      "searchWindows": [
+        {
+          "label": "nonce 306 send +2h",
+          "fromBlock": 24891763,
+          "toBlock": 24892361
+        },
+        {
+          "label": "incident",
+          "fromBlock": 24907812,
+          "toBlock": 24908556
+        }
+      ],
+      "verifications": [
+        {
+          "dvn": "0x589dedbd617e0cbcb916a9223f4d1300c294236b",
+          "name": "LayerZero Labs",
+          "block": 24891767,
+          "time": "2026-04-16T10:24:11Z",
+          "tx": "0x3b96f6ce919b582b803c4d8ef5455e9d622fbed99aed1f8437a654d5ac915a75",
+          "logIndex": 207,
+          "payloadHash": "0x29aa9e2553504a0a03ea4fec904a09fb502121897bb83ce3e8fbcd6050f0af6f",
+          "confirmations": 42,
+          "classification": "normal",
+          "latencySec": 49,
+          "sourceCheck": {
+            "unichainBlock": 45586692,
+            "unichainTime": "2026-04-16T10:24:11Z",
+            "outboundNonce": 306
+          },
+          "foundIn": [
+            "nonce 306 send +2h"
+          ]
+        }
+      ],
+      "classification": "normal"
+    },
+    {
+      "nonce": 307,
+      "guid": "0x445d7f04d2defaa867484f94015772bc33b270156bb351d08b6863073ed0f15b",
+      "src": {
+        "chain": "unichain",
+        "block": 45603960,
+        "time": "2026-04-16T15:11:59Z",
+        "tx": "0x32877156a2d7d186f3a43c8365b1743fb7eff84bd94b8ef2688702ba1447d778",
+        "logIndex": 7,
+        "payloadHash": "0x6d001eb1318f66e918c82c34e8dfc3949258b477ae6969327dc774d579c83186",
+        "sendLibrary": "0xc39161c743d0307eb9bcc9fef03eeb9dc4802de7"
+      },
+      "config": {
+        "ethBlock": 24893202,
+        "ethTime": "2026-04-16T15:11:59Z",
+        "confirmations": 42,
+        "requiredDVNCount": 1,
+        "optionalDVNCount": 0,
+        "optionalThreshold": 0,
+        "requiredDVNs": [
+          "0x589dedbd617e0cbcb916a9223f4d1300c294236b"
+        ],
+        "optionalDVNs": []
+      },
+      "searchWindows": [
+        {
+          "label": "nonce 307 send +2h",
+          "fromBlock": 24893202,
+          "toBlock": 24893802
+        },
+        {
+          "label": "incident",
+          "fromBlock": 24907812,
+          "toBlock": 24908556
+        }
+      ],
+      "verifications": [
+        {
+          "dvn": "0x589dedbd617e0cbcb916a9223f4d1300c294236b",
+          "name": "LayerZero Labs",
+          "block": 24893206,
+          "time": "2026-04-16T15:12:47Z",
+          "tx": "0xe330bd87000e539b6f4a813429d7d55dd1cf934789e83996e444adaca1ebecfe",
+          "logIndex": 591,
+          "payloadHash": "0x6d001eb1318f66e918c82c34e8dfc3949258b477ae6969327dc774d579c83186",
+          "confirmations": 42,
+          "classification": "normal",
+          "latencySec": 48,
+          "sourceCheck": {
+            "unichainBlock": 45604008,
+            "unichainTime": "2026-04-16T15:12:47Z",
+            "outboundNonce": 307
+          },
+          "foundIn": [
+            "nonce 307 send +2h"
+          ]
+        }
+      ],
+      "classification": "normal"
+    },
+    {
+      "nonce": 308,
+      "guid": "0x3f4510d855cf3a805fec59daafae640d290749b7bf1e5450f91b5fb0018b3b4e",
+      "src": {
+        "chain": "unichain",
+        "block": 45830866,
+        "time": "2026-04-19T06:13:45Z",
+        "tx": "0x28fa5d1cc4ebcd87e8a15336636841e93d94bb9b9f4e5f76469c07ee49d4e4ea",
+        "logIndex": 13,
+        "payloadHash": "0x53f5bc447777a9eb1481e9817a5a2d44d8b944140cda4b62625121e06ab609d7",
+        "sendLibrary": "0xc39161c743d0307eb9bcc9fef03eeb9dc4802de7"
+      },
+      "config": {
+        "ethBlock": 24912066,
+        "ethTime": "2026-04-19T06:13:47Z",
+        "confirmations": 42,
+        "requiredDVNCount": 1,
+        "optionalDVNCount": 0,
+        "optionalThreshold": 0,
+        "requiredDVNs": [
+          "0x589dedbd617e0cbcb916a9223f4d1300c294236b"
+        ],
+        "optionalDVNs": []
+      },
+      "searchWindows": [
+        {
+          "label": "nonce 308 send +2h",
+          "fromBlock": 24912066,
+          "toBlock": 24912663
+        },
+        {
+          "label": "incident",
+          "fromBlock": 24907812,
+          "toBlock": 24908556
+        }
+      ],
+      "verifications": [
+        {
+          "dvn": "0x589dedbd617e0cbcb916a9223f4d1300c294236b",
+          "name": "LayerZero Labs",
+          "block": 24908275,
+          "time": "2026-04-18T17:33:35Z",
+          "tx": "0xfe575668f895e10f8496fca3bb928fa53bebbea3e1de567d61bcd12d935f0d6f",
+          "logIndex": 376,
+          "payloadHash": "0xf79a27bb975e38a484124e6f31aad957397b6760a15e522241cd4c372663fef4",
+          "confirmations": 42,
+          "classification": "no_source",
+          "latencySec": null,
+          "sourceCheck": {
+            "unichainBlock": 45785256,
+            "unichainTime": "2026-04-18T17:33:35Z",
+            "outboundNonce": 307
+          },
+          "foundIn": [
+            "incident"
+          ]
+        }
+      ],
+      "classification": "no_source",
+      "note": "no verification of the real packet (matching payloadHash) in the searched windows; only anomalous verifications were found"
+    },
+    {
+      "nonce": 309,
+      "guid": "0x19073f141ef29ea2eb2c52046e60942a928b2106651e622b73c68e27c969cfe6",
+      "src": {
+        "chain": "unichain",
+        "block": 45889207,
+        "time": "2026-04-19T22:26:06Z",
+        "tx": "0x8536b8ea3ff1164a4a36470d0700389e459f54e4cead29f9b5199a19e11cb7dd",
+        "logIndex": 18,
+        "payloadHash": "0x8dfd13ed57cc6aa5636ef52d2ed1506d79b9f54d5633b150128e4125ec25247b",
+        "sendLibrary": "0xc39161c743d0307eb9bcc9fef03eeb9dc4802de7"
+      },
+      "config": {
+        "ethBlock": 24916908,
+        "ethTime": "2026-04-19T22:26:11Z",
+        "confirmations": 42,
+        "requiredDVNCount": 1,
+        "optionalDVNCount": 0,
+        "optionalThreshold": 0,
+        "requiredDVNs": [
+          "0x589dedbd617e0cbcb916a9223f4d1300c294236b"
+        ],
+        "optionalDVNs": []
+      },
+      "searchWindows": [
+        {
+          "label": "nonce 309 send +2h",
+          "fromBlock": 24916908,
+          "toBlock": 24917506
+        },
+        {
+          "label": "incident",
+          "fromBlock": 24907812,
+          "toBlock": 24908556
+        }
+      ],
+      "verifications": [
+        {
+          "dvn": "0x589dedbd617e0cbcb916a9223f4d1300c294236b",
+          "name": "LayerZero Labs",
+          "block": 24908535,
+          "time": "2026-04-18T18:25:47Z",
+          "tx": "0xa3e663b98704def447350b7960d3824340e5c3bad538da529c3a7d21b48836b7",
+          "logIndex": 1239,
+          "payloadHash": "0xbf86af6f10782715c263b7c76c86e7a965b29f2a0119806ea4eb108d197e0c7e",
+          "confirmations": 42,
+          "classification": "no_source",
+          "latencySec": null,
+          "sourceCheck": {
+            "unichainBlock": 45788388,
+            "unichainTime": "2026-04-18T18:25:47Z",
+            "outboundNonce": 307
+          },
+          "foundIn": [
+            "incident"
+          ]
+        }
+      ],
+      "classification": "no_source",
+      "note": "no verification of the real packet (matching payloadHash) in the searched windows; only anomalous verifications were found"
+    }
+  ],
+  "metrics": [
+    {
+      "dvn": "0x589dedbd617e0cbcb916a9223f4d1300c294236b",
+      "name": "LayerZero Labs",
+      "assigned": 20,
+      "verified": 18,
+      "uptime": 0.9,
+      "latencyMedianSec": 53.5,
+      "latencyP90Sec": 75,
+      "anomalies": [
+        {
+          "nonce": 308,
+          "kind": "no_source",
+          "tx": "0xfe575668f895e10f8496fca3bb928fa53bebbea3e1de567d61bcd12d935f0d6f",
+          "block": 24908275,
+          "time": "2026-04-18T17:33:35Z",
+          "payloadHash": "0xf79a27bb975e38a484124e6f31aad957397b6760a15e522241cd4c372663fef4",
+          "sourcePayloadHash": "0x53f5bc447777a9eb1481e9817a5a2d44d8b944140cda4b62625121e06ab609d7",
+          "outboundNonceAtVerification": 307
+        },
+        {
+          "nonce": 309,
+          "kind": "no_source",
+          "tx": "0xa3e663b98704def447350b7960d3824340e5c3bad538da529c3a7d21b48836b7",
+          "block": 24908535,
+          "time": "2026-04-18T18:25:47Z",
+          "payloadHash": "0xbf86af6f10782715c263b7c76c86e7a965b29f2a0119806ea4eb108d197e0c7e",
+          "sourcePayloadHash": "0x8dfd13ed57cc6aa5636ef52d2ed1506d79b9f54d5633b150128e4125ec25247b",
+          "outboundNonceAtVerification": 307
+        }
+      ],
+      "missedAssigned": [
+        308,
+        309
+      ]
+    }
+  ],
+  "crossCheck": {
+    "window": {
+      "fromBlock": 24907812,
+      "toBlock": 24908556
+    },
+    "event": "ReceiveUln302 PayloadVerified (address + topic0)",
+    "drpc": {
+      "logs": 541,
+      "kelpLogs": [
+        "0xa3e663b98704def447350b7960d3824340e5c3bad538da529c3a7d21b48836b7:1239",
+        "0xfe575668f895e10f8496fca3bb928fa53bebbea3e1de567d61bcd12d935f0d6f:376"
+      ]
+    },
+    "etherscan": {
+      "logs": 541,
+      "kelpLogs": [
+        "0xa3e663b98704def447350b7960d3824340e5c3bad538da529c3a7d21b48836b7:1239",
+        "0xfe575668f895e10f8496fca3bb928fa53bebbea3e1de567d61bcd12d935f0d6f:376"
+      ],
+      "calls": 11
+    },
+    "agree": true,
+    "kelpAgree": true,
+    "onlyInDrpc": [],
+    "onlyInEtherscan": [],
+    "dataMismatch": [],
+    "matchedOn": "transactionHash:logIndex and full data"
+  },
+  "definitions": {
+    "classification": {
+      "no_source": "Unichain EndpointV2.outboundNonce(srcOApp, 30101, dstOApp) at the last Unichain block at or before the verification time is below the nonce.",
+      "hash_mismatch": "A send with this nonce exists by then, but its payloadHash differs from PayloadVerified.proofHash.",
+      "normal": "A send exists and keccak256(guid ++ message) equals PayloadVerified.proofHash."
+    },
+    "assigned": "Messages (nonces 290-309 with a real send) whose receive-side config, getUlnConfig(dstOApp, 30320) at the first Ethereum block at or after the send, lists this DVN as required.",
+    "verified": "Messages with at least one normal verification by this DVN in the searched windows.",
+    "uptime": "Assigned messages with a normal verification by this DVN / assigned. null when assigned is 0.",
+    "latency": "Seconds from the Unichain PacketSent block time to the DVN's first normal PayloadVerified block time. Median; p90 by nearest rank.",
+    "anomalies": "Verifications by this DVN classified no_source or hash_mismatch."
+  },
+  "notes": [
+    "All times are ISO 8601 UTC from block timestamps. All block numbers, hashes, counts and latencies come from the chain reads listed in sources.",
+    "DVN names come from the @bay4/lzcheck registry (packages/lzcheck/data/registry.json, LayerZero metadata API), not from chain reads.",
+    "Verification search: Ethereum ReceiveUln302 PayloadVerified, filtered by address + topic0 and the full header (version 1, srcEid 30320, sender 0xc3eacf0612346366db554c991d7858716db09f58, dstEid 30101, receiver 0x85d456b2dff1fd8245387c0bfb64dfb700e98ef3, nonce). Windows: each nonce's send time to +2h, plus the incident window 24907812-24908556. A verification outside these windows is not in this file.",
+    "Message-level classification is the worst of its verifications (no_source > hash_mismatch > normal). Nonces 308 and 309 can carry both a forged verification and a later one for the real packet.",
+    "nonce 308: the real packet (sent 2026-04-19T06:13:45Z, payloadHash 0x53f5bc447777a9eb1481e9817a5a2d44d8b944140cda4b62625121e06ab609d7) has no matching PayloadVerified in its send +2h window; the verifications found are no_source at 2026-04-18T17:33:35Z. It counts as assigned but not verified. Whether it was verified later, outside the windows, was not checked.",
+    "nonce 309: the real packet (sent 2026-04-19T22:26:06Z, payloadHash 0x8dfd13ed57cc6aa5636ef52d2ed1506d79b9f54d5633b150128e4125ec25247b) has no matching PayloadVerified in its send +2h window; the verifications found are no_source at 2026-04-18T18:25:47Z. It counts as assigned but not verified. Whether it was verified later, outside the windows, was not checked.",
+    "Two-source cross-check: drpc and Etherscan returned the same 541 PayloadVerified logs in Ethereum blocks 24907812-24908556, including the same 2 Kelp-pathway logs, matched on tx:logIndex and data.",
+    "Research anchors from dvn-grade/research/onchain.md re-checked against this run: 6/6 matched."
+  ],
+  "sources": [
+    "https://unichain.drpc.org eth_call EndpointV2(0x6f475642a6e85809b1c36fa62763669b1b48dd5b).outboundNonce(0xc3eacf0612346366db554c991d7858716db09f58, 30101, 0x00000000000000000000000085d456b2dff1fd8245387c0bfb64dfb700e98ef3) at historical blocks (binary search and verification-time checks)",
+    "https://unichain.drpc.org eth_getLogs address=0x6f475642a6e85809b1c36fa62763669b1b48dd5b topic0=0x1ab700d4ced0c005b164c0f789fd09fcbb0156d4c2041b8a3bfbcd961cd1567f (PacketSent) at each send block",
+    "https://unichain.drpc.org and https://eth.drpc.org eth_getBlockByNumber for block timestamps",
+    "https://eth.drpc.org eth_getLogs address=0xc02ab410f0734efa3f14628780e6e695156024c2 topic0=0x2cb0eed7538baeae4c6fde038c0fd0384d27de0dd55a228c65847bda6aa1ab56 (PayloadVerified) in 100-block chunks",
+    "https://eth.drpc.org eth_call ReceiveUln302(0xc02ab410f0734efa3f14628780e6e695156024c2).getUlnConfig(0x85d456b2dff1fd8245387c0bfb64dfb700e98ef3, 30320) at 22179963, 22179964, 24908274, 24941884, latest (26538555) and at each message's send block",
+    "https://eth.drpc.org eth_call EndpointV2(0x1a44076050125825900e736c501f859c50fe728c).getReceiveLibrary(0x85d456b2dff1fd8245387c0bfb64dfb700e98ef3, 30320)",
+    "https://api.etherscan.io/v2/api?chainid=1&module=logs&action=getLogs&address=0xc02ab410f0734efa3f14628780e6e695156024c2&topic0=0x2cb0eed7538baeae4c6fde038c0fd0384d27de0dd55a228c65847bda6aa1ab56&fromBlock=24907812&toBlock=24908556&page=1&offset=1000&apikey=$ETHERSCAN_API_KEY (in 100-block ranges)",
+    "Collector: dvn-grade/src/cli.ts --preset kelp (pnpm --filter @bay4/dvn-grade collect -- --preset kelp)"
+  ],
+  "rpcCalls": {
+    "ethereum": 329,
+    "unichain": 600
+  }
+}

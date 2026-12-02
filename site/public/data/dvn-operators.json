@@ -1,0 +1,1633 @@
+{
+  "asOf": "2026-12-01",
+  "snapshots": [
+    "2026-04-17",
+    "2026-12-01"
+  ],
+  "checklist": {
+    "source": "https://docs.layerzero.network/v2/workers/off-chain/gasolina-implementation",
+    "note": "LayerZero 운영 점검표(Production hardening checklist). 4월 17일에는 없었고 5월 18일 처음 보관본이 나온다."
+  },
+  "sources": [
+    "https://layerzero.network/publications/kelpdao-incident-report.pdf",
+    "https://layerzero.network/blog/kelpdao-incident-statement",
+    "https://layerzero.network/blog/ongoing-security-updates"
+  ],
+  "operators": [
+    {
+      "key": "LayerZero Labs",
+      "label": "LayerZero Labs",
+      "address": "0x589dedbd617e0cbcb916a9223f4d1300c294236b",
+      "snapshots": {
+        "2026-04-17": {
+          "items": {
+            "rpcProviders": {
+              "status": "undisclosed",
+              "summary": null,
+              "note": null,
+              "source": null,
+              "date": null,
+              "quote": null
+            },
+            "failover": {
+              "status": "undisclosed",
+              "summary": null,
+              "note": "당시 외부 RPC가 끊기면 내부 노드로 전환하는 설계였다는 사실은 사고 후 4월 19일 성명에서 처음 공개됐다.",
+              "source": null,
+              "date": null,
+              "quote": null
+            },
+            "keyCustody": {
+              "status": "undisclosed",
+              "summary": null,
+              "note": null,
+              "source": null,
+              "date": null,
+              "quote": null
+            },
+            "client": {
+              "status": "undisclosed",
+              "summary": null,
+              "note": null,
+              "source": null,
+              "date": null,
+              "quote": null
+            },
+            "cloudRegion": {
+              "status": "undisclosed",
+              "summary": null,
+              "note": null,
+              "source": null,
+              "date": null,
+              "quote": null
+            },
+            "soloPolicy": {
+              "status": "undisclosed",
+              "summary": null,
+              "note": "공개 문서에는 없음. 사고 보고서에 따르면 당시에는 앱 설정과 무관하게 확인을 제출했고, Kelp의 1/1 경로에서도 단독으로 확인했다(온체인 기록 일치).",
+              "source": null,
+              "date": null,
+              "quote": null
+            }
+          },
+          "interp": {
+            "rpc3Plus": null,
+            "haltOnFailure": null,
+            "soloRefuse": false,
+            "clients2Plus": null,
+            "noAnomaly90d": true
+          },
+          "interpNotes": {
+            "noAnomaly90d": "Kelp 경로(nonce 290~307)에서만 관측. 다른 경로는 보지 않았다."
+          },
+          "quorum": null,
+          "signers": null,
+          "quorumNote": "4월 시점 값은 무료 RPC가 과거 상태 조회를 막아 읽지 못했다.",
+          "grade": 0,
+          "unmet": [
+            {
+              "level": 1,
+              "rule": "core",
+              "item": "rpcProviders",
+              "why": "미공개"
+            },
+            {
+              "level": 1,
+              "rule": "core",
+              "item": "failover",
+              "why": "미공개"
+            },
+            {
+              "level": 1,
+              "rule": "core",
+              "item": "keyCustody",
+              "why": "미공개"
+            },
+            {
+              "level": 1,
+              "rule": "rpc3Plus",
+              "why": "확인 불가"
+            },
+            {
+              "level": 1,
+              "rule": "haltOnFailure",
+              "why": "확인 불가"
+            },
+            {
+              "level": 1,
+              "rule": "quorum",
+              "why": "확인 불가"
+            },
+            {
+              "level": 2,
+              "rule": "soloRefuse",
+              "why": "단독 검증 참여"
+            },
+            {
+              "level": 2,
+              "rule": "clients2Plus",
+              "why": "확인 불가"
+            }
+          ],
+          "disclosedCount": 0
+        },
+        "2026-12-01": {
+          "items": {
+            "rpcProviders": {
+              "status": "disclosed",
+              "summary": "내부 노드와 외부 업체 RPC의 합의(쿼럼)를 요구한다. 업체 이름과 필요 응답 수는 밝히지 않았다.",
+              "note": null,
+              "source": "https://layerzero.network/publications/kelpdao-incident-report.pdf",
+              "date": "2026-05-18",
+              "quote": "requires multiple independent RPC sources quorum when reading security related data"
+            },
+            "failover": {
+              "status": "undisclosed",
+              "summary": null,
+              "note": "사고 당시의 내부 노드 전환은 공개됐지만, 지금 합의가 실패하면 어떻게 하는지는 밝히지 않았다.",
+              "source": null,
+              "date": null,
+              "quote": null
+            },
+            "keyCustody": {
+              "status": "undisclosed",
+              "summary": null,
+              "note": "보고서는 키를 LayerZero Labs가 보관한다고만 쓴다. HSM, KMS 같은 방식은 없다.",
+              "source": null,
+              "date": null,
+              "quote": null
+            },
+            "client": {
+              "status": "disclosed",
+              "summary": "TypeScript 클라이언트 Gasolina 1종을 운용한다. Rust 클라이언트는 발표만 됐다.",
+              "note": null,
+              "source": "https://layerzero.network/blog/ongoing-security-updates",
+              "date": "2026-06-04",
+              "quote": "The LayerZero Labs DVN will run both simultaneously and require quorum"
+            },
+            "cloudRegion": {
+              "status": "undisclosed",
+              "summary": null,
+              "note": "오염된 RPC 노드가 Google Cloud의 두 지역에 있었다는 것만 나온다. 지금 운영 환경은 밝히지 않았다.",
+              "source": null,
+              "date": null,
+              "quote": null
+            },
+            "soloPolicy": {
+              "status": "disclosed",
+              "summary": "유일한 필수 검증자로 지정된 경로에서는 확인을 거부한다.",
+              "note": null,
+              "source": "https://layerzero.network/blog/kelpdao-incident-statement",
+              "date": "2026-04-19",
+              "quote": "will not sign or attest messages from any applications that utilize a 1/1 configuration"
+            }
+          },
+          "interp": {
+            "rpc3Plus": null,
+            "haltOnFailure": null,
+            "soloRefuse": true,
+            "clients2Plus": false,
+            "noAnomaly90d": null
+          },
+          "interpNotes": {
+            "rpc3Plus": "합의는 요구하지만 몇 곳의 응답이 일치해야 하는지는 없다.",
+            "noAnomaly90d": "최근 90일을 보는 수집은 아직 하지 않았다."
+          },
+          "quorum": 2,
+          "signers": 3,
+          "quorumNote": null,
+          "grade": 0,
+          "unmet": [
+            {
+              "level": 1,
+              "rule": "core",
+              "item": "failover",
+              "why": "미공개"
+            },
+            {
+              "level": 1,
+              "rule": "core",
+              "item": "keyCustody",
+              "why": "미공개"
+            },
+            {
+              "level": 1,
+              "rule": "rpc3Plus",
+              "why": "확인 불가"
+            },
+            {
+              "level": 1,
+              "rule": "haltOnFailure",
+              "why": "확인 불가"
+            },
+            {
+              "level": 2,
+              "rule": "clients2Plus",
+              "why": "1종"
+            },
+            {
+              "level": 2,
+              "rule": "noAnomaly90d",
+              "why": "확인 불가"
+            }
+          ],
+          "disclosedCount": 3
+        }
+      }
+    },
+    {
+      "key": "Google Cloud",
+      "label": "Google Cloud",
+      "address": "0xd56e4eab23cb81f43168f9f45211eb027b9ac7cc",
+      "snapshots": {
+        "2026-04-17": {
+          "items": {
+            "rpcProviders": {
+              "status": "undisclosed",
+              "summary": null,
+              "note": null,
+              "source": null,
+              "date": null,
+              "quote": null
+            },
+            "failover": {
+              "status": "undisclosed",
+              "summary": null,
+              "note": null,
+              "source": null,
+              "date": null,
+              "quote": null
+            },
+            "keyCustody": {
+              "status": "undisclosed",
+              "summary": null,
+              "note": null,
+              "source": null,
+              "date": null,
+              "quote": null
+            },
+            "client": {
+              "status": "undisclosed",
+              "summary": null,
+              "note": null,
+              "source": null,
+              "date": null,
+              "quote": null
+            },
+            "cloudRegion": {
+              "status": "undisclosed",
+              "summary": null,
+              "note": null,
+              "source": null,
+              "date": null,
+              "quote": null
+            },
+            "soloPolicy": {
+              "status": "undisclosed",
+              "summary": null,
+              "note": null,
+              "source": null,
+              "date": null,
+              "quote": null
+            }
+          },
+          "interp": {
+            "rpc3Plus": null,
+            "haltOnFailure": null,
+            "soloRefuse": null,
+            "clients2Plus": null,
+            "noAnomaly90d": null
+          },
+          "interpNotes": {},
+          "quorum": null,
+          "signers": null,
+          "quorumNote": null,
+          "grade": 0,
+          "unmet": [
+            {
+              "level": 1,
+              "rule": "core",
+              "item": "rpcProviders",
+              "why": "미공개"
+            },
+            {
+              "level": 1,
+              "rule": "core",
+              "item": "failover",
+              "why": "미공개"
+            },
+            {
+              "level": 1,
+              "rule": "core",
+              "item": "keyCustody",
+              "why": "미공개"
+            },
+            {
+              "level": 1,
+              "rule": "rpc3Plus",
+              "why": "확인 불가"
+            },
+            {
+              "level": 1,
+              "rule": "haltOnFailure",
+              "why": "확인 불가"
+            },
+            {
+              "level": 1,
+              "rule": "quorum",
+              "why": "확인 불가"
+            },
+            {
+              "level": 2,
+              "rule": "soloRefuse",
+              "why": "확인 불가"
+            },
+            {
+              "level": 2,
+              "rule": "clients2Plus",
+              "why": "확인 불가"
+            },
+            {
+              "level": 2,
+              "rule": "noAnomaly90d",
+              "why": "확인 불가"
+            }
+          ],
+          "disclosedCount": 0
+        },
+        "2026-12-01": {
+          "items": {
+            "rpcProviders": {
+              "status": "undisclosed",
+              "summary": null,
+              "note": null,
+              "source": null,
+              "date": null,
+              "quote": null
+            },
+            "failover": {
+              "status": "undisclosed",
+              "summary": null,
+              "note": null,
+              "source": null,
+              "date": null,
+              "quote": null
+            },
+            "keyCustody": {
+              "status": "undisclosed",
+              "summary": null,
+              "note": null,
+              "source": null,
+              "date": null,
+              "quote": null
+            },
+            "client": {
+              "status": "undisclosed",
+              "summary": null,
+              "note": null,
+              "source": null,
+              "date": null,
+              "quote": null
+            },
+            "cloudRegion": {
+              "status": "undisclosed",
+              "summary": null,
+              "note": null,
+              "source": null,
+              "date": null,
+              "quote": null
+            },
+            "soloPolicy": {
+              "status": "undisclosed",
+              "summary": null,
+              "note": null,
+              "source": null,
+              "date": null,
+              "quote": null
+            }
+          },
+          "interp": {
+            "rpc3Plus": null,
+            "haltOnFailure": null,
+            "soloRefuse": null,
+            "clients2Plus": null,
+            "noAnomaly90d": null
+          },
+          "interpNotes": {},
+          "quorum": 2,
+          "signers": 3,
+          "quorumNote": null,
+          "grade": 0,
+          "unmet": [
+            {
+              "level": 1,
+              "rule": "core",
+              "item": "rpcProviders",
+              "why": "미공개"
+            },
+            {
+              "level": 1,
+              "rule": "core",
+              "item": "failover",
+              "why": "미공개"
+            },
+            {
+              "level": 1,
+              "rule": "core",
+              "item": "keyCustody",
+              "why": "미공개"
+            },
+            {
+              "level": 1,
+              "rule": "rpc3Plus",
+              "why": "확인 불가"
+            },
+            {
+              "level": 1,
+              "rule": "haltOnFailure",
+              "why": "확인 불가"
+            },
+            {
+              "level": 2,
+              "rule": "soloRefuse",
+              "why": "확인 불가"
+            },
+            {
+              "level": 2,
+              "rule": "clients2Plus",
+              "why": "확인 불가"
+            },
+            {
+              "level": 2,
+              "rule": "noAnomaly90d",
+              "why": "확인 불가"
+            }
+          ],
+          "disclosedCount": 0
+        }
+      }
+    },
+    {
+      "key": "Nethermind",
+      "label": "Nethermind (현재 표시: Twinstake)",
+      "address": "0xa59ba433ac34d2927232918ef5b2eaafcf130ba5",
+      "snapshots": {
+        "2026-04-17": {
+          "items": {
+            "rpcProviders": {
+              "status": "undisclosed",
+              "summary": null,
+              "note": null,
+              "source": null,
+              "date": null,
+              "quote": null
+            },
+            "failover": {
+              "status": "undisclosed",
+              "summary": null,
+              "note": null,
+              "source": null,
+              "date": null,
+              "quote": null
+            },
+            "keyCustody": {
+              "status": "undisclosed",
+              "summary": null,
+              "note": null,
+              "source": null,
+              "date": null,
+              "quote": null
+            },
+            "client": {
+              "status": "undisclosed",
+              "summary": null,
+              "note": null,
+              "source": null,
+              "date": null,
+              "quote": null
+            },
+            "cloudRegion": {
+              "status": "disclosed",
+              "summary": "Google Cloud의 여러 가용 영역(2024년 LayerZero 문서 설명).",
+              "note": null,
+              "source": "https://web.archive.org/web/20240424165823/https://docs.layerzero.network/v2/developers/evm/technical-reference/dvn-addresses",
+              "date": "2024-04-24",
+              "quote": "A resilient DVN across multiple GCP Availability Zones, hosted by Nethermind."
+            },
+            "soloPolicy": {
+              "status": "undisclosed",
+              "summary": null,
+              "note": null,
+              "source": null,
+              "date": null,
+              "quote": null
+            }
+          },
+          "interp": {
+            "rpc3Plus": null,
+            "haltOnFailure": null,
+            "soloRefuse": null,
+            "clients2Plus": null,
+            "noAnomaly90d": null
+          },
+          "interpNotes": {},
+          "quorum": null,
+          "signers": null,
+          "quorumNote": null,
+          "grade": 0,
+          "unmet": [
+            {
+              "level": 1,
+              "rule": "core",
+              "item": "rpcProviders",
+              "why": "미공개"
+            },
+            {
+              "level": 1,
+              "rule": "core",
+              "item": "failover",
+              "why": "미공개"
+            },
+            {
+              "level": 1,
+              "rule": "core",
+              "item": "keyCustody",
+              "why": "미공개"
+            },
+            {
+              "level": 1,
+              "rule": "rpc3Plus",
+              "why": "확인 불가"
+            },
+            {
+              "level": 1,
+              "rule": "haltOnFailure",
+              "why": "확인 불가"
+            },
+            {
+              "level": 1,
+              "rule": "quorum",
+              "why": "확인 불가"
+            },
+            {
+              "level": 2,
+              "rule": "soloRefuse",
+              "why": "확인 불가"
+            },
+            {
+              "level": 2,
+              "rule": "clients2Plus",
+              "why": "확인 불가"
+            },
+            {
+              "level": 2,
+              "rule": "noAnomaly90d",
+              "why": "확인 불가"
+            }
+          ],
+          "disclosedCount": 1
+        },
+        "2026-12-01": {
+          "items": {
+            "rpcProviders": {
+              "status": "undisclosed",
+              "summary": null,
+              "note": null,
+              "source": null,
+              "date": null,
+              "quote": null
+            },
+            "failover": {
+              "status": "undisclosed",
+              "summary": null,
+              "note": null,
+              "source": null,
+              "date": null,
+              "quote": null
+            },
+            "keyCustody": {
+              "status": "undisclosed",
+              "summary": null,
+              "note": null,
+              "source": null,
+              "date": null,
+              "quote": null
+            },
+            "client": {
+              "status": "undisclosed",
+              "summary": null,
+              "note": null,
+              "source": null,
+              "date": null,
+              "quote": null
+            },
+            "cloudRegion": {
+              "status": "undisclosed",
+              "summary": null,
+              "note": null,
+              "source": null,
+              "date": null,
+              "quote": null
+            },
+            "soloPolicy": {
+              "status": "undisclosed",
+              "summary": null,
+              "note": null,
+              "source": null,
+              "date": null,
+              "quote": null
+            }
+          },
+          "interp": {
+            "rpc3Plus": null,
+            "haltOnFailure": null,
+            "soloRefuse": null,
+            "clients2Plus": null,
+            "noAnomaly90d": null
+          },
+          "interpNotes": {},
+          "quorum": 1,
+          "signers": 2,
+          "quorumNote": null,
+          "grade": 0,
+          "unmet": [
+            {
+              "level": 1,
+              "rule": "core",
+              "item": "rpcProviders",
+              "why": "미공개"
+            },
+            {
+              "level": 1,
+              "rule": "core",
+              "item": "failover",
+              "why": "미공개"
+            },
+            {
+              "level": 1,
+              "rule": "core",
+              "item": "keyCustody",
+              "why": "미공개"
+            },
+            {
+              "level": 1,
+              "rule": "rpc3Plus",
+              "why": "확인 불가"
+            },
+            {
+              "level": 1,
+              "rule": "haltOnFailure",
+              "why": "확인 불가"
+            },
+            {
+              "level": 1,
+              "rule": "quorum",
+              "why": "필요 서명 수 1"
+            },
+            {
+              "level": 2,
+              "rule": "soloRefuse",
+              "why": "확인 불가"
+            },
+            {
+              "level": 2,
+              "rule": "clients2Plus",
+              "why": "확인 불가"
+            },
+            {
+              "level": 2,
+              "rule": "noAnomaly90d",
+              "why": "확인 불가"
+            }
+          ],
+          "disclosedCount": 0
+        }
+      }
+    },
+    {
+      "key": "Horizen Labs",
+      "label": "Horizen",
+      "address": "0x380275805876ff19055ea900cdb2b46a94ecf20d",
+      "snapshots": {
+        "2026-04-17": {
+          "items": {
+            "rpcProviders": {
+              "status": "undisclosed",
+              "summary": null,
+              "note": null,
+              "source": null,
+              "date": null,
+              "quote": null
+            },
+            "failover": {
+              "status": "undisclosed",
+              "summary": null,
+              "note": null,
+              "source": null,
+              "date": null,
+              "quote": null
+            },
+            "keyCustody": {
+              "status": "undisclosed",
+              "summary": null,
+              "note": null,
+              "source": null,
+              "date": null,
+              "quote": null
+            },
+            "client": {
+              "status": "undisclosed",
+              "summary": null,
+              "note": null,
+              "source": null,
+              "date": null,
+              "quote": null
+            },
+            "cloudRegion": {
+              "status": "undisclosed",
+              "summary": null,
+              "note": null,
+              "source": null,
+              "date": null,
+              "quote": null
+            },
+            "soloPolicy": {
+              "status": "undisclosed",
+              "summary": null,
+              "note": null,
+              "source": null,
+              "date": null,
+              "quote": null
+            }
+          },
+          "interp": {
+            "rpc3Plus": null,
+            "haltOnFailure": null,
+            "soloRefuse": null,
+            "clients2Plus": null,
+            "noAnomaly90d": null
+          },
+          "interpNotes": {},
+          "quorum": null,
+          "signers": null,
+          "quorumNote": null,
+          "grade": 0,
+          "unmet": [
+            {
+              "level": 1,
+              "rule": "core",
+              "item": "rpcProviders",
+              "why": "미공개"
+            },
+            {
+              "level": 1,
+              "rule": "core",
+              "item": "failover",
+              "why": "미공개"
+            },
+            {
+              "level": 1,
+              "rule": "core",
+              "item": "keyCustody",
+              "why": "미공개"
+            },
+            {
+              "level": 1,
+              "rule": "rpc3Plus",
+              "why": "확인 불가"
+            },
+            {
+              "level": 1,
+              "rule": "haltOnFailure",
+              "why": "확인 불가"
+            },
+            {
+              "level": 1,
+              "rule": "quorum",
+              "why": "확인 불가"
+            },
+            {
+              "level": 2,
+              "rule": "soloRefuse",
+              "why": "확인 불가"
+            },
+            {
+              "level": 2,
+              "rule": "clients2Plus",
+              "why": "확인 불가"
+            },
+            {
+              "level": 2,
+              "rule": "noAnomaly90d",
+              "why": "확인 불가"
+            }
+          ],
+          "disclosedCount": 0
+        },
+        "2026-12-01": {
+          "items": {
+            "rpcProviders": {
+              "status": "undisclosed",
+              "summary": null,
+              "note": null,
+              "source": null,
+              "date": null,
+              "quote": null
+            },
+            "failover": {
+              "status": "undisclosed",
+              "summary": null,
+              "note": null,
+              "source": null,
+              "date": null,
+              "quote": null
+            },
+            "keyCustody": {
+              "status": "undisclosed",
+              "summary": null,
+              "note": null,
+              "source": null,
+              "date": null,
+              "quote": null
+            },
+            "client": {
+              "status": "undisclosed",
+              "summary": null,
+              "note": null,
+              "source": null,
+              "date": null,
+              "quote": null
+            },
+            "cloudRegion": {
+              "status": "undisclosed",
+              "summary": null,
+              "note": null,
+              "source": null,
+              "date": null,
+              "quote": null
+            },
+            "soloPolicy": {
+              "status": "undisclosed",
+              "summary": null,
+              "note": null,
+              "source": null,
+              "date": null,
+              "quote": null
+            }
+          },
+          "interp": {
+            "rpc3Plus": null,
+            "haltOnFailure": null,
+            "soloRefuse": null,
+            "clients2Plus": null,
+            "noAnomaly90d": null
+          },
+          "interpNotes": {},
+          "quorum": 2,
+          "signers": 2,
+          "quorumNote": null,
+          "grade": 0,
+          "unmet": [
+            {
+              "level": 1,
+              "rule": "core",
+              "item": "rpcProviders",
+              "why": "미공개"
+            },
+            {
+              "level": 1,
+              "rule": "core",
+              "item": "failover",
+              "why": "미공개"
+            },
+            {
+              "level": 1,
+              "rule": "core",
+              "item": "keyCustody",
+              "why": "미공개"
+            },
+            {
+              "level": 1,
+              "rule": "rpc3Plus",
+              "why": "확인 불가"
+            },
+            {
+              "level": 1,
+              "rule": "haltOnFailure",
+              "why": "확인 불가"
+            },
+            {
+              "level": 2,
+              "rule": "soloRefuse",
+              "why": "확인 불가"
+            },
+            {
+              "level": 2,
+              "rule": "clients2Plus",
+              "why": "확인 불가"
+            },
+            {
+              "level": 2,
+              "rule": "noAnomaly90d",
+              "why": "확인 불가"
+            }
+          ],
+          "disclosedCount": 0
+        }
+      }
+    },
+    {
+      "key": "Deutsche Telekom MMS",
+      "label": "Deutsche Telekom",
+      "address": "0x373a6e5c0c4e89e24819f00aa37ea370917aaff4",
+      "snapshots": {
+        "2026-04-17": {
+          "items": {
+            "rpcProviders": {
+              "status": "undisclosed",
+              "summary": null,
+              "note": null,
+              "source": null,
+              "date": null,
+              "quote": null
+            },
+            "failover": {
+              "status": "undisclosed",
+              "summary": null,
+              "note": null,
+              "source": null,
+              "date": null,
+              "quote": null
+            },
+            "keyCustody": {
+              "status": "undisclosed",
+              "summary": null,
+              "note": null,
+              "source": null,
+              "date": null,
+              "quote": null
+            },
+            "client": {
+              "status": "undisclosed",
+              "summary": null,
+              "note": null,
+              "source": null,
+              "date": null,
+              "quote": null
+            },
+            "cloudRegion": {
+              "status": "disclosed",
+              "summary": "Open Telekom Cloud, 독일과 네덜란드 데이터센터.",
+              "note": null,
+              "source": "https://layerzero.network/blog/deutsche-telekom-mms-joins-layerzero-as-dvn",
+              "date": "2025-05-21",
+              "quote": "With twin-core data centers across Germany and the Netherlands"
+            },
+            "soloPolicy": {
+              "status": "undisclosed",
+              "summary": null,
+              "note": null,
+              "source": null,
+              "date": null,
+              "quote": null
+            }
+          },
+          "interp": {
+            "rpc3Plus": null,
+            "haltOnFailure": null,
+            "soloRefuse": null,
+            "clients2Plus": null,
+            "noAnomaly90d": null
+          },
+          "interpNotes": {},
+          "quorum": null,
+          "signers": null,
+          "quorumNote": null,
+          "grade": 0,
+          "unmet": [
+            {
+              "level": 1,
+              "rule": "core",
+              "item": "rpcProviders",
+              "why": "미공개"
+            },
+            {
+              "level": 1,
+              "rule": "core",
+              "item": "failover",
+              "why": "미공개"
+            },
+            {
+              "level": 1,
+              "rule": "core",
+              "item": "keyCustody",
+              "why": "미공개"
+            },
+            {
+              "level": 1,
+              "rule": "rpc3Plus",
+              "why": "확인 불가"
+            },
+            {
+              "level": 1,
+              "rule": "haltOnFailure",
+              "why": "확인 불가"
+            },
+            {
+              "level": 1,
+              "rule": "quorum",
+              "why": "확인 불가"
+            },
+            {
+              "level": 2,
+              "rule": "soloRefuse",
+              "why": "확인 불가"
+            },
+            {
+              "level": 2,
+              "rule": "clients2Plus",
+              "why": "확인 불가"
+            },
+            {
+              "level": 2,
+              "rule": "noAnomaly90d",
+              "why": "확인 불가"
+            }
+          ],
+          "disclosedCount": 1
+        },
+        "2026-12-01": {
+          "items": {
+            "rpcProviders": {
+              "status": "undisclosed",
+              "summary": null,
+              "note": null,
+              "source": null,
+              "date": null,
+              "quote": null
+            },
+            "failover": {
+              "status": "undisclosed",
+              "summary": null,
+              "note": null,
+              "source": null,
+              "date": null,
+              "quote": null
+            },
+            "keyCustody": {
+              "status": "undisclosed",
+              "summary": null,
+              "note": null,
+              "source": null,
+              "date": null,
+              "quote": null
+            },
+            "client": {
+              "status": "undisclosed",
+              "summary": null,
+              "note": null,
+              "source": null,
+              "date": null,
+              "quote": null
+            },
+            "cloudRegion": {
+              "status": "disclosed",
+              "summary": "Open Telekom Cloud, 독일과 네덜란드 데이터센터.",
+              "note": null,
+              "source": "https://layerzero.network/blog/enterprise-dvns",
+              "date": "2026-07-21",
+              "quote": "built on Open Telekom Cloud, with twin-core data centers in Germany and the Netherlands"
+            },
+            "soloPolicy": {
+              "status": "undisclosed",
+              "summary": null,
+              "note": null,
+              "source": null,
+              "date": null,
+              "quote": null
+            }
+          },
+          "interp": {
+            "rpc3Plus": null,
+            "haltOnFailure": null,
+            "soloRefuse": null,
+            "clients2Plus": null,
+            "noAnomaly90d": null
+          },
+          "interpNotes": {},
+          "quorum": 1,
+          "signers": 1,
+          "quorumNote": null,
+          "grade": 0,
+          "unmet": [
+            {
+              "level": 1,
+              "rule": "core",
+              "item": "rpcProviders",
+              "why": "미공개"
+            },
+            {
+              "level": 1,
+              "rule": "core",
+              "item": "failover",
+              "why": "미공개"
+            },
+            {
+              "level": 1,
+              "rule": "core",
+              "item": "keyCustody",
+              "why": "미공개"
+            },
+            {
+              "level": 1,
+              "rule": "rpc3Plus",
+              "why": "확인 불가"
+            },
+            {
+              "level": 1,
+              "rule": "haltOnFailure",
+              "why": "확인 불가"
+            },
+            {
+              "level": 1,
+              "rule": "quorum",
+              "why": "필요 서명 수 1"
+            },
+            {
+              "level": 2,
+              "rule": "soloRefuse",
+              "why": "확인 불가"
+            },
+            {
+              "level": 2,
+              "rule": "clients2Plus",
+              "why": "확인 불가"
+            },
+            {
+              "level": 2,
+              "rule": "noAnomaly90d",
+              "why": "확인 불가"
+            }
+          ],
+          "disclosedCount": 1
+        }
+      }
+    },
+    {
+      "key": "Canary",
+      "label": "Canary",
+      "address": "0xa4fe5a5b9a846458a70cd0748228aed3bf65c2cd",
+      "snapshots": {
+        "2026-04-17": {
+          "items": {
+            "rpcProviders": {
+              "status": "undisclosed",
+              "summary": null,
+              "note": null,
+              "source": null,
+              "date": null,
+              "quote": null
+            },
+            "failover": {
+              "status": "undisclosed",
+              "summary": null,
+              "note": null,
+              "source": null,
+              "date": null,
+              "quote": null
+            },
+            "keyCustody": {
+              "status": "disclosed",
+              "summary": "HSM 키, AWS Nitro 신뢰 실행 환경.",
+              "note": null,
+              "source": "https://canary-protocol.gitbook.io/canary/overview/canary-products/what-is-securewing",
+              "date": "2025-11-04",
+              "quote": "Securely store and manage cryptographic keys, safeguarding against key compromise and unauthorised access."
+            },
+            "client": {
+              "status": "disclosed",
+              "summary": "자체 Go 클라이언트 1종(Gasolina 아님).",
+              "note": null,
+              "source": "https://canary-protocol.ghost.io/building-a-trustless-dvn-with-tee/",
+              "date": "2024-12-18",
+              "quote": "we've created a DVN that can provide mathematical guarantees about its behavior"
+            },
+            "cloudRegion": {
+              "status": "disclosed",
+              "summary": "AWS Nitro Enclaves, 지역 미공개.",
+              "note": null,
+              "source": "https://web.archive.org/web/20260118133108/https://canary-protocol.gitbook.io/canary/overview/canary-dvn-and-eigenlayer-redistribution-how-it-works",
+              "date": "2026-01-18",
+              "quote": "It operates within trusted execution environments, specifically AWS Nitro."
+            },
+            "soloPolicy": {
+              "status": "undisclosed",
+              "summary": null,
+              "note": null,
+              "source": null,
+              "date": null,
+              "quote": null
+            }
+          },
+          "interp": {
+            "rpc3Plus": null,
+            "haltOnFailure": null,
+            "soloRefuse": null,
+            "clients2Plus": false,
+            "noAnomaly90d": null
+          },
+          "interpNotes": {},
+          "quorum": null,
+          "signers": null,
+          "quorumNote": null,
+          "grade": 0,
+          "unmet": [
+            {
+              "level": 1,
+              "rule": "core",
+              "item": "rpcProviders",
+              "why": "미공개"
+            },
+            {
+              "level": 1,
+              "rule": "core",
+              "item": "failover",
+              "why": "미공개"
+            },
+            {
+              "level": 1,
+              "rule": "rpc3Plus",
+              "why": "확인 불가"
+            },
+            {
+              "level": 1,
+              "rule": "haltOnFailure",
+              "why": "확인 불가"
+            },
+            {
+              "level": 1,
+              "rule": "quorum",
+              "why": "확인 불가"
+            },
+            {
+              "level": 2,
+              "rule": "soloRefuse",
+              "why": "확인 불가"
+            },
+            {
+              "level": 2,
+              "rule": "clients2Plus",
+              "why": "1종"
+            },
+            {
+              "level": 2,
+              "rule": "noAnomaly90d",
+              "why": "확인 불가"
+            }
+          ],
+          "disclosedCount": 3
+        },
+        "2026-12-01": {
+          "items": {
+            "rpcProviders": {
+              "status": "disclosed",
+              "summary": "독립 RPC 업체들의 K-of-N 합의. K와 N은 밝히지 않았다.",
+              "note": null,
+              "source": "https://canary-protocol.ghost.io/from-keys-to-proofs-introducing-cipher/",
+              "date": "2026-08-13",
+              "quote": "K-of-N quorum logic across independent RPC providers, confirmation thresholds, and chain state"
+            },
+            "failover": {
+              "status": "undisclosed",
+              "summary": null,
+              "note": null,
+              "source": null,
+              "date": null,
+              "quote": null
+            },
+            "keyCustody": {
+              "status": "disclosed",
+              "summary": "HSM 키, AWS Nitro 신뢰 실행 환경.",
+              "note": null,
+              "source": "https://canary-protocol.gitbook.io/canary/overview/canary-products/what-is-securewing",
+              "date": "2025-11-04",
+              "quote": "Securely store and manage cryptographic keys, safeguarding against key compromise and unauthorised access."
+            },
+            "client": {
+              "status": "disclosed",
+              "summary": "자체 Go 클라이언트 1종.",
+              "note": null,
+              "source": "https://canary-protocol.ghost.io/from-keys-to-proofs-introducing-cipher/",
+              "date": "2026-08-13",
+              "quote": "Canary is a fully independent verification client."
+            },
+            "cloudRegion": {
+              "status": "disclosed",
+              "summary": "AWS Nitro, 지역 미공개.",
+              "note": null,
+              "source": "https://canary-protocol.ghost.io/from-keys-to-proofs-introducing-cipher/",
+              "date": "2026-08-13",
+              "quote": "Canary is expanding toward multi-cloud, multi-region, multi-hardware infrastructure"
+            },
+            "soloPolicy": {
+              "status": "undisclosed",
+              "summary": null,
+              "note": null,
+              "source": null,
+              "date": null,
+              "quote": null
+            }
+          },
+          "interp": {
+            "rpc3Plus": null,
+            "haltOnFailure": null,
+            "soloRefuse": null,
+            "clients2Plus": false,
+            "noAnomaly90d": null
+          },
+          "interpNotes": {},
+          "quorum": 1,
+          "signers": 1,
+          "quorumNote": null,
+          "grade": 0,
+          "unmet": [
+            {
+              "level": 1,
+              "rule": "core",
+              "item": "failover",
+              "why": "미공개"
+            },
+            {
+              "level": 1,
+              "rule": "rpc3Plus",
+              "why": "확인 불가"
+            },
+            {
+              "level": 1,
+              "rule": "haltOnFailure",
+              "why": "확인 불가"
+            },
+            {
+              "level": 1,
+              "rule": "quorum",
+              "why": "필요 서명 수 1"
+            },
+            {
+              "level": 2,
+              "rule": "soloRefuse",
+              "why": "확인 불가"
+            },
+            {
+              "level": 2,
+              "rule": "clients2Plus",
+              "why": "1종"
+            },
+            {
+              "level": 2,
+              "rule": "noAnomaly90d",
+              "why": "확인 불가"
+            }
+          ],
+          "disclosedCount": 4
+        }
+      }
+    },
+    {
+      "key": "Polyhedra (zkBridge / zkLightClient)",
+      "label": "Polyhedra",
+      "address": "0x8ddf05f9a5c488b4973897e278b58895bf87cb24",
+      "snapshots": {
+        "2026-04-17": {
+          "items": {
+            "rpcProviders": {
+              "status": "undisclosed",
+              "summary": null,
+              "note": null,
+              "source": null,
+              "date": null,
+              "quote": null
+            },
+            "failover": {
+              "status": "undisclosed",
+              "summary": null,
+              "note": null,
+              "source": null,
+              "date": null,
+              "quote": null
+            },
+            "keyCustody": {
+              "status": "undisclosed",
+              "summary": null,
+              "note": null,
+              "source": null,
+              "date": null,
+              "quote": null
+            },
+            "client": {
+              "status": "disclosed",
+              "summary": "zkBridge 증명기 1종(증명 기반 검증자).",
+              "note": null,
+              "source": "https://web.archive.org/web/20240424165823/https://docs.layerzero.network/v2/developers/evm/technical-reference/dvn-addresses",
+              "date": "2024-04-24",
+              "quote": "A trustless and efficient DVN powered by Polyhedra's zkBridge."
+            },
+            "cloudRegion": {
+              "status": "undisclosed",
+              "summary": null,
+              "note": null,
+              "source": null,
+              "date": null,
+              "quote": null
+            },
+            "soloPolicy": {
+              "status": "undisclosed",
+              "summary": null,
+              "note": null,
+              "source": null,
+              "date": null,
+              "quote": null
+            }
+          },
+          "interp": {
+            "rpc3Plus": null,
+            "haltOnFailure": null,
+            "soloRefuse": null,
+            "clients2Plus": false,
+            "noAnomaly90d": null
+          },
+          "interpNotes": {},
+          "quorum": null,
+          "signers": null,
+          "quorumNote": null,
+          "grade": 0,
+          "unmet": [
+            {
+              "level": 1,
+              "rule": "core",
+              "item": "rpcProviders",
+              "why": "미공개"
+            },
+            {
+              "level": 1,
+              "rule": "core",
+              "item": "failover",
+              "why": "미공개"
+            },
+            {
+              "level": 1,
+              "rule": "core",
+              "item": "keyCustody",
+              "why": "미공개"
+            },
+            {
+              "level": 1,
+              "rule": "rpc3Plus",
+              "why": "확인 불가"
+            },
+            {
+              "level": 1,
+              "rule": "haltOnFailure",
+              "why": "확인 불가"
+            },
+            {
+              "level": 1,
+              "rule": "quorum",
+              "why": "확인 불가"
+            },
+            {
+              "level": 2,
+              "rule": "soloRefuse",
+              "why": "확인 불가"
+            },
+            {
+              "level": 2,
+              "rule": "clients2Plus",
+              "why": "1종"
+            },
+            {
+              "level": 2,
+              "rule": "noAnomaly90d",
+              "why": "확인 불가"
+            }
+          ],
+          "disclosedCount": 1
+        },
+        "2026-12-01": {
+          "items": {
+            "rpcProviders": {
+              "status": "undisclosed",
+              "summary": null,
+              "note": null,
+              "source": null,
+              "date": null,
+              "quote": null
+            },
+            "failover": {
+              "status": "undisclosed",
+              "summary": null,
+              "note": null,
+              "source": null,
+              "date": null,
+              "quote": null
+            },
+            "keyCustody": {
+              "status": "undisclosed",
+              "summary": null,
+              "note": null,
+              "source": null,
+              "date": null,
+              "quote": null
+            },
+            "client": {
+              "status": "disclosed",
+              "summary": "zkBridge 증명기 1종(2024년 설명).",
+              "note": null,
+              "source": "https://web.archive.org/web/20240424165823/https://docs.layerzero.network/v2/developers/evm/technical-reference/dvn-addresses",
+              "date": "2024-04-24",
+              "quote": "A trustless and efficient DVN powered by Polyhedra's zkBridge."
+            },
+            "cloudRegion": {
+              "status": "undisclosed",
+              "summary": null,
+              "note": null,
+              "source": null,
+              "date": null,
+              "quote": null
+            },
+            "soloPolicy": {
+              "status": "undisclosed",
+              "summary": null,
+              "note": null,
+              "source": null,
+              "date": null,
+              "quote": null
+            }
+          },
+          "interp": {
+            "rpc3Plus": null,
+            "haltOnFailure": null,
+            "soloRefuse": null,
+            "clients2Plus": false,
+            "noAnomaly90d": null
+          },
+          "interpNotes": {},
+          "quorum": null,
+          "signers": null,
+          "quorumNote": "다중 서명 컨트랙트가 아니라 서명 수를 읽을 수 없다.",
+          "grade": 0,
+          "unmet": [
+            {
+              "level": 1,
+              "rule": "core",
+              "item": "rpcProviders",
+              "why": "미공개"
+            },
+            {
+              "level": 1,
+              "rule": "core",
+              "item": "failover",
+              "why": "미공개"
+            },
+            {
+              "level": 1,
+              "rule": "core",
+              "item": "keyCustody",
+              "why": "미공개"
+            },
+            {
+              "level": 1,
+              "rule": "rpc3Plus",
+              "why": "확인 불가"
+            },
+            {
+              "level": 1,
+              "rule": "haltOnFailure",
+              "why": "확인 불가"
+            },
+            {
+              "level": 1,
+              "rule": "quorum",
+              "why": "확인 불가"
+            },
+            {
+              "level": 2,
+              "rule": "soloRefuse",
+              "why": "확인 불가"
+            },
+            {
+              "level": 2,
+              "rule": "clients2Plus",
+              "why": "1종"
+            },
+            {
+              "level": 2,
+              "rule": "noAnomaly90d",
+              "why": "확인 불가"
+            }
+          ],
+          "disclosedCount": 1
+        }
+      }
+    }
+  ]
+}

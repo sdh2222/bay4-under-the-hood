@@ -1,0 +1,93 @@
+{
+  "_about": "Readings taken by a person from disclosures.json (research of 2026-12-01). Korean summaries are what the site shows; source, date and quote come from disclosures.json. null = the sources do not say. Grade rules never guess beyond this file.",
+  "operators": [
+    {
+      "key": "LayerZero Labs",
+      "label": "LayerZero Labs",
+      "address": "0x589dedbd617e0cbcb916a9223f4d1300c294236b",
+      "snapshots": {
+        "2026-04-17": {
+          "summary": {},
+          "notes": {
+            "soloPolicy": "공개 문서에는 없음. 사고 보고서에 따르면 당시에는 앱 설정과 무관하게 확인을 제출했고, Kelp의 1/1 경로에서도 단독으로 확인했다(온체인 기록 일치).",
+            "failover": "당시 외부 RPC가 끊기면 내부 노드로 전환하는 설계였다는 사실은 사고 후 4월 19일 성명에서 처음 공개됐다."
+          },
+          "interp": { "rpc3Plus": null, "haltOnFailure": null, "soloRefuse": false, "clients2Plus": null, "noAnomaly90d": true },
+          "interpNotes": { "noAnomaly90d": "Kelp 경로(nonce 290~307)에서만 관측. 다른 경로는 보지 않았다." },
+          "quorum": null,
+          "quorumNote": "4월 시점 값은 무료 RPC가 과거 상태 조회를 막아 읽지 못했다."
+        },
+        "2026-12-01": {
+          "summary": {
+            "rpcProviders": "내부 노드와 외부 업체 RPC의 합의(쿼럼)를 요구한다. 업체 이름과 필요 응답 수는 밝히지 않았다.",
+            "client": "TypeScript 클라이언트 Gasolina 1종을 운용한다. Rust 클라이언트는 발표만 됐다.",
+            "soloPolicy": "유일한 필수 검증자로 지정된 경로에서는 확인을 거부한다."
+          },
+          "notes": {
+            "failover": "사고 당시의 내부 노드 전환은 공개됐지만, 지금 합의가 실패하면 어떻게 하는지는 밝히지 않았다.",
+            "keyCustody": "보고서는 키를 LayerZero Labs가 보관한다고만 쓴다. HSM, KMS 같은 방식은 없다.",
+            "cloudRegion": "오염된 RPC 노드가 Google Cloud의 두 지역에 있었다는 것만 나온다. 지금 운영 환경은 밝히지 않았다."
+          },
+          "interp": { "rpc3Plus": null, "haltOnFailure": null, "soloRefuse": true, "clients2Plus": false, "noAnomaly90d": null },
+          "interpNotes": { "rpc3Plus": "합의는 요구하지만 몇 곳의 응답이 일치해야 하는지는 없다.", "noAnomaly90d": "최근 90일을 보는 수집은 아직 하지 않았다." },
+          "quorum": 2,
+          "signers": 3
+        }
+      }
+    },
+    {
+      "key": "Google Cloud",
+      "label": "Google Cloud",
+      "address": "0xd56e4eab23cb81f43168f9f45211eb027b9ac7cc",
+      "snapshots": {
+        "2026-04-17": { "summary": {}, "interp": { "rpc3Plus": null, "haltOnFailure": null, "soloRefuse": null, "clients2Plus": null, "noAnomaly90d": null }, "quorum": null },
+        "2026-12-01": { "summary": {}, "interp": { "rpc3Plus": null, "haltOnFailure": null, "soloRefuse": null, "clients2Plus": null, "noAnomaly90d": null }, "quorum": 2, "signers": 3 }
+      }
+    },
+    {
+      "key": "Nethermind",
+      "label": "Nethermind (현재 표시: Twinstake)",
+      "address": "0xa59ba433ac34d2927232918ef5b2eaafcf130ba5",
+      "snapshots": {
+        "2026-04-17": { "summary": { "cloudRegion": "Google Cloud의 여러 가용 영역(2024년 LayerZero 문서 설명)." }, "interp": { "rpc3Plus": null, "haltOnFailure": null, "soloRefuse": null, "clients2Plus": null, "noAnomaly90d": null }, "quorum": null },
+        "2026-12-01": { "summary": {}, "interp": { "rpc3Plus": null, "haltOnFailure": null, "soloRefuse": null, "clients2Plus": null, "noAnomaly90d": null }, "quorum": 1, "signers": 2 }
+      }
+    },
+    {
+      "key": "Horizen Labs",
+      "label": "Horizen",
+      "address": "0x380275805876ff19055ea900cdb2b46a94ecf20d",
+      "snapshots": {
+        "2026-04-17": { "summary": {}, "interp": { "rpc3Plus": null, "haltOnFailure": null, "soloRefuse": null, "clients2Plus": null, "noAnomaly90d": null }, "quorum": null },
+        "2026-12-01": { "summary": {}, "interp": { "rpc3Plus": null, "haltOnFailure": null, "soloRefuse": null, "clients2Plus": null, "noAnomaly90d": null }, "quorum": 2, "signers": 2 }
+      }
+    },
+    {
+      "key": "Deutsche Telekom MMS",
+      "label": "Deutsche Telekom",
+      "address": "0x373a6e5c0c4e89e24819f00aa37ea370917aaff4",
+      "snapshots": {
+        "2026-04-17": { "summary": { "cloudRegion": "Open Telekom Cloud, 독일과 네덜란드 데이터센터." }, "interp": { "rpc3Plus": null, "haltOnFailure": null, "soloRefuse": null, "clients2Plus": null, "noAnomaly90d": null }, "quorum": null },
+        "2026-12-01": { "summary": { "cloudRegion": "Open Telekom Cloud, 독일과 네덜란드 데이터센터." }, "interp": { "rpc3Plus": null, "haltOnFailure": null, "soloRefuse": null, "clients2Plus": null, "noAnomaly90d": null }, "quorum": 1, "signers": 1 }
+      }
+    },
+    {
+      "key": "Canary",
+      "label": "Canary",
+      "address": "0xa4fe5a5b9a846458a70cd0748228aed3bf65c2cd",
+      "snapshots": {
+        "2026-04-17": { "summary": { "client": "자체 Go 클라이언트 1종(Gasolina 아님).", "keyCustody": "HSM 키, AWS Nitro 신뢰 실행 환경.", "cloudRegion": "AWS Nitro Enclaves, 지역 미공개." }, "interp": { "rpc3Plus": null, "haltOnFailure": null, "soloRefuse": null, "clients2Plus": false, "noAnomaly90d": null }, "quorum": null },
+        "2026-12-01": { "summary": { "rpcProviders": "독립 RPC 업체들의 K-of-N 합의. K와 N은 밝히지 않았다.", "client": "자체 Go 클라이언트 1종.", "keyCustody": "HSM 키, AWS Nitro 신뢰 실행 환경.", "cloudRegion": "AWS Nitro, 지역 미공개." }, "interp": { "rpc3Plus": null, "haltOnFailure": null, "soloRefuse": null, "clients2Plus": false, "noAnomaly90d": null }, "quorum": 1, "signers": 1 }
+      }
+    },
+    {
+      "key": "Polyhedra (zkBridge / zkLightClient)",
+      "label": "Polyhedra",
+      "address": "0x8ddf05f9a5c488b4973897e278b58895bf87cb24",
+      "snapshots": {
+        "2026-04-17": { "summary": { "client": "zkBridge 증명기 1종(증명 기반 검증자)." }, "interp": { "rpc3Plus": null, "haltOnFailure": null, "soloRefuse": null, "clients2Plus": false, "noAnomaly90d": null }, "quorum": null },
+        "2026-12-01": { "summary": { "client": "zkBridge 증명기 1종(2024년 설명)." }, "interp": { "rpc3Plus": null, "haltOnFailure": null, "soloRefuse": null, "clients2Plus": false, "noAnomaly90d": null }, "quorum": null, "quorumNote": "다중 서명 컨트랙트가 아니라 서명 수를 읽을 수 없다." }
+      }
+    }
+  ]
+}

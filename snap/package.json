@@ -1,0 +1,53 @@
+{
+  "name": "@bay4/losscap-snap",
+  "version": "0.1.0",
+  "description": "Shows the sandwich loss cap of a Uniswap swap (Universal Router V2, V3 and V4 hops, or V2 Router02) on Ethereum, Base, Arbitrum, Optimism and Polygon before you sign it.",
+  "keywords": [
+    "metamask",
+    "snap",
+    "transaction-insight",
+    "uniswap",
+    "sandwich",
+    "slippage"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sdh2222/bay4-under-the-hood.git",
+    "directory": "snap"
+  },
+  "main": "./dist/bundle.js",
+  "files": [
+    "dist/",
+    "images/",
+    "snap.manifest.json"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "scripts": {
+    "build": "mm-snap build",
+    "serve": "mm-snap serve",
+    "start": "mm-snap watch",
+    "fork": "sh scripts/fork.sh",
+    "test": "mm-snap build && NODE_OPTIONS=--experimental-vm-modules jest",
+    "prepublishOnly": "mm-snap build"
+  },
+  "dependencies": {
+    "@metamask/snaps-sdk": "13.0.0"
+  },
+  "devDependencies": {
+    "@bay4/losscap": "workspace:*",
+    "@jest/globals": "^30.5.2",
+    "@metamask/snaps-cli": "^8.4.1",
+    "@metamask/snaps-jest": "^10.2.4",
+    "expect": "^30.5.2",
+    "jest": "^30.5.2",
+    "ts-jest": "^29.4.15",
+    "typescript": "^5",
+    "viem": "^2"
+  },
+  "engines": {
+    "node": ">=24.9"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "@bay4/dvn-grade",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "collect": "tsx src/cli.ts",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@bay4/lzcheck": "workspace:*",
+    "viem": "^2"
+  },
+  "devDependencies": {
+    "tsx": "^4",
+    "vitest": "^3"
+  }
+}
