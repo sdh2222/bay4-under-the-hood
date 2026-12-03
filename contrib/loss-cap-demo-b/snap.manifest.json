@@ -1,0 +1,21 @@
+{
+  "version": "0.1.0",
+  "description": "Displays the estimated slippage loss cap for Uniswap V2 swaps.",
+  "proposedName": "Swap Loss Cap",
+  "source": {
+    "shasum": "9ls8n4U4KbbK7Qj6ycFl5YBq7x4Tij3XI8yf57FnIrg=",
+    "location": {
+      "npm": {
+        "filePath": "snap-dist/bundle.js",
+        "packageName": "loss-cap-demo-b",
+        "registry": "https://registry.npmjs.org/"
+      }
+    }
+  },
+  "initialPermissions": {
+    "endowment:transaction-insight": {},
+    "endowment:ethereum-provider": {}
+  },
+  "platformVersion": "6.24.0",
+  "manifestVersion": "0.1"
+}

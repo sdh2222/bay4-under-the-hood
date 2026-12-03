@@ -1,0 +1,24 @@
+{
+  "name": "loss-cap-demo-b",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "snap:build": "node ./node_modules/@metamask/snaps-cli/dist/main.cjs build",
+    "snap:dev": "node ./node_modules/@metamask/snaps-cli/dist/main.cjs watch",
+    "typecheck": "tsc",
+    "test": "node scripts/check.mjs"
+  },
+  "dependencies": {
+    "viem": "^2.21.0"
+  },
+  "devDependencies": {
+    "@metamask/snaps-cli": "^8.0.0",
+    "@metamask/snaps-sdk": "^6.0.0",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.5"
+  }
+}
