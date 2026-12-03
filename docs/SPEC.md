@@ -219,6 +219,16 @@ Henry 요청(12/2): 발표 자료가 아니라 따로 쓸 수 있는 실전 도�
 - [x] 임의의 경로(출발 체인, 도착 체인, OApp, nonce 범위)에서 검증자별 확인 시간과 이상을 모은다 (Arbitrum→Ethereum Kelp `--last 10`: 40건 모두 정상, 중앙값 27초, 12/2. 테스트 33개 통과)
 - [x] `--preset kelp`가 기존 `dvn-kelp.json`을 다시 만든다 (메시지, 확인, 분류, 지표 동일. 시간에 따라 바뀌는 값만 다름, 12/2)
 
+### P-A3. 온체인 행동 지표 (`dvn-grade`, 페이지 `/dvn/grades`)
+
+공개 항목 등급은 전원 0이라 운영자 사이 차이가 드러나지 않는다. 온체인에서 읽히는 행동으로 보탠다.
+
+- [x] 등급 대상 운영자의 검증자 컨트랙트를 활성 EVM 체인 전부에서 읽어 `quorum()`, `signerSize()`를 모은다 (`signers`, 508개 중 495개, 99개 체인, 12/3). 결과: Nethermind(Twinstake) 1-of-2, Deutsche Telekom 1-of-1, Canary 1-of-1이 모든 체인에서 서명 하나로 확인한다. 체인별 값은 이더리움과 같다
+- [x] 서명자, 필요 서명 수 변경 이력(UpdateSigner, UpdateQuorum)을 체인별로 읽는다 (Nodit searchEvents, `NODIT_API_KEY`, 7개 체인. Kaia는 Nodit 색인에서 못 찾음, 12/3). 결과: LayerZero Labs 마지막 서명자 변경 2026-05-08, Nethermind 2026-10-15, Canary 2026-11-30. Horizen, Google, Deutsche Telekom은 배포 후 변경 없음. Nodit RPC의 eth_getLogs는 1,000블록 제한이라 이력에 쓰지 않는다
+- [x] 서명 키 재사용: `getSigners()`와 UpdateSigner 이벤트에서 나온 주소 15개를 모든 컨트랙트에 `signers(addr)`로 Multicall3 한 번에 대조한다 (12/3). 결과: 운영자마다 모든 체인에서 같은 키로 서명한다(LayerZero Labs 키 3개가 91개 체인, Canary 키 1개가 87개 체인, Deutsche Telekom 키 1개가 49개 체인). 두 운영자가 같은 키를 쓰는 경우는 없다. Google은 배포 때 넣은 서명자만 있고 `getSigners()`가 없어 읽을 수 없다
+- [x] 경로 기록 여러 개를 모아 검증자별 지연과 "같은 메시지의 첫 확인 대비 늦음"을 낸다 (`latency`, 12/3)
+- [x] 경로 수집기가 `NODIT_API_KEY`가 있으면 노딧 RPC를 먼저 고르고 로그를 1,000블록 단위로 읽는다(공개 RPC는 100블록). 기록에 남는 RPC 주소의 키는 `<key>`로 가린다 (12/3)
+
 ### P-B. 손실 상한 Snap 실전판 (`snap/`)
 
 - [x] Uniswap Universal Router(V2, V3 exact-in)를 읽는다 (losscap 50, snap 12 테스트. 메인넷 실제 거래 37건 중 27건 정확 일치, 7건 10bps 안, 12/2)

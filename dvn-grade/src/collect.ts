@@ -212,6 +212,8 @@ export async function collectPathway(o: CollectOptions): Promise<CoreResult> {
   const { log } = o;
   const src = new RpcClient(o.src.key, o.srcRpc);
   const dst = new RpcClient(o.dst.key, o.dstRpc);
+  // chunk size for destination log scans: 100 blocks on free public RPCs, 1,000 on Nodit
+  const SPAN = dst.logSpan;
   const srcEid = o.src.eid;
   const dstEid = o.dst.eid;
 
@@ -396,14 +398,14 @@ export async function collectPathway(o: CollectOptions): Promise<CoreResult> {
     const k = `${lib}:${c}`;
     let chunk = chunkCache.get(k);
     if (!chunk) {
-      chunk = await dst.getLogs(lib, PAYLOAD_VERIFIED_TOPIC0, c, Math.min(c + MAX_LOG_SPAN - 1, dstLatest));
+      chunk = await dst.getLogs(lib, PAYLOAD_VERIFIED_TOPIC0, c, Math.min(c + SPAN - 1, dstLatest));
       chunkCache.set(k, chunk);
     }
     return chunk;
   }
   async function payloadVerified(lib: Hex, fromBlock: number, toBlock: number): Promise<RpcLog[]> {
     const out: RpcLog[] = [];
-    for (let c = Math.floor(fromBlock / MAX_LOG_SPAN) * MAX_LOG_SPAN; c <= toBlock; c += MAX_LOG_SPAN) {
+    for (let c = Math.floor(fromBlock / SPAN) * SPAN; c <= toBlock; c += SPAN) {
       for (const l of await chunkLogs(lib, c)) {
         const b = Number(BigInt(l.blockNumber));
         if (b >= fromBlock && b <= toBlock && !l.removed) out.push(l);
@@ -456,9 +458,9 @@ export async function collectPathway(o: CollectOptions): Promise<CoreResult> {
       }
     } else {
       // chunk by chunk; stop once every listed DVN has verified the real packet
-      let c = Math.floor(w.fromBlock / MAX_LOG_SPAN) * MAX_LOG_SPAN;
-      for (; c <= w.toBlock; c += MAX_LOG_SPAN) {
-        const end = Math.min(c + MAX_LOG_SPAN - 1, w.toBlock);
+      let c = Math.floor(w.fromBlock / SPAN) * SPAN;
+      for (; c <= w.toBlock; c += SPAN) {
+        const end = Math.min(c + SPAN - 1, w.toBlock);
         for (const lib of scanLibs) {
           const logs = await payloadVerified(lib, Math.max(c, w.fromBlock), end);
           count += logs.length;

@@ -3,7 +3,7 @@
 
 import { PACKET_SENT_TOPIC0, PAYLOAD_VERIFIED_TOPIC0 } from "./packet.js";
 import { chainLabel } from "./registry.js";
-import { isoUtc } from "./rpc.js";
+import { isoUtc, logSpanFor } from "./rpc.js";
 import type { CoreMessage, CoreResult } from "./collect.js";
 import { dvnMetrics, messageDvns, type SumMessage } from "./summary.js";
 import { dvnEntry, type Registry } from "@bay4/lzcheck";
@@ -215,7 +215,7 @@ export function buildReport(r: CoreResult, reg: Registry, command: string) {
       ...(r.senderFrom === "peers" ? [`${r.dstRpc} eth_call OApp(${r.receiver}).peers(${r.src.eid})`] : []),
       `${r.dstRpc} eth_call EndpointV2(${r.dst.endpointV2}).getReceiveLibrary(${r.receiver}, ${r.src.eid})`,
       `${r.dstRpc} eth_call ReceiveLib.getUlnConfig(${r.receiver}, ${r.src.eid}) at each message's send block and the configHistory blocks`,
-      `${r.dstRpc} eth_getLogs address=${r.scanLibs.join("|")} topic0=${PAYLOAD_VERIFIED_TOPIC0} (PayloadVerified) in 100-block chunks`,
+      `${r.dstRpc} eth_getLogs address=${r.scanLibs.join("|")} topic0=${PAYLOAD_VERIFIED_TOPIC0} (PayloadVerified) in ${logSpanFor(r.dstRpc)}-block chunks`,
       ...(cc && !cc.keyMissing
         ? [`https://api.etherscan.io/v2/api?chainid=${r.dst.chainId}&module=logs&action=getLogs&address=${cc.address}&topic0=${PAYLOAD_VERIFIED_TOPIC0}&fromBlock=${cc.window.fromBlock}&toBlock=${cc.window.toBlock}&page=1&offset=1000&apikey=$ETHERSCAN_API_KEY (in 100-block ranges)`]
         : []),

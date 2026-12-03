@@ -10,19 +10,22 @@ import { KELP_COMMAND, runKelp } from "./kelp.js";
 import { loadRegistry, resolvePathway } from "./registry.js";
 import { buildReport } from "./report.js";
 import { pickRpc } from "./rpcpick.js";
+import { envKey } from "./env.js";
+import { redactKeys } from "./rpc.js";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const PKG_ROOT = resolve(here, "..");
 const REPO_ROOT = resolve(PKG_ROOT, "..");
 export const KELP_OUT = resolve(REPO_ROOT, "site", "public", "data", "dvn-kelp.json");
 
-const log = (s: string) => console.error(`[collect] ${s}`);
+const log = (s: string) => console.error(`[collect] ${redactKeys(s)}`);
 /** pnpm runs the script from dvn-grade/; resolve user paths against where the command was typed. */
 const userPath = (p: string) => resolve(process.env.INIT_CWD ?? process.cwd(), p);
 
 function write(file: string, json: unknown) {
   mkdirSync(dirname(file), { recursive: true });
-  writeFileSync(file, JSON.stringify(json, null, 2) + "\n");
+  // RPC URLs land in the record (rpc, sources); keys in them are replaced before writing
+  writeFileSync(file, redactKeys(JSON.stringify(json, null, 2)) + "\n");
   log(`wrote ${file}`);
 }
 
@@ -60,8 +63,9 @@ export async function main(argv: string[]): Promise<number> {
 
     const { src, dst } = resolvePathway(registry, args.src, args.dst);
     log(`pathway ${src.key} (eid ${src.eid}) -> ${dst.key} (eid ${dst.eid}), receiver ${args.receiver}`);
-    const srcRpc = await pickRpc(src, args.srcRpcs, "--src-rpc", log);
-    const dstRpc = await pickRpc(dst, args.dstRpcs, "--dst-rpc", log);
+    const noditKey = envKey("NODIT_API_KEY");
+    const srcRpc = await pickRpc(src, args.srcRpcs, "--src-rpc", log, noditKey);
+    const dstRpc = await pickRpc(dst, args.dstRpcs, "--dst-rpc", log, noditKey);
     const r = await collectPathway({
       registry,
       src,
@@ -94,7 +98,7 @@ export async function main(argv: string[]): Promise<number> {
       console.error(e.message + "\n\n" + USAGE);
       return 2;
     }
-    console.error(`[collect] failed: ${e instanceof Error ? e.message : String(e)}`);
+    console.error(`[collect] failed: ${redactKeys(e instanceof Error ? e.message : String(e))}`);
     return 1;
   }
 }

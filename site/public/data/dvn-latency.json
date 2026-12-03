@@ -1,0 +1,493 @@
+{
+  "asOf": "2026-12-03",
+  "note": "Delay: seconds from the send on the source chain to the DVN's PayloadVerified on the destination chain. Lag: seconds behind the first assigned DVN that verified the same message. Every assigned DVN waits for the same block confirmations, so lag compares operators on equal terms; delay mostly reflects the pathway's confirmation setting.",
+  "command": "pnpm --filter @bay4/dvn-grade latency kelp-arb.json stg-arb.json stg-base.json stg-poly.json stg-avax.json usdt0-arb.json usdt0-poly.json",
+  "pathways": [
+    {
+      "label": "Kelp DAO · Arbitrum → Ethereum",
+      "srcChain": "Arbitrum",
+      "dstChain": "Ethereum",
+      "srcEid": 30110,
+      "dstEid": 30101,
+      "oapp": "0x85d456b2dff1fd8245387c0bfb64dfb700e98ef3",
+      "oappName": "Kelp DAO",
+      "messages": 50,
+      "confirmations": [
+        64
+      ],
+      "from": "2026-09-29T19:30:50Z",
+      "to": "2026-12-01T04:14:46Z",
+      "dvns": [
+        {
+          "dvn": "0xa4fe5a5b9a846458a70cd0748228aed3bf65c2cd",
+          "name": "Canary",
+          "operatorId": "canary",
+          "assigned": 50,
+          "verified": 50,
+          "delayMedianSec": 27.5,
+          "delayP95Sec": 83,
+          "lagMedianSec": 0,
+          "lagP95Sec": 48,
+          "lastCount": 5,
+          "anomalies": 0
+        },
+        {
+          "dvn": "0xd56e4eab23cb81f43168f9f45211eb027b9ac7cc",
+          "name": "Google",
+          "operatorId": "google-cloud",
+          "assigned": 50,
+          "verified": 50,
+          "delayMedianSec": 27,
+          "delayP95Sec": 83,
+          "lagMedianSec": 0,
+          "lagP95Sec": 36,
+          "lastCount": 4,
+          "anomalies": 0
+        },
+        {
+          "dvn": "0x380275805876ff19055ea900cdb2b46a94ecf20d",
+          "name": "Horizen",
+          "operatorId": "horizen-labs",
+          "assigned": 50,
+          "verified": 50,
+          "delayMedianSec": 27,
+          "delayP95Sec": 83,
+          "lagMedianSec": 0,
+          "lagP95Sec": 36,
+          "lastCount": 5,
+          "anomalies": 0
+        },
+        {
+          "dvn": "0x589dedbd617e0cbcb916a9223f4d1300c294236b",
+          "name": "LayerZero Labs",
+          "operatorId": "layerzero-labs",
+          "assigned": 50,
+          "verified": 50,
+          "delayMedianSec": 27.5,
+          "delayP95Sec": 83,
+          "lagMedianSec": 0,
+          "lagP95Sec": 36,
+          "lastCount": 8,
+          "anomalies": 0
+        }
+      ]
+    },
+    {
+      "label": "Stargate · Arbitrum → Ethereum",
+      "srcChain": "Arbitrum",
+      "dstChain": "Ethereum",
+      "srcEid": 30110,
+      "dstEid": 30101,
+      "oapp": "0x6d6620efa72948c5f68a3c8646d58c00d3f4a980",
+      "oappName": "Stargate",
+      "messages": 50,
+      "confirmations": [
+        20
+      ],
+      "from": "2026-12-02T14:34:53Z",
+      "to": "2026-12-03T02:52:24Z",
+      "dvns": [
+        {
+          "dvn": "0xf9d2c0915cac4c75b7ae359089333c8ac258e12c",
+          "name": "Canary Sponsored",
+          "operatorId": "canary-sponsored",
+          "assigned": 50,
+          "verified": 50,
+          "delayMedianSec": 18,
+          "delayP95Sec": 54,
+          "lagMedianSec": 0,
+          "lagP95Sec": 36,
+          "lastCount": 7,
+          "anomalies": 0
+        },
+        {
+          "dvn": "0x589dedbd617e0cbcb916a9223f4d1300c294236b",
+          "name": "LayerZero Labs",
+          "operatorId": "layerzero-labs",
+          "assigned": 50,
+          "verified": 50,
+          "delayMedianSec": 18,
+          "delayP95Sec": 25,
+          "lagMedianSec": 0,
+          "lagP95Sec": 12,
+          "lastCount": 4,
+          "anomalies": 0
+        },
+        {
+          "dvn": "0xa59ba433ac34d2927232918ef5b2eaafcf130ba5",
+          "name": "Twinstake",
+          "operatorId": "nethermind",
+          "assigned": 50,
+          "verified": 50,
+          "delayMedianSec": 18,
+          "delayP95Sec": 54,
+          "lagMedianSec": 0,
+          "lagP95Sec": 36,
+          "lastCount": 5,
+          "anomalies": 0
+        }
+      ]
+    },
+    {
+      "label": "Stargate · Base → Ethereum",
+      "srcChain": "Base",
+      "dstChain": "Ethereum",
+      "srcEid": 30184,
+      "dstEid": 30101,
+      "oapp": "0x6d6620efa72948c5f68a3c8646d58c00d3f4a980",
+      "oappName": "Stargate",
+      "messages": 50,
+      "confirmations": [
+        10
+      ],
+      "from": "2026-11-30T14:31:54Z",
+      "to": "2026-12-03T04:59:59Z",
+      "dvns": [
+        {
+          "dvn": "0x589dedbd617e0cbcb916a9223f4d1300c294236b",
+          "name": "LayerZero Labs",
+          "operatorId": "layerzero-labs",
+          "assigned": 50,
+          "verified": 50,
+          "delayMedianSec": 9.5,
+          "delayP95Sec": 16,
+          "lagMedianSec": 0,
+          "lagP95Sec": 0,
+          "lastCount": 1,
+          "anomalies": 0
+        },
+        {
+          "dvn": "0xa59ba433ac34d2927232918ef5b2eaafcf130ba5",
+          "name": "Twinstake",
+          "operatorId": "nethermind",
+          "assigned": 50,
+          "verified": 50,
+          "delayMedianSec": 10,
+          "delayP95Sec": 16,
+          "lagMedianSec": 0,
+          "lagP95Sec": 0,
+          "lastCount": 1,
+          "anomalies": 0
+        },
+        {
+          "dvn": "0xf9d2c0915cac4c75b7ae359089333c8ac258e12c",
+          "name": "Canary Sponsored",
+          "operatorId": "canary-sponsored",
+          "assigned": 50,
+          "verified": 50,
+          "delayMedianSec": 18.5,
+          "delayP95Sec": 31,
+          "lagMedianSec": 12,
+          "lagP95Sec": 24,
+          "lastCount": 35,
+          "anomalies": 0
+        }
+      ]
+    },
+    {
+      "label": "Stargate · Polygon → Ethereum",
+      "srcChain": "Polygon",
+      "dstChain": "Ethereum",
+      "srcEid": 30109,
+      "dstEid": 30101,
+      "oapp": "0x6d6620efa72948c5f68a3c8646d58c00d3f4a980",
+      "oappName": "Stargate",
+      "messages": 50,
+      "confirmations": [
+        120
+      ],
+      "from": "2026-09-17T11:09:16Z",
+      "to": "2026-12-02T14:32:59Z",
+      "dvns": [
+        {
+          "dvn": "0xa4fe5a5b9a846458a70cd0748228aed3bf65c2cd",
+          "name": "Canary",
+          "operatorId": "canary",
+          "assigned": 49,
+          "verified": 49,
+          "delayMedianSec": 242,
+          "delayP95Sec": 256,
+          "lagMedianSec": 0,
+          "lagP95Sec": 12,
+          "lastCount": 11,
+          "anomalies": 0
+        },
+        {
+          "dvn": "0xf9d2c0915cac4c75b7ae359089333c8ac258e12c",
+          "name": "Canary Sponsored",
+          "operatorId": "canary-sponsored",
+          "assigned": 1,
+          "verified": 1,
+          "delayMedianSec": 192,
+          "delayP95Sec": 192,
+          "lagMedianSec": 0,
+          "lagP95Sec": 0,
+          "lastCount": 0,
+          "anomalies": 0
+        },
+        {
+          "dvn": "0x589dedbd617e0cbcb916a9223f4d1300c294236b",
+          "name": "LayerZero Labs",
+          "operatorId": "layerzero-labs",
+          "assigned": 50,
+          "verified": 50,
+          "delayMedianSec": 240,
+          "delayP95Sec": 247,
+          "lagMedianSec": 0,
+          "lagP95Sec": 0,
+          "lastCount": 2,
+          "anomalies": 0
+        },
+        {
+          "dvn": "0xa59ba433ac34d2927232918ef5b2eaafcf130ba5",
+          "name": "Twinstake",
+          "operatorId": "nethermind",
+          "assigned": 50,
+          "verified": 50,
+          "delayMedianSec": 241,
+          "delayP95Sec": 251,
+          "lagMedianSec": 0,
+          "lagP95Sec": 12,
+          "lastCount": 5,
+          "anomalies": 0
+        }
+      ]
+    },
+    {
+      "label": "Stargate · Avalanche → Ethereum",
+      "srcChain": "Avalanche",
+      "dstChain": "Ethereum",
+      "srcEid": 30106,
+      "dstEid": 30101,
+      "oapp": "0x6d6620efa72948c5f68a3c8646d58c00d3f4a980",
+      "oappName": "Stargate",
+      "messages": 50,
+      "confirmations": [
+        12
+      ],
+      "from": "2026-10-20T14:07:25Z",
+      "to": "2026-12-02T18:43:42Z",
+      "dvns": [
+        {
+          "dvn": "0xa4fe5a5b9a846458a70cd0748228aed3bf65c2cd",
+          "name": "Canary",
+          "operatorId": "canary",
+          "assigned": 48,
+          "verified": 48,
+          "delayMedianSec": 24.5,
+          "delayP95Sec": 58,
+          "lagMedianSec": 0,
+          "lagP95Sec": 12,
+          "lastCount": 7,
+          "anomalies": 0
+        },
+        {
+          "dvn": "0xf9d2c0915cac4c75b7ae359089333c8ac258e12c",
+          "name": "Canary Sponsored",
+          "operatorId": "canary-sponsored",
+          "assigned": 3,
+          "verified": 3,
+          "delayMedianSec": 17,
+          "delayP95Sec": 26,
+          "lagMedianSec": 0,
+          "lagP95Sec": 0,
+          "lastCount": 0,
+          "anomalies": 0
+        },
+        {
+          "dvn": "0x589dedbd617e0cbcb916a9223f4d1300c294236b",
+          "name": "LayerZero Labs",
+          "operatorId": "layerzero-labs",
+          "assigned": 50,
+          "verified": 50,
+          "delayMedianSec": 24,
+          "delayP95Sec": 58,
+          "lagMedianSec": 0,
+          "lagP95Sec": 12,
+          "lastCount": 5,
+          "anomalies": 0
+        },
+        {
+          "dvn": "0xa59ba433ac34d2927232918ef5b2eaafcf130ba5",
+          "name": "Twinstake",
+          "operatorId": "nethermind",
+          "assigned": 50,
+          "verified": 50,
+          "delayMedianSec": 24,
+          "delayP95Sec": 58,
+          "lagMedianSec": 0,
+          "lagP95Sec": 0,
+          "lastCount": 1,
+          "anomalies": 0
+        }
+      ]
+    },
+    {
+      "label": "USDT0 · Arbitrum → Ethereum",
+      "srcChain": "Arbitrum",
+      "dstChain": "Ethereum",
+      "srcEid": 30110,
+      "dstEid": 30101,
+      "oapp": "0x6c96de32cea08842dcc4058c14d3aaad7fa41dee",
+      "oappName": "USDT0",
+      "messages": 50,
+      "confirmations": [
+        60
+      ],
+      "from": "2026-12-03T01:14:17Z",
+      "to": "2026-12-03T05:56:06Z",
+      "dvns": [
+        {
+          "dvn": "0xf9d2c0915cac4c75b7ae359089333c8ac258e12c",
+          "name": "Canary Sponsored",
+          "operatorId": "canary-sponsored",
+          "assigned": 50,
+          "verified": 50,
+          "delayMedianSec": 26.5,
+          "delayP95Sec": 33,
+          "lagMedianSec": 0,
+          "lagP95Sec": 12,
+          "lastCount": 0,
+          "anomalies": 0
+        },
+        {
+          "dvn": "0x589dedbd617e0cbcb916a9223f4d1300c294236b",
+          "name": "LayerZero Labs",
+          "operatorId": "layerzero-labs",
+          "assigned": 50,
+          "verified": 50,
+          "delayMedianSec": 26,
+          "delayP95Sec": 33,
+          "lagMedianSec": 0,
+          "lagP95Sec": 0,
+          "lastCount": 0,
+          "anomalies": 0
+        },
+        {
+          "dvn": "0x3b0531eb02ab4ad72e7a531180beef9493a00dd2",
+          "name": "USDT0",
+          "operatorId": "usdt0",
+          "assigned": 50,
+          "verified": 48,
+          "delayMedianSec": 1096.5,
+          "delayP95Sec": 1295,
+          "lagMedianSec": 1068,
+          "lagP95Sec": 1272,
+          "lastCount": 48,
+          "anomalies": 0
+        }
+      ]
+    },
+    {
+      "label": "USDT0 · Polygon → Ethereum",
+      "srcChain": "Polygon",
+      "dstChain": "Ethereum",
+      "srcEid": 30109,
+      "dstEid": 30101,
+      "oapp": "0x6c96de32cea08842dcc4058c14d3aaad7fa41dee",
+      "oappName": "USDT0",
+      "messages": 50,
+      "confirmations": [
+        32
+      ],
+      "from": "2026-12-02T13:14:55Z",
+      "to": "2026-12-03T06:14:03Z",
+      "dvns": [
+        {
+          "dvn": "0xf9d2c0915cac4c75b7ae359089333c8ac258e12c",
+          "name": "Canary Sponsored",
+          "operatorId": "canary-sponsored",
+          "assigned": 50,
+          "verified": 50,
+          "delayMedianSec": 58.5,
+          "delayP95Sec": 72,
+          "lagMedianSec": 0,
+          "lagP95Sec": 12,
+          "lastCount": 13,
+          "anomalies": 0
+        },
+        {
+          "dvn": "0x589dedbd617e0cbcb916a9223f4d1300c294236b",
+          "name": "LayerZero Labs",
+          "operatorId": "layerzero-labs",
+          "assigned": 50,
+          "verified": 50,
+          "delayMedianSec": 56,
+          "delayP95Sec": 63,
+          "lagMedianSec": 0,
+          "lagP95Sec": 0,
+          "lastCount": 2,
+          "anomalies": 0
+        },
+        {
+          "dvn": "0x3b0531eb02ab4ad72e7a531180beef9493a00dd2",
+          "name": "USDT0",
+          "operatorId": "usdt0",
+          "assigned": 50,
+          "verified": 50,
+          "delayMedianSec": 56,
+          "delayP95Sec": 63,
+          "lagMedianSec": 0,
+          "lagP95Sec": 12,
+          "lastCount": 3,
+          "anomalies": 0
+        }
+      ]
+    }
+  ],
+  "skipped": [
+    "Stargate BNB Chain → Ethereum and Stargate Optimism → Ethereum (Nodit and public RPCs do not serve state old enough for the nonce search)"
+  ],
+  "operators": [
+    {
+      "id": "canary",
+      "label": "Canary",
+      "pathways": 3,
+      "assigned": 147,
+      "verified": 147,
+      "lagMedianSec": 0,
+      "lagP95Sec": 12,
+      "lastCount": 23
+    },
+    {
+      "id": "google-cloud",
+      "label": "Google Cloud",
+      "pathways": 1,
+      "assigned": 50,
+      "verified": 50,
+      "lagMedianSec": 0,
+      "lagP95Sec": 36,
+      "lastCount": 4
+    },
+    {
+      "id": "horizen-labs",
+      "label": "Horizen",
+      "pathways": 1,
+      "assigned": 50,
+      "verified": 50,
+      "lagMedianSec": 0,
+      "lagP95Sec": 36,
+      "lastCount": 5
+    },
+    {
+      "id": "layerzero-labs",
+      "label": "LayerZero Labs",
+      "pathways": 7,
+      "assigned": 350,
+      "verified": 350,
+      "lagMedianSec": 0,
+      "lagP95Sec": 12,
+      "lastCount": 22
+    },
+    {
+      "id": "nethermind",
+      "label": "Nethermind (현재 표시: Twinstake)",
+      "pathways": 4,
+      "assigned": 200,
+      "verified": 200,
+      "lagMedianSec": 0,
+      "lagP95Sec": 12,
+      "lastCount": 12
+    }
+  ]
+}

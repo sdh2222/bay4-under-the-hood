@@ -2,7 +2,8 @@
 // Many public RPCs in the registry can do neither, so each registry candidate is probed once, without retries.
 
 import type { Hex } from "viem";
-import { RpcClient, MAX_LOG_SPAN } from "./rpc.js";
+import { RpcClient, MAX_LOG_SPAN, redactKeys } from "./rpc.js";
+import { NODIT_HOSTS } from "./signers.js";
 import type { EvmChain } from "./registry.js";
 
 /** EndpointV2.eid() */
@@ -14,7 +15,7 @@ export interface PickedRpc {
   rejected: { url: string; why: string }[];
 }
 
-const brief = (e: unknown) => (e instanceof Error ? e.message : String(e)).replace(/\s+/g, " ").slice(0, 140);
+const brief = (e: unknown) => redactKeys((e instanceof Error ? e.message : String(e)).replace(/\s+/g, " ")).slice(0, 140);
 
 export async function probeRpc(chain: EvmChain, url: string): Promise<string | null> {
   const c = new RpcClient(chain.key, url, 100, 0);
@@ -24,28 +25,39 @@ export async function probeRpc(chain: EvmChain, url: string): Promise<string | n
     const old = Math.max(1, Math.floor(latest / 2));
     await c.call(chain.endpointV2, EID_SELECTOR, old, 0);
     const to = Math.max(0, latest - 10);
-    await c.getLogs(chain.endpointV2, "0x0000000000000000000000000000000000000000000000000000000000000000" as Hex, Math.max(0, to - MAX_LOG_SPAN + 1), to, 0);
+    await c.getLogs(chain.endpointV2, "0x0000000000000000000000000000000000000000000000000000000000000000" as Hex, Math.max(0, to - c.logSpan + 1), to, 0);
     return null;
   } catch (e) {
     return brief(e);
   }
 }
 
-/** Given URLs are used as is (first one). Otherwise the first registry RPC that passes the probe. */
-export async function pickRpc(chain: EvmChain, given: string[], flag: string, log: (s: string) => void): Promise<PickedRpc> {
+/** Nodit RPC URL for a chain, or null when no key is set or Nodit does not serve the chain. */
+export function noditUrl(chain: EvmChain, key: string | null): string | null {
+  const host = NODIT_HOSTS[chain.chainId];
+  return key && host ? `https://${host}.nodit.io/${key}` : null;
+}
+
+/**
+ * Given URLs are used as is (first one). Otherwise Nodit first when a key is set (archive state and
+ * 1,000-block logs), then the first registry RPC that passes the probe.
+ */
+export async function pickRpc(chain: EvmChain, given: string[], flag: string, log: (s: string) => void, noditKey: string | null = null): Promise<PickedRpc> {
   if (given.length) return { url: given[0], how: "given", rejected: [] };
   const rejected: PickedRpc["rejected"] = [];
-  for (const url of chain.rpcs) {
+  const nodit = noditUrl(chain, noditKey);
+  for (const url of nodit ? [nodit, ...chain.rpcs] : chain.rpcs) {
     const why = await probeRpc(chain, url);
+    const shown = redactKeys(url);
     if (why === null) {
-      log(`${chain.key}: RPC ${url} (archive eth_call + ${MAX_LOG_SPAN}-block getLogs ok)`);
+      log(`${chain.key}: RPC ${shown} (archive eth_call + ${new RpcClient(chain.key, url).logSpan}-block getLogs ok)`);
       return { url, how: "probed", rejected };
     }
-    log(`${chain.key}: RPC ${url} skipped: ${why}`);
-    rejected.push({ url, why });
+    log(`${chain.key}: RPC ${shown} skipped: ${why}`);
+    rejected.push({ url: shown, why });
   }
   throw new Error(
     `${chain.key}: none of the ${chain.rpcs.length} registry RPCs serves both historical eth_call and ${MAX_LOG_SPAN}-block eth_getLogs; ` +
-      `pass an archive RPC with ${flag}`,
+      `pass an archive RPC with ${flag} or set NODIT_API_KEY`,
   );
 }
