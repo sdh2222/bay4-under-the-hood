@@ -7,7 +7,7 @@ Live site: https://under-the-hood-bay.vercel.app
 | Tool | What it does | Web | CLI / package |
 | --- | --- | --- | --- |
 | OApp DVN Audit | Reads a LayerZero V2 OApp's send and receive DVN config on every connected chain. Flags single-DVN pathways, default inheritance, send/receive mismatches and single-key admins. | `/dvn` | `packages/lzcheck` |
-| DVN grades | Grades DVN operators on public disclosures. Records per-pathway verification history. | `/dvn/grades` | `packages/dvnrules`, `dvn-grade` |
+| DVN grades | Grades DVN operators on public disclosures. Records per-pathway verification history, reads each operator's signer quorum on every chain, and compares verification lag across pathways. | `/dvn/grades` | `packages/dvnrules`, `dvn-grade` |
 | Swap Loss Cap | MetaMask Snap that shows the maximum sandwich loss allowed by a Uniswap swap's slippage before signing. Covers Router02 and Universal Router V2/V3/V4 on 5 chains. | `/snap` | `packages/losscap`, `snap` |
 | Approval Audit | Lists live ERC-20 allowances granted by any contract, such as a bot, vault or router, ranked by spender risk. | `/approvals` | `approvals` |
 
@@ -30,8 +30,15 @@ pnpm --filter @bay4/lzcheck check 0x85d456b2dff1fd8245387c0bfb64dfb700e98ef3 --c
 # Same OApp at a past block (home chain only)
 pnpm --filter @bay4/lzcheck check 0x85d456b2dff1fd8245387c0bfb64dfb700e98ef3 --chain ethereum --only unichain --block 24908274
 
-# Pathway verification record
+# Pathway verification record (with NODIT_API_KEY set, Nodit RPCs are picked first and logs are read in 1,000-block chunks)
 pnpm --filter @bay4/dvn-grade collect --src arbitrum --dst ethereum --receiver 0x85d456b2dff1fd8245387c0bfb64dfb700e98ef3 --last 10
+
+# Signer quorum of every graded DVN operator on every active EVM chain -> site/public/data/dvn-signers.json
+# Optional NODIT_API_KEY (env or .env) adds Nodit RPCs and the UpdateSigner/UpdateQuorum history.
+pnpm --filter @bay4/dvn-grade signers
+
+# Pool pathway records into per-DVN delay and lag -> site/public/data/dvn-latency.json
+pnpm --filter @bay4/dvn-grade latency rec-a.json rec-b.json
 
 # Approval audit. Set ETHERSCAN_API_KEY for full history.
 pnpm --filter @bay4/approvals run audit 0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D --chain ethereum --json out.json

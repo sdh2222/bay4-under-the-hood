@@ -5,7 +5,9 @@
   "type": "module",
   "scripts": {
     "collect": "tsx src/cli.ts",
-    "test": "vitest run"
+    "test": "vitest run",
+    "signers": "tsx src/signers-cli.ts",
+    "latency": "tsx src/latency-cli.ts"
   },
   "dependencies": {
     "@bay4/lzcheck": "workspace:*",

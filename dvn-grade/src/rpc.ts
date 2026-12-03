@@ -19,6 +19,13 @@ const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const toHex = (n: number) => "0x" + n.toString(16);
 
 export const MAX_LOG_SPAN = 100;
+/** Nodit's RPC serves eth_getLogs over 1,000 blocks on the free plan. */
+export const NODIT_LOG_SPAN = 1000;
+
+export const isNodit = (url: string) => /\.nodit\.io\//.test(url);
+export const logSpanFor = (url: string) => (isNodit(url) ? NODIT_LOG_SPAN : MAX_LOG_SPAN);
+/** Hide API keys that sit in RPC URL paths (Nodit) before anything is printed or written. */
+export const redactKeys = (s: string) => s.replace(/(\.nodit\.io\/)[A-Za-z0-9_-]+/g, "$1<key>");
 
 export class RpcClient {
   calls = 0;
@@ -28,12 +35,17 @@ export class RpcClient {
   // known (block, timestamp) points, kept sorted by block, used to bracket time searches
   private known: { n: number; ts: number }[] = [];
 
+  /** widest eth_getLogs block span this RPC serves */
+  readonly logSpan: number;
+
   constructor(
     readonly chain: string,
     readonly url: string,
     private readonly minIntervalMs = 150,
     private readonly retries = 7,
-  ) {}
+  ) {
+    this.logSpan = logSpanFor(url);
+  }
 
   private async throttle() {
     const wait = this.lastAt + this.minIntervalMs - Date.now();
@@ -84,7 +96,7 @@ export class RpcClient {
   }
 
   async getLogs(address: Hex, topic0: Hex, fromBlock: number, toBlock: number, retries = this.retries): Promise<RpcLog[]> {
-    if (toBlock - fromBlock + 1 > MAX_LOG_SPAN) throw new Error(`log span ${fromBlock}-${toBlock} exceeds ${MAX_LOG_SPAN}`);
+    if (toBlock - fromBlock + 1 > this.logSpan) throw new Error(`log span ${fromBlock}-${toBlock} exceeds ${this.logSpan}`);
     const logs = await this.request<RpcLog[]>(
       "eth_getLogs",
       [{ address, topics: [topic0], fromBlock: toHex(fromBlock), toBlock: toHex(toBlock) }],
