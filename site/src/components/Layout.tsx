@@ -5,6 +5,7 @@ const LINKS = [
   { to: "/dvn", label: "DVN Audit" },
   { to: "/snap", label: "Loss Cap Snap" },
   { to: "/approvals", label: "Approval Audit" },
+  { to: "/bot-audit", label: "Bot Defense Audit" },
 ];
 
 export default function Layout() {
