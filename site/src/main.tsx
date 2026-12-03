@@ -10,6 +10,7 @@ import Snap from "./pages/Snap";
 import SnapDemo from "./pages/SnapDemo";
 import Approvals from "./pages/Approvals";
 import Bot from "./pages/Bot";
+import BotAudit from "./pages/BotAudit";
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
@@ -24,6 +25,7 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
           <Route path="approvals" element={<Approvals />} />
           <Route path="approvals/fork-checks" element={<Bot />} />
           <Route path="bot" element={<Navigate to="/approvals/fork-checks" replace />} />
+          <Route path="bot-audit" element={<BotAudit />} />
           <Route path="*" element={<Home />} />
         </Route>
       </Routes>
