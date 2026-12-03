@@ -7,7 +7,7 @@ Live site: https://under-the-hood-bay.vercel.app
 | Tool | What it does | Web | CLI / package |
 | --- | --- | --- | --- |
 | OApp DVN Audit | Reads a LayerZero V2 OApp's send and receive DVN config on every connected chain. Flags single-DVN pathways, default inheritance, send/receive mismatches and single-key admins. | `/dvn` | `packages/lzcheck` |
-| DVN grades | Grades DVN operators on public disclosures. Records per-pathway verification history, reads each operator's signer quorum on every chain, and compares verification lag across pathways. | `/dvn/grades` | `packages/dvnrules`, `dvn-grade` |
+| DVN evaluation | Compares 17 metrics across disclosures, signer resilience, pathway performance and evidence coverage. Supports metric ordering, pathway selection and sample thresholds alongside the original disclosure grades. | `/dvn/grades` | `packages/dvnrules`, `dvn-grade` |
 | Swap Loss Cap | MetaMask Snap that shows the maximum sandwich loss allowed by a Uniswap swap's slippage before signing. Covers Router02 and Universal Router V2/V3/V4 on 5 chains. | `/snap` | `packages/losscap`, `snap` |
 | Approval Audit | Lists live ERC-20 allowances granted by any contract, such as a bot, vault or router, ranked by spender risk. | `/approvals` | `approvals` |
 
@@ -62,6 +62,7 @@ Open a pull request against `main`; direct pushes are blocked. CI (`test`: all p
 
 ## Docs
 
+- `dvn-grade/research/metrics.md`: DVN metric definitions, official references, comparison limits and next collection steps
 - `docs/SPEC.md`: scope and acceptance rows, including open items for the team
 - `docs/PLAN.md`: build order
 - `docs/screens/`: page captures. `live/` holds captures taken from the deployed site.

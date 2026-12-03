@@ -12,6 +12,7 @@ const here = dirname(fileURLToPath(import.meta.url));
 const repo = join(here, "..", "..", "..");
 const disclosures = JSON.parse(readFileSync(join(repo, "dvn-grade/research/disclosures.json"), "utf8"));
 const interp = JSON.parse(readFileSync(join(here, "..", "data/interpretations.json"), "utf8"));
+const registry = JSON.parse(readFileSync(join(repo, "packages/lzcheck/data/registry.json"), "utf8"));
 
 const SNAPS = ["2026-04-17", "2026-12-01"] as const;
 
@@ -50,7 +51,9 @@ const operators = interp.operators.map((op: any) => {
       disclosedCount: ITEM_KEYS.filter((k) => items[k].status === "disclosed").length,
     };
   }
-  return { key: op.key, label: op.label, address: op.address.toLowerCase(), snapshots };
+  const id = registry.dvns["30101"]?.[op.address.toLowerCase()]?.id;
+  if (!id) throw new Error("operator missing from Ethereum registry: " + op.key);
+  return { id, key: op.key, label: op.label, address: op.address.toLowerCase(), snapshots };
 });
 
 const out = {

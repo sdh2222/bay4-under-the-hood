@@ -2,6 +2,7 @@ import type React from "react";
 import { Fragment, useState } from "react";
 import { Link } from "react-router-dom";
 import { useData, short } from "../lib/data";
+import { DvnLeaderboard } from "../components/DvnLeaderboard";
 
 type ItemKey = "rpcProviders" | "failover" | "keyCustody" | "client" | "cloudRegion" | "soloPolicy";
 type Item = { status: "disclosed" | "undisclosed"; source: string | null; date: string | null; quote?: string | null };
@@ -229,7 +230,7 @@ function LatencySection({ labelOf }: { labelOf: (id: string, fallback: string) =
       <div className="section-head">
         <h2 className="sec">Verification lag across pathways</h2>
         <p className="soft small">
-          The latest {total} messages on {d.pathways.length} pathways into Ethereum. Each assigned DVN waits for the same block confirmations, so the lag behind the first DVN that verified the same message compares operators on equal terms. Delay from the send mostly reflects the pathway's confirmation setting.
+          The collected {total} messages on {d.pathways.length} pathways. Lag is measured behind the first assigned DVN that normally verified the same message. It is descriptive: finality policies, chain inclusion and pathway mix can differ. Delay includes confirmation waiting; neither measure alone establishes security or uptime.
         </p>
       </div>
       <div className="tscroll">
@@ -309,9 +310,9 @@ function SignerSection({ labelOf }: { labelOf: (id: string, fallback: string) =>
         )}
         {d.candidateSigners !== undefined && (
           <p className="note">
-            Each operator signs every chain with the same keys: one leaked key is one leaked key on every chain it serves.{" "}
+            Observed signer reuse shows which chains share a key; one compromised key may still be insufficient to satisfy the quorum.{" "}
             {d.sharedKeys && d.sharedKeys.length === 0
-              ? `No key signs for two operators (${d.candidateSigners} signer addresses checked on every contract).`
+              ? `No shared key was found among the ${d.candidateSigners} candidate addresses checked. Incomplete signer sets leave other overlap unknown.`
               : `${d.sharedKeys?.length} keys sign for more than one operator.`}
           </p>
         )}
@@ -367,7 +368,7 @@ function PathRecord({ k, ops, picker }: { k: Kelp; ops: Operator[]; picker: Reac
           {picker}
         </div>
         <p className="soft small">
-          Kelp rsETH, {cap(k.pathway.srcChain ?? "source")} (eid {k.pathway.srcEid}) → {cap(k.pathway.dstChain ?? "destination")} (eid {k.pathway.dstEid}), nonces {Math.min(...nonces)}–{Math.max(...nonces)}. Each PayloadVerified is matched to a PacketSent that existed on the source chain at verification time with the same payload hash. This record feeds the "No anomaly 90d" criterion.
+          Kelp rsETH, {cap(k.pathway.srcChain ?? "source")} (eid {k.pathway.srcEid}) → {cap(k.pathway.dstChain ?? "destination")} (eid {k.pathway.dstEid}), nonces {Math.min(...nonces)}–{Math.max(...nonces)}. Each PayloadVerified is matched to a PacketSent that existed on the source chain at verification time with the same payload hash. These samples support incident investigation; they do not establish complete 90-day coverage.
         </p>
       </div>
       <div className="tscroll">
@@ -437,12 +438,16 @@ export default function Dvn() {
       <header className="tool-head">
         <div>
           <div className="eyebrow"><Link to="/dvn">OApp DVN Audit</Link> / Grades</div>
-          <h1 className="title">DVN grading criteria</h1>
-          <p className="soft">Operators are graded on what they publicly disclose about how they run their DVN. Grades are cumulative: every requirement of a level must hold. Undisclosed or unverifiable items count as not met.</p>
+          <h1 className="title">DVN evaluation leaderboard</h1>
+          <p className="soft">Compare DVNs across operating policies, signer structure, observed performance and evidence coverage. Inspect each measurement alongside its sources and limitations.</p>
         </div>
       </header>
 
+      <DvnLeaderboard />
+
       <section className="section">
+        <h2 className="sec">Original disclosure grades</h2>
+        <p className="soft">Grades are cumulative: every requirement of a level must hold. Unknown evidence does not satisfy a requirement, but does not establish unsafe operation.</p>
         <div className="tscroll">
           <table className="t">
             <thead><tr><th style={{ width: 90 }}>Level</th><th>Requirement</th></tr></thead>

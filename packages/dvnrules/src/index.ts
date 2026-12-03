@@ -86,3 +86,5 @@ export function gradeSnapshot(s: Snapshot): GradeResult {
   const grade = unmet.some((u) => u.level === 1) ? 0 : unmet.some((u) => u.level === 2) ? 1 : 2;
   return { grade, unmet };
 }
+
+export * from "./metrics";

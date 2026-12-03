@@ -97,6 +97,27 @@ table.t td.k { color: var(--ink); }
 .field input, .field select, .field textarea { background: var(--ground); color: var(--ink); border: 2px solid var(--line); padding: 10px 12px; font-size: 15px; width: 100%; }
 .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-end; }
 
+/* DVN metric comparisons */
+.metric-dates { display: flex; gap: 10px 24px; flex-wrap: wrap; color: var(--muted); font-size: 14px; }
+.metric-dates strong { color: var(--soft); font-weight: 400; }
+.metric-groups.wrap { margin: 0; padding: 0; max-width: none; }
+.metric-controls { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; }
+.metric-controls .field { flex: 1 1 190px; font-size: 14px; }
+.metric-controls .metric-path { flex: 2 1 300px; }
+.metric-method { display: flex; flex-direction: column; gap: 8px; border-left-color: var(--accent); }
+.metric-method p { margin: 0; }
+.metric-table caption { text-align: left; padding: 12px 0; }
+.metric-table .metric-sort, .metric-table .metric-operator { background: none; border: 0; color: var(--soft); text-align: left; padding: 0; font-size: 14px; white-space: normal; min-width: 100px; }
+.metric-table .metric-operator { color: var(--accent); font-size: 15px; min-width: 130px; }
+.metric-table .metric-sort:hover, .metric-table .metric-operator:hover { text-decoration: underline; }
+.metric-table th[aria-sort="ascending"] button, .metric-table th[aria-sort="descending"] button { color: var(--accent); }
+.metric-active { background: var(--surface-2); }
+.metric-sub { display: block; margin-top: 4px; }
+.metric-catalog summary { cursor: pointer; color: var(--ink); font-weight: 600; }
+.metric-catalog-group { margin-top: 24px; }
+.metric-catalog-group dl > div { margin-top: 16px; }
+.metric-catalog-group dd { margin: 4px 0 0; color: var(--soft); }
+
 /* big number */
 .big { font-size: clamp(40px, 6vw, 72px); font-weight: 300; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .big small { font-size: 0.4em; color: var(--soft); margin-left: 8px; }

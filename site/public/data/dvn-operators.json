@@ -15,6 +15,7 @@
   ],
   "operators": [
     {
+      "id": "layerzero-labs",
       "key": "LayerZero Labs",
       "label": "LayerZero Labs",
       "address": "0x589dedbd617e0cbcb916a9223f4d1300c294236b",
@@ -236,6 +237,7 @@
       }
     },
     {
+      "id": "google-cloud",
       "key": "Google Cloud",
       "label": "Google Cloud",
       "address": "0xd56e4eab23cb81f43168f9f45211eb027b9ac7cc",
@@ -468,6 +470,7 @@
       }
     },
     {
+      "id": "nethermind",
       "key": "Nethermind",
       "label": "Nethermind (현재 표시: Twinstake)",
       "address": "0xa59ba433ac34d2927232918ef5b2eaafcf130ba5",
@@ -705,6 +708,7 @@
       }
     },
     {
+      "id": "horizen-labs",
       "key": "Horizen Labs",
       "label": "Horizen",
       "address": "0x380275805876ff19055ea900cdb2b46a94ecf20d",
@@ -937,6 +941,7 @@
       }
     },
     {
+      "id": "deutsche-telekom",
       "key": "Deutsche Telekom MMS",
       "label": "Deutsche Telekom",
       "address": "0x373a6e5c0c4e89e24819f00aa37ea370917aaff4",
@@ -1174,6 +1179,7 @@
       }
     },
     {
+      "id": "canary",
       "key": "Canary",
       "label": "Canary",
       "address": "0xa4fe5a5b9a846458a70cd0748228aed3bf65c2cd",
@@ -1393,6 +1399,7 @@
       }
     },
     {
+      "id": "polyhedra-network",
       "key": "Polyhedra (zkBridge / zkLightClient)",
       "label": "Polyhedra",
       "address": "0x8ddf05f9a5c488b4973897e278b58895bf87cb24",
